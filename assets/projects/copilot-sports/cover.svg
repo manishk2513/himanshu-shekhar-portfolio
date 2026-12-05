@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" rx="24" fill="#315cd3"/>
+  <g transform="translate(45, 35)">
+    <!-- Container Card -->
+    <rect width="510" height="330" rx="16" fill="#0f1523" stroke="#25355e" stroke-width="1.5" filter="drop-shadow(0 16px 36px rgba(0,0,0,0.4))"/>
+    
+    <!-- Top Schema Bar -->
+    <rect x="0" y="0" width="510" height="44" rx="16" fill="#151e34"/>
+    <!-- Copilot Sparkle Icon -->
+    <path d="M 24 16 L 26 22 L 32 24 L 26 26 L 24 32 L 22 26 L 16 24 L 22 22 Z" fill="#60a5fa"/>
+    <text x="38" y="27" font-family="'DM Sans', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#f4f3ef">Copilot Live Sports Answer</text>
+    <rect x="390" y="10" width="104" height="24" rx="12" fill="#25355e"/>
+    <circle cx="402" cy="22" r="4" fill="#34d399"/>
+    <text x="412" y="26" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" font-weight="600" fill="#f4f3ef">LIVE SCORE</text>
+
+    <!-- Match Card -->
+    <g transform="translate(24, 60)">
+      <!-- Team 1 -->
+      <rect x="0" y="0" width="220" height="70" rx="10" fill="#1b243d"/>
+      <circle cx="28" cy="35" r="16" fill="#1e3a8a"/>
+      <text x="28" y="40" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">IND</text>
+      <text x="56" y="30" font-family="'DM Sans', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">India</text>
+      <text x="56" y="50" font-family="'DM Sans', -apple-system, sans-serif" font-size="16" font-weight="800" fill="#60a5fa">284/4 <tspan font-size="11" font-weight="500" fill="#93c5fd">(46.2 ov)</tspan></text>
+
+      <!-- Team 2 -->
+      <rect x="242" y="0" width="220" height="70" rx="10" fill="#1b243d"/>
+      <circle cx="270" cy="35" r="16" fill="#854d0e"/>
+      <text x="270" y="40" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">AUS</text>
+      <text x="298" y="30" font-family="'DM Sans', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Australia</text>
+      <text x="298" y="50" font-family="'DM Sans', -apple-system, sans-serif" font-size="16" font-weight="800" fill="#cbd5e1">280 <tspan font-size="11" font-weight="500" fill="#94a3b8">(50.0 ov)</tspan></text>
+    </g>
+
+    <!-- Schema Components: Tabs -->
+    <g transform="translate(24, 146)">
+      <rect x="0" y="0" width="75" height="26" rx="13" fill="#315cd3"/>
+      <text x="37" y="17" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Summary</text>
+
+      <rect x="85" y="0" width="85" height="26" rx="13" fill="#1b243d"/>
+      <text x="127" y="17" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="middle">Scorecard</text>
+
+      <rect x="180" y="0" width="85" height="26" rx="13" fill="#1b243d"/>
+      <text x="222" y="17" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#94a3b8" text-anchor="middle">Win Prob</text>
+      
+      <text x="460" y="17" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" font-weight="600" fill="#60a5fa" text-anchor="end">4 sports on 1 schema</text>
+    </g>
+
+    <!-- Key Insights Visual Card -->
+    <rect x="24" y="186" width="462" height="66" rx="10" fill="#151e34" stroke="#25355e" stroke-width="1"/>
+    <text x="42" y="210" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f4f3ef">Target: 281 · Need 3 runs in 22 balls</text>
+    <rect x="42" y="222" width="426" height="8" rx="4" fill="#1e293b"/>
+    <rect x="42" y="222" width="395" height="8" rx="4" fill="#3b82f6"/>
+    <text x="42" y="242" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" fill="#94a3b8">Win probability: India 93% · Australia 7%</text>
+
+    <!-- Interactive Prompt Box -->
+    <rect x="24" y="264" width="462" height="34" rx="8" fill="#1b243d"/>
+    <text x="40" y="285" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" fill="#64748b">Ask Copilot a follow-up question...</text>
+  </g>
+</svg>

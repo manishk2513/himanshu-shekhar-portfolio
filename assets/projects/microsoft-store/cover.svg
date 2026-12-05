@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" rx="24" fill="#bb234a"/>
+  <!-- App Window Mockup -->
+  <g transform="translate(40, 35)">
+    <!-- Window Frame -->
+    <rect width="520" height="330" rx="14" fill="#18181c" stroke="#2c2c34" stroke-width="1.5" filter="drop-shadow(0 16px 32px rgba(0,0,0,0.35))"/>
+    <!-- Titlebar -->
+    <path d="M 0 14 Q 0 0 14 0 L 506 0 Q 520 0 520 14 L 520 38 L 0 38 Z" fill="#202026"/>
+    <circle cx="20" cy="19" r="5" fill="#f85149"/>
+    <circle cx="36" cy="19" r="5" fill="#e3b341"/>
+    <circle cx="52" cy="19" r="5" fill="#3fb950"/>
+    <text x="75" y="23" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#a0a0ab">Microsoft Partner Center · Store Onboarding</text>
+    
+    <!-- Sidebar -->
+    <rect x="0" y="38" width="140" height="292" fill="#1c1c22"/>
+    <text x="18" y="65" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" font-weight="700" fill="#6e7681" letter-spacing="0.05em">ONBOARDING</text>
+    
+    <!-- Nav item 1 (active) -->
+    <rect x="10" y="78" width="120" height="28" rx="6" fill="#bb234a" fill-opacity="0.25" stroke="#bb234a" stroke-width="1"/>
+    <circle cx="24" cy="92" r="3.5" fill="#f6537d"/>
+    <text x="36" y="96" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f4f3ef">Verification</text>
+    
+    <!-- Nav item 2 -->
+    <circle cx="24" cy="126" r="3.5" fill="#6e7681"/>
+    <text x="36" y="130" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#8b949e">Tax &amp; Payout</text>
+    
+    <!-- Nav item 3 -->
+    <circle cx="24" cy="158" r="3.5" fill="#6e7681"/>
+    <text x="36" y="162" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#8b949e">Agreement</text>
+
+    <!-- Main Content Area -->
+    <g transform="translate(155, 52)">
+      <text x="0" y="16" font-family="'DM Sans', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#f4f3ef">Company Account Identity</text>
+      <text x="0" y="34" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" fill="#8b949e">Streamlined verification with instant business registry lookup</text>
+      
+      <!-- Status Card -->
+      <rect x="0" y="48" width="345" height="68" rx="8" fill="#22232a" stroke="#2e313c" stroke-width="1"/>
+      <circle cx="24" cy="74" r="10" fill="#238636"/>
+      <path d="M 19 74 L 22 77 L 29 70" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <text x="44" y="72" font-family="'DM Sans', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#f4f3ef">DUNS Legal Verification Approved</text>
+      <text x="44" y="88" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" fill="#3fb950">Turnaround: 22 hours (prev. 15 days)</text>
+      <rect x="250" y="65" width="80" height="24" rx="12" fill="#bb234a"/>
+      <text x="290" y="81" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">73% Success</text>
+
+      <!-- Details Grid -->
+      <rect x="0" y="128" width="165" height="74" rx="8" fill="#22232a" stroke="#2e313c" stroke-width="1"/>
+      <text x="14" y="148" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" fill="#8b949e">Publisher Name</text>
+      <text x="14" y="166" font-family="'DM Sans', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#f4f3ef">Microsoft Corp.</text>
+      <text x="14" y="186" font-family="'DM Sans', -apple-system, sans-serif" font-size="9" fill="#58a6ff">Global Tenant ID verified</text>
+
+      <rect x="180" y="128" width="165" height="74" rx="8" fill="#22232a" stroke="#2e313c" stroke-width="1"/>
+      <text x="194" y="148" font-family="'DM Sans', -apple-system, sans-serif" font-size="10" fill="#8b949e">Recovery Route</text>
+      <text x="194" y="166" font-family="'DM Sans', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#f4f3ef">Passkey + FIDO2</text>
+      <text x="194" y="186" font-family="'DM Sans', -apple-system, sans-serif" font-size="9" fill="#3fb950">Self-serve recovery enabled</text>
+
+      <!-- Bottom action row -->
+      <rect x="0" y="214" width="130" height="30" rx="6" fill="#f4f3ef"/>
+      <text x="65" y="233" font-family="'DM Sans', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#18181c" text-anchor="middle">Publish App →</text>
+    </g>
+  </g>
+</svg>

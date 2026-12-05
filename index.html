@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Himanshu Shekhar is a UI/UX Designer creating user-centered interfaces, wireframes, prototypes, and visual assets.">
+    <meta name="theme-color" content="#121312">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Himanshu Shekhar — UI/UX Designer">
+    <meta property="og:description" content="Himanshu Shekhar is a UI/UX Designer creating user-centered interfaces, wireframes, prototypes, and visual assets.">
+    <meta property="og:image" content="assets/wallpaper/himanshu-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Himanshu Shekhar — UI/UX Designer">
+    <meta name="twitter:description" content="Himanshu Shekhar is a UI/UX Designer creating user-centered interfaces, wireframes, prototypes, and visual assets.">
+    <title>Himanshu Shekhar — UI/UX Designer</title>
+    <link rel="icon" type="image/png" href="assets/branding/logo.png">
+    <link rel="apple-touch-icon" href="assets/branding/logo.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/tokens.css">
+    <link rel="stylesheet" href="src/css/base.css">
+    <link rel="stylesheet" href="src/css/layout.css">
+    <link rel="stylesheet" href="src/css/components.css">
+    <link rel="stylesheet" href="src/css/sections.css">
+    <link rel="stylesheet" href="src/css/responsive.css">
+  </head>
+  <body class="page page-home" data-page="home">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Himanshu Shekhar home">
+        <img class="brand__logo" src="assets/branding/logo.png" alt="Himanshu Shekhar logo">
+        <span class="brand__name">Himanshu Shekhar</span>
+      </a>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <a href="work.html" data-nav="work">Work</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="resume.html" data-nav="resume">Resume</a>
+        <a class="button button--light button--compact" href="#contact">Get in touch</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch theme"></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero-stage">
+        <!-- Giant background display name and star trails -->
+        <div class="hero-stage__backdrop" aria-hidden="true">
+          <svg class="hero-stage__trails" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none">
+            <ellipse cx="800" cy="980" rx="550" ry="550" stroke="rgba(255,255,255,0.035)" stroke-width="1.2" stroke-dasharray="10 14"/>
+            <ellipse cx="800" cy="980" rx="750" ry="750" stroke="rgba(255,255,255,0.04)" stroke-width="1.2" stroke-dasharray="14 18"/>
+            <ellipse cx="800" cy="980" rx="980" ry="980" stroke="rgba(255,255,255,0.045)" stroke-width="1.2" stroke-dasharray="20 24"/>
+            <ellipse cx="800" cy="980" rx="1220" ry="1220" stroke="rgba(255,255,255,0.035)" stroke-width="1" stroke-dasharray="14 18"/>
+            <ellipse cx="800" cy="980" rx="1480" ry="1480" stroke="rgba(255,255,255,0.025)" stroke-width="1" stroke-dasharray="18 24"/>
+          </svg>
+          <span class="hero-stage__name">HIMANSHU SHEKHAR</span>
+        </div>
+
+        <!-- Center subject with wide bench and annotations -->
+        <div class="hero-stage__center">
+          <div class="hero-stage__person-wrap">
+            <img class="hero-stage__photo" src="assets/wallpaper/himanshu-hero.png" alt="Himanshu Shekhar seated on bench" width="1672" height="941">
+            
+            <!-- SVG Annotation curves and notes matching reference image -->
+            <div class="hero-stage__annotations" aria-hidden="true">
+              <!-- Note 1: Eyes (top left) -->
+              <div class="hero-annotation hero-annotation--eyes">
+                <span class="hero-annotation__label">Eyes</span>
+                <span class="hero-annotation__quote">I watch before I draw</span>
+                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none">
+                  <path d="M 10 50 Q 80 40 135 15" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
+                  <polygon points="135,10 140,16 132,18" fill="var(--annotation-line)"/>
+                </svg>
+              </div>
+
+              <!-- Note 2: Head (top right) -->
+              <div class="hero-annotation hero-annotation--head">
+                <span class="hero-annotation__label">Head</span>
+                <span class="hero-annotation__quote">I solve it once, for good</span>
+                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none">
+                  <path d="M 130 50 Q 60 40 5 15" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
+                  <polygon points="5,10 0,16 8,18" fill="var(--annotation-line)"/>
+                </svg>
+              </div>
+
+              <!-- Note 3: Arm (mid left resting on bench) -->
+              <div class="hero-annotation hero-annotation--arm">
+                <span class="hero-annotation__label">Arm</span>
+                <span class="hero-annotation__quote">I reach past the mockup</span>
+                <svg class="hero-annotation__arrow" viewBox="0 0 120 70" fill="none">
+                  <path d="M 10 15 Q 60 30 115 55" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
+                  <polygon points="115,50 120,57 110,60" fill="var(--annotation-line)"/>
+                </svg>
+              </div>
+
+              <!-- Note 4: Heart (mid right) -->
+              <div class="hero-annotation hero-annotation--heart">
+                <span class="hero-annotation__label">Heart</span>
+                <span class="hero-annotation__quote">I chase light, near and far</span>
+                <svg class="hero-annotation__arrow" viewBox="0 0 130 50" fill="none">
+                  <path d="M 120 40 Q 65 24 10 12" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
+                  <polygon points="12,6 5,12 14,17" fill="var(--annotation-line)"/>
+                </svg>
+              </div>
+
+              <!-- Note 5: Details/Craft (bottom right) -->
+              <div class="hero-annotation hero-annotation--buttons">
+                <span class="hero-annotation__label">Buttons</span>
+                <span class="hero-annotation__quote">I fix the papercuts</span>
+                <svg class="hero-annotation__arrow" viewBox="0 0 130 60" fill="none">
+                  <path d="M 120 50 Q 65 40 10 20" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
+                  <polygon points="10,15 5,21 15,24" fill="var(--annotation-line)"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Lower-left overlay: Bio and Actions underneath arm on wide bench -->
+            <div class="hero-stage__bio">
+              <p class="eyebrow">UI/UX Designer &middot; Jalandhar, Punjab, India</p>
+              <p class="hero-stage__lead">I design user-centered interfaces, wireframes, prototypes, and visual assets with research-driven craft.</p>
+              <div class="hero-stage__actions">
+                <a class="button button--light" href="#featured-work">View work <span aria-hidden="true">&darr;</span></a>
+                <a class="button button--outline" href="assets/resume/himanshu-shekhar-resume.pdf" download="Himanshu-Shekhar-CV.pdf">Resume <span aria-hidden="true">&nearr;</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-grid section-shell section-space" aria-labelledby="origin-heading" id="featured-work">
+        <h2 id="origin-heading" class="display-copy">Driven by<br>usability &<br>aesthetics.</h2>
+        <div>
+          <h2 class="accent-copy">Design that<br>solves problems.</h2>
+          <p>My journey bridges computer applications and UI/UX design. Today I create user-centered interfaces, wireframes, prototypes, and visual assets based on research-driven design and iterative refinement.</p>
+          <a class="text-link" href="about.html">See the full story <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="manifesto section-shell section-space" aria-labelledby="manifesto-heading">
+        <h2 id="manifesto-heading">Design is communication.<br>I turn ideas into working prototypes early, so everyone in the room sees the problem through the same lens.</h2>
+      </section>
+
+      <section class="process-grid section-shell section-space" aria-label="Design process">
+        <article>
+          <h2>Research</h2>
+          <p>I test a hunch before I trust it, so decisions rest on evidence rather than opinion.</p>
+          <div class="tag-list"><span>User research</span><span>Usability testing</span><span>A/B testing</span></div>
+        </article>
+        <article>
+          <h2>Design</h2>
+          <p>I work from the first flow to final detail so the system is clear and everyone can use it.</p>
+          <div class="tag-list"><span>Interaction design</span><span>Information architecture</span><span>Accessibility</span></div>
+        </article>
+        <article>
+          <h2>Build</h2>
+          <p>I prototype in code with AI so teams react to how an idea behaves, not only how it looks.</p>
+          <div class="tag-list"><span>Figma MCP</span><span>HTML / CSS / JavaScript</span><span>Agentic prototyping</span></div>
+        </article>
+      </section>
+
+      <section class="section-shell section-space" aria-labelledby="featured-work-heading">
+        <div class="section-heading section-heading--center">
+          <h2 id="featured-work-heading">Selected<br>work<span>.</span></h2>
+          <p>Three projects at Microsoft, from developer onboarding and publishing to AI answers.</p>
+        </div>
+        <div class="featured-work">
+          <article class="feature-card feature-card--store">
+            <div class="feature-card__copy">
+              <h3>Microsoft<br>Store</h3>
+              <p>A shorter path to the Store.</p>
+              <p class="feature-card__description">I rebuilt company onboarding so developers could recover, verify, and publish without losing trust.</p>
+              <div class="feature-card__metrics">
+                <span><b>35% → 73%</b>Onboarding success</span>
+                <span><b>~15 days → ~1 day</b>Average wait time</span>
+              </div>
+              <a class="button button--light" href="case-study.html?project=microsoft-store">Read case study <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-card__media">
+              <img src="assets/projects/microsoft-store/cover.svg" alt="Microsoft Store company onboarding interface" loading="lazy">
+            </div>
+          </article>
+
+          <article class="feature-card feature-card--developer">
+            <div class="feature-card__copy">
+              <h3>Windows<br>Developer<br>Center</h3>
+              <p>Publishing, the way developers think about it.</p>
+              <p class="feature-card__description">I changed the publishing flow from package to published, shaped by developer research and a coded prototype.</p>
+              <div class="feature-card__metrics">
+                <span><b>6,000+</b>Developers use the portal each month</span>
+                <span><b>1,250+</b>New apps submitted each month</span>
+              </div>
+              <a class="button button--dark" href="case-study.html?project=windows-developer-center">Under NDA <span aria-hidden="true">⌑</span></a>
+            </div>
+            <div class="feature-card__media">
+              <img src="assets/projects/windows-developer-center/cover.svg" alt="Windows Developer Center under NDA" loading="lazy">
+            </div>
+          </article>
+
+          <article class="feature-card feature-card--copilot">
+            <div class="feature-card__copy">
+              <h3>Copilot<br>Sports</h3>
+              <p>The answer became the interface.</p>
+              <p class="feature-card__description">Copilot answers sports questions in paragraphs. I designed the visual answer cards that people would rather use.</p>
+              <div class="feature-card__metrics">
+                <span><b>4</b>New sports per cycle on one schema</span>
+                <span><b>1 system</b>Carried through Copilot’s redesign</span>
+              </div>
+              <a class="button button--light" href="case-study.html?project=copilot-sports">Read case study <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="feature-card__media">
+              <img src="assets/projects/copilot-sports/cover.svg" alt="Copilot Sports answer cards" loading="lazy">
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="testimonial-section section-shell section-space" id="testimonials" aria-labelledby="words-heading">
+        <div class="section-kicker">
+          <h2 id="words-heading">In their words.</h2>
+          <p>Notes from collaborating teams, clients, and design peers.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article class="quote quote--large">
+            <p class="quote__role">Design lead</p>
+            <blockquote>“Overall, your contribution has been transformative, bringing clarity, user empathy, and a much stronger design system culture to the team.”</blockquote>
+          </article>
+          <article class="quote">
+            <p class="quote__role">Product manager</p>
+            <blockquote>“Himanshu is one of the most responsive, detail-oriented, and thoughtful UI/UX designers I’ve collaborated with.”</blockquote>
+          </article>
+          <article class="quote">
+            <p class="quote__role">UX researcher</p>
+            <blockquote>“Your user flows, journey maps, and heuristic evaluations across app interfaces have been outstanding.”</blockquote>
+          </article>
+          <article class="quote">
+            <p class="quote__role">Project lead</p>
+            <blockquote>“Himanshu went beyond static design by building responsive, interactive prototypes that solved user pain points.”</blockquote>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-experience section-shell section-space" aria-labelledby="experience-heading">
+        <div>
+          <h2 id="experience-heading">Experience</h2>
+          <p>Crafting intuitive digital experiences, data-driven interfaces, and design systems.</p>
+          <a class="text-link" href="resume.html">Read my resume <span aria-hidden="true">↗</span></a>
+        </div>
+        <ol>
+          <li><strong>Freelance UI/UX & Graphic Designer</strong><span>Self-Employed · Jalandhar, Punjab</span><time>Nov 2025 – Present</time></li>
+          <li><strong>Lovely Professional University</strong><span>M.Sc. in UI/UX Design</span><time>Aug 2025 – Present</time></li>
+          <li><strong>Maharshi Dayanand University</strong><span>BCA (Information Technology)</span><time>Aug 2021 – Jul 2024</time></li>
+        </ol>
+      </section>
+
+      <section class="tools-marquee section-shell" aria-label="Design and development tools">
+        <p>Figma <i>/</i> Photoshop <i>/</i> Lightroom <i>/</i> Canva <i>/</i> Wireframing <i>/</i> Interactive Prototyping <i>/</i> User Research <i>/</i> Usability Testing <i>/</i> Design Systems <i>/</i> HTML & CSS <i>/</i></p>
+      </section>
+
+      <section class="curiosity section-shell section-space" aria-labelledby="curiosity-heading">
+        <div class="curiosity__media">
+          <img src="assets/wallpaper/himanshu-image.png" alt="Himanshu Shekhar" loading="lazy">
+        </div>
+        <div>
+          <h2 id="curiosity-heading">Design philosophy.</h2>
+          <p>Every pixel should serve a purpose. Here is how I approach design problems.</p>
+          <div class="interest-grid">
+            <article>
+              <h3>User-Centric Research</h3>
+              <p>Observing real human behavior before laying down a single frame or component.</p>
+            </article>
+            <article>
+              <h3>Design Systems</h3>
+              <p>Building cohesive tokens, components, and scalable typography systems.</p>
+            </article>
+            <article>
+              <h3>Micro-Interactions</h3>
+              <p>Polishing transitions and tactile feedback to make interfaces feel alive and effortless.</p>
+            </article>
+            <article>
+              <h3>Continuous Learning</h3>
+              <p>Exploring emerging UX patterns, spatial UI, and AI-assisted design workflows.</p>
+            </article>
+          </div>
+          <a class="text-link" href="about.html">More about me <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="contact-field" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-field__stage">
+          <div class="contact-field__orbit" aria-hidden="true">
+            <svg viewBox="0 0 1000 1000" class="contact-field__svg">
+              <defs>
+                <path id="ring-1" d="M 500, 500 m -220, 0 a 220,220 0 1,1 440,0 a 220,220 0 1,1 -440,0"/>
+                <path id="ring-2" d="M 500, 500 m -325, 0 a 325,325 0 1,1 650,0 a 325,325 0 1,1 -650,0"/>
+                <path id="ring-3" d="M 500, 500 m -430, 0 a 430,430 0 1,1 860,0 a 430,430 0 1,1 -860,0"/>
+              </defs>
+              <circle cx="500" cy="500" r="170" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 6"/>
+              <circle cx="500" cy="500" r="275" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 5"/>
+              <circle cx="500" cy="500" r="380" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 7"/>
+              <circle cx="500" cy="500" r="485" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 8"/>
+              <text class="ring-text ring-text--inner">
+                <textPath href="#ring-1" startOffset="0%">
+                  UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR /
+                </textPath>
+              </text>
+              <text class="ring-text ring-text--mid">
+                <textPath href="#ring-2" startOffset="12%">
+                  HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER /
+                </textPath>
+              </text>
+              <text class="ring-text ring-text--outer">
+                <textPath href="#ring-3" startOffset="24%">
+                  PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER /
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <h2 id="contact-heading" class="contact-field__heading">Bring me a<br>hard problem.</h2>
+          <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com">Get in touch</a>
+          <a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a>
+          <div class="contact-field__links">
+            <a href="tel:+916206560010">+91 62065 60010</a>
+            <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span data-current-year>2026</span> Himanshu Shekhar · Jalandhar, Punjab, India</p>
+      <nav aria-label="Footer navigation">
+        <a href="work.html">Work</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="#main-content">Back to top ↑</a>
+      </nav>
+    </footer>
+
+    <script type="module" src="src/js/shared.js"></script>
+    <script type="module" src="src/js/navigation.js"></script>
+    <script type="module" src="src/js/toast.js"></script>
+    <script type="module" src="src/js/palette.js"></script>
+    <script type="module" src="src/js/motion.js"></script>
+    <script type="module" src="src/js/modal.js"></script>
+  </body>
+</html>

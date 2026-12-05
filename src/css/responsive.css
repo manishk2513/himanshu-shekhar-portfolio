@@ -1,0 +1,254 @@
+@media (max-width: 900px) {
+  :root {
+    --container: min(100% - 2.5rem, 1460px);
+    --header-height: 4.75rem;
+    --space-7: 5rem;
+  }
+  .site-header {
+    padding-inline: 1.25rem;
+  }
+  .menu-toggle {
+    display: flex;
+  }
+  .primary-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 1.25rem 1.5rem 2rem;
+    border-bottom: 1px solid var(--rule);
+    background: var(--canvas);
+    box-shadow: 0 20px 40px rgba(0,0,0,.35);
+  }
+  .primary-nav.is-open {
+    display: flex;
+  }
+  .primary-nav > a:not(.button),
+  .primary-nav .button {
+    padding: 1rem 0;
+    font-size: 1.15rem;
+  }
+  .primary-nav .button {
+    margin-top: 1rem;
+  }
+  .hero,
+  .intro-grid,
+  .ai-section,
+  .about-hero,
+  .story-rows article,
+  .feature-card,
+  .home-experience,
+  .curiosity,
+  .project-row,
+  .ai-promo,
+  .education-section,
+  .resume-role,
+  .resume-bottom,
+  .ai-intro-grid,
+  .ai-card,
+  .case-study-narrative {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    align-items: start;
+    gap: var(--space-4);
+  }
+  .hero-stage {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+  .hero-stage__name {
+    font-size: clamp(2.4rem, 11vw, 5rem);
+    white-space: normal;
+  }
+  .hero-annotation {
+    display: none;
+  }
+  .hero-stage__center {
+    margin-top: 1rem;
+  }
+  .hero-stage__photo {
+    max-height: clamp(18rem, 45vh, 26rem);
+  }
+  .hero-stage__bio {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    margin-top: 1.5rem;
+    padding-inline: .25rem;
+  }
+  .hero__art,
+  .portrait-placeholder {
+    min-height: 22rem;
+  }
+  .curiosity__media {
+    min-height: 22rem;
+  }
+  .feature-card__media {
+    min-height: 16rem;
+    padding: 1.75rem;
+  }
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+  .section-heading--center {
+    justify-items: start;
+    text-align: left;
+  }
+  .contact-field {
+    min-height: 38rem;
+  }
+  .contact-field__rings {
+    width: min(94vw, 460px);
+    max-width: 100%;
+  }
+  .case-study-sidebar {
+    position: static;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2rem;
+  }
+  .resume-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .section-kicker {
+    align-items: start;
+    flex-direction: column;
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .quote--large {
+    grid-row: auto;
+  }
+  .home-experience li {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+  }
+  .project-row {
+    gap: 2.5rem;
+    padding-block: 3.5rem;
+  }
+  .project-row__media {
+    min-height: 20rem;
+    padding: 1.75rem;
+  }
+  .project-row__details {
+    margin-top: 2.5rem;
+    padding-top: 0;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .ai-promo__cards {
+    min-height: 14rem;
+  }
+  .timeline-item {
+    grid-template-columns: 5rem 2rem 1fr;
+  }
+  .timeline-item h3 {
+    font-size: 2rem;
+  }
+  .timeline-item__role span {
+    display: block;
+    margin: .3rem 0 0;
+  }
+  .education-section ul {
+    grid-template-columns: 1fr;
+    margin-top: 2.75rem;
+  }
+  .resume-role {
+    gap: 1.75rem;
+    padding-block: 3rem;
+  }
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-inline: 1.25rem;
+  }
+  .site-footer nav {
+    flex-wrap: wrap;
+    gap: .85rem 1.5rem;
+  }
+  .ai-card {
+    gap: 2.5rem;
+    padding-block: 3.5rem;
+  }
+  .ai-card__media {
+    min-height: 20rem;
+    padding: 1.75rem;
+  }
+  .ai-card__metric {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+  }
+  .toast-container {
+    bottom: 1.5rem;
+    right: 1.25rem;
+    left: 1.25rem;
+    align-items: center;
+  }
+  .toast {
+    width: 100%;
+    max-width: 24rem;
+    justify-content: center;
+  }
+  .search-trigger span,
+  .search-trigger kbd {
+    display: none;
+  }
+  .search-trigger {
+    padding: .55rem;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand__name {
+    display: none;
+  }
+  .eyebrow {
+    font-size: .78rem;
+    line-height: 1.4;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --container: min(100% - 2rem, 1460px);
+  }
+  .contact-line {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .85rem;
+  }
+  .contact-field__links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero h1,
+  .page-intro h1,
+  .about-hero h1,
+  .resume-intro h1 {
+    font-size: clamp(3.25rem, 16vw, 4.75rem);
+    word-break: break-word;
+  }
+  .section-heading h2 {
+    font-size: clamp(3.25rem, 16vw, 4.75rem);
+  }
+  .feature-card h3 {
+    font-size: clamp(2.5rem, 13vw, 4rem);
+  }
+  .feature-card__metrics {
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .contact-field h2 {
+    font-size: clamp(2.75rem, 14vw, 4.5rem);
+  }
+}

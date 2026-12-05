@@ -1,0 +1,102 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+body.menu-open {
+  overflow: hidden;
+}
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-underline-offset: .2em;
+}
+button {
+  color: inherit;
+  font: inherit;
+}
+h1, h2, h3, p {
+  margin: 0;
+}
+h1, h2, h3 {
+  letter-spacing: -.075em;
+  line-height: .88;
+}
+p {
+  color: var(--muted);
+}
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 4px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 1rem;
+  left: 1rem;
+  padding: .75rem 1.25rem;
+  background: var(--pink);
+  color: #111111;
+  transform: translateY(-200%);
+  border-radius: 6px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,.25);
+  transition: transform 180ms var(--ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+blockquote {
+  margin: 0;
+}
+html[data-js="true"][data-motion="full"] [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+}
+html[data-js="true"][data-motion="full"] [data-revealed] {
+  opacity: 1;
+  transform: translateY(0);
+}
+.page {
+  transition: background-color 240ms var(--ease), color 240ms var(--ease);
+}

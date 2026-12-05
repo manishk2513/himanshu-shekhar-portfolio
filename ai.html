@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explorations, apps, and prototypes built with AI by Himanshu Shekhar.">
+    <meta name="theme-color" content="#121312">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Built with AI — Himanshu Shekhar">
+    <meta property="og:description" content="Explorations, apps, and prototypes built with AI by Himanshu Shekhar.">
+    <meta property="og:image" content="assets/branding/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Built with AI — Himanshu Shekhar">
+    <meta name="twitter:description" content="Explorations, apps, and prototypes built with AI by Himanshu Shekhar.">
+    <title>Built with AI — Himanshu Shekhar</title>
+    <link rel="icon" type="image/svg+xml" href="assets/branding/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/branding/icon-192.png">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/css/tokens.css">
+    <link rel="stylesheet" href="src/css/base.css">
+    <link rel="stylesheet" href="src/css/layout.css">
+    <link rel="stylesheet" href="src/css/components.css">
+    <link rel="stylesheet" href="src/css/sections.css">
+    <link rel="stylesheet" href="src/css/responsive.css">
+  </head>
+  <body class="page page-ai" data-page="ai">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Himanshu Shekhar home">
+        <img class="brand__logo" src="assets/branding/logo.png" alt="Himanshu Shekhar logo">
+        <span class="brand__name">Himanshu Shekhar</span>
+      </a>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <a href="work.html" data-nav="work">Work</a>
+        <a href="ai.html" data-nav="ai">Built with AI</a>
+        <a href="about.html" data-nav="about">About</a>
+        <a href="resume.html" data-nav="resume">Resume</a>
+        <a class="button button--light button--compact" href="#contact">Get in touch</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="ai-intro-grid section-shell">
+        <div class="ai-intro-grid__content">
+          <p class="eyebrow">Prototypes · Tools · Experiments</p>
+          <h1>Built<br>with AI.</h1>
+          <p class="page-intro__lede">Apps, tools, and prototypes that explore how design and code work together. Built with Claude Code, Figma MCP, and modern agentic workflows to test behavior before shipping.</p>
+        </div>
+        <div class="ai-manifesto-card">
+          <h3>From canvas to working software.</h3>
+          <p>Design isn't finished when it's drawn in Figma — it's proven when real people interact with real logic. In 2026, I use AI-driven engineering tools not as a shortcut, but as a tight feedback loop to build fully functioning desktop, web, and design system utilities.</p>
+        </div>
+      </section>
+
+      <section class="ai-grid section-shell" aria-label="AI Projects" data-ai-project-list></section>
+
+      <section class="contact-field section-shell" id="contact" aria-labelledby="contact-heading">
+        <div class="contact-field__rings" aria-hidden="true">
+          <svg viewBox="0 0 800 800" class="contact-field__svg">
+            <defs>
+              <path id="ring-outer-ai" d="M 400, 400 m -330, 0 a 330,330 0 1,1 660,0 a 330,330 0 1,1 -660,0"/>
+              <path id="ring-mid-ai" d="M 400, 400 m -240, 0 a 240,240 0 1,1 480,0 a 240,240 0 1,1 -480,0"/>
+              <path id="ring-inner-ai" d="M 400, 400 m -160, 0 a 160,160 0 1,1 320,0 a 160,160 0 1,1 -320,0"/>
+            </defs>
+            <circle cx="400" cy="400" r="330" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 6"/>
+            <circle cx="400" cy="400" r="240" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 5"/>
+            <circle cx="400" cy="400" r="160" fill="none" stroke="var(--rule)" stroke-width="1"/>
+            <text class="ring-text ring-text--outer">
+              <textPath href="#ring-outer-ai" startOffset="0%">
+                UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR /
+              </textPath>
+            </text>
+            <text class="ring-text ring-text--mid">
+              <textPath href="#ring-mid-ai" startOffset="30%">
+                HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER /
+              </textPath>
+            </text>
+          </svg>
+        </div>
+        <h2 id="contact-heading">Let's build<br>something meaningful.</h2>
+        <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com">Get in touch</a>
+        <a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a>
+        <div class="contact-field__links">
+          <a href="tel:+916206560010">+91 62065 60010</a>
+          <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span data-current-year>2026</span> Himanshu Shekhar · Jalandhar, Punjab, India</p>
+      <nav aria-label="Footer navigation">
+        <a href="work.html">Work</a>
+        <a href="ai.html">Built with AI</a>
+        <a href="about.html">About</a>
+        <a href="resume.html">Resume</a>
+        <a href="#main-content">Back to top ↑</a>
+      </nav>
+    </footer>
+
+    <script type="module" src="src/js/shared.js"></script>
+    <script type="module" src="src/js/navigation.js"></script>
+    <script type="module" src="src/js/toast.js"></script>
+    <script type="module" src="src/js/palette.js"></script>
+    <script type="module" src="src/js/ai.js"></script>
+    <script type="module" src="src/js/modal.js"></script>
+    <script type="module" src="src/js/motion.js"></script>
+  </body>
+</html>

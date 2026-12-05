@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <rect width="600" height="400" rx="24" fill="#216857"/>
+  <g transform="translate(45, 35)">
+    <!-- Map Canvas Window -->
+    <rect width="510" height="330" rx="16" fill="#131e1a" stroke="#1f382f" stroke-width="1.5" filter="drop-shadow(0 16px 36px rgba(0,0,0,0.35))"/>
+    
+    <!-- Stylized Map Roads and Water -->
+    <path d="M 0 120 Q 150 90 280 140 T 510 100" fill="none" stroke="#1b2f27" stroke-width="18"/>
+    <path d="M 0 120 Q 150 90 280 140 T 510 100" fill="none" stroke="#254337" stroke-width="8"/>
+    
+    <path d="M 120 0 Q 160 160 220 330" fill="none" stroke="#1b2f27" stroke-width="14"/>
+    <path d="M 120 0 Q 160 160 220 330" fill="none" stroke="#254337" stroke-width="6"/>
+    
+    <path d="M 340 0 Q 320 180 400 330" fill="none" stroke="#1b2f27" stroke-width="12"/>
+
+    <!-- Map Pins -->
+    <!-- Pin 1: Hotel -->
+    <g transform="translate(180, 110)">
+      <circle cx="0" cy="0" r="14" fill="#216857" stroke="#ffffff" stroke-width="2"/>
+      <text x="0" y="4" font-family="'DM Sans', sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">🏨</text>
+      <rect x="-45" y="-30" width="90" height="20" rx="6" fill="#1b2f27" stroke="#216857" stroke-width="1"/>
+      <text x="0" y="-17" font-family="'DM Sans', sans-serif" font-size="9" font-weight="600" fill="#a7f3d0" text-anchor="middle">Park Hotel · $142</text>
+    </g>
+
+    <!-- Pin 2: Sightseeing -->
+    <g transform="translate(340, 150)">
+      <circle cx="0" cy="0" r="14" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+      <text x="0" y="4" font-family="'DM Sans', sans-serif" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">🏛️</text>
+      <rect x="-50" y="-30" width="100" height="20" rx="6" fill="#1b2f27" stroke="#f59e0b" stroke-width="1"/>
+      <text x="0" y="-17" font-family="'DM Sans', sans-serif" font-size="9" font-weight="600" fill="#fde68a" text-anchor="middle">Museum · Open 9am</text>
+    </g>
+
+    <!-- Pin 3: Transit Hub -->
+    <g transform="translate(260, 220)">
+      <circle cx="0" cy="0" r="12" fill="#3b82f6" stroke="#ffffff" stroke-width="2"/>
+      <text x="0" y="4" font-family="'DM Sans', sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">✈️</text>
+    </g>
+
+    <!-- Floating Itinerary Card Overlay -->
+    <g transform="translate(24, 210)">
+      <rect width="260" height="96" rx="12" fill="#172721" stroke="#294d3f" stroke-width="1.5" filter="drop-shadow(0 10px 20px rgba(0,0,0,0.4))"/>
+      <text x="18" y="28" font-family="'DM Sans', sans-serif" font-size="12" font-weight="700" fill="#f4f3ef">Tokyo 5-Day Discovery Map</text>
+      <text x="18" y="46" font-family="'DM Sans', sans-serif" font-size="10" fill="#9ca3af">5 verticals: Flights, Hotels, Sights, Food, Metro</text>
+      <g transform="translate(18, 58)">
+        <rect width="68" height="22" rx="11" fill="#216857"/>
+        <text x="34" y="14" font-family="'DM Sans', sans-serif" font-size="9" font-weight="600" fill="#ffffff" text-anchor="middle">14 Places</text>
+        <rect x="76" y="0" width="80" height="22" rx="11" fill="#1f382f"/>
+        <text x="116" y="14" font-family="'DM Sans', sans-serif" font-size="9" font-weight="600" fill="#a7f3d0" text-anchor="middle">Route synced</text>
+      </g>
+    </g>
+
+    <!-- Top Filter Pill Bar -->
+    <g transform="translate(24, 16)">
+      <rect width="320" height="32" rx="16" fill="#1a2d25" stroke="#254337" stroke-width="1"/>
+      <text x="16" y="20" font-family="'DM Sans', sans-serif" font-size="10" font-weight="600" fill="#a7f3d0">All</text>
+      <text x="50" y="20" font-family="'DM Sans', sans-serif" font-size="10" font-weight="500" fill="#9ca3af">Hotels (4)</text>
+      <text x="120" y="20" font-family="'DM Sans', sans-serif" font-size="10" font-weight="500" fill="#9ca3af">Things to do (8)</text>
+      <text x="215" y="20" font-family="'DM Sans', sans-serif" font-size="10" font-weight="500" fill="#9ca3af">Restaurants (6)</text>
+    </g>
+  </g>
+</svg>
