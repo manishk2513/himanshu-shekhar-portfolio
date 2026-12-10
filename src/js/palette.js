@@ -48,15 +48,6 @@ const items = [
     badge: p.nda ? "NDA" : p.metricValue
   })),
 
-  // AI Prototypes
-  ...aiProjects.map((a) => ({
-    title: a.title,
-    desc: a.summary,
-    group: "AI Prototypes",
-    url: url(`src/ai.html#${a.slug}`),
-    badge: "AI"
-  })),
-
   // Actions
   {
     title: "Switch Theme",

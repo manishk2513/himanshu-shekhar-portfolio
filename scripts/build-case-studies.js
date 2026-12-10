@@ -21,7 +21,6 @@ const escapeHtml = (value = "") =>
 const nav = (pagePrefix) => `
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
         <a href="${pagePrefix}work.html" data-nav="work">Work</a>
-        <a href="${pagePrefix}ai.html" data-nav="ai">Built with AI</a>
         <a href="${pagePrefix}about.html" data-nav="about">About</a>
         <a href="${pagePrefix}resume.html" data-nav="resume">Resume</a>
         <a class="button button--light button--compact" href="#contact">Get in touch</a>
@@ -52,7 +51,6 @@ const footer = (pagePrefix) => `
       <p>© <span data-current-year>2026</span> Himanshu Shekhar · Jalandhar, Punjab, India</p>
       <nav aria-label="Footer navigation">
         <a href="${pagePrefix}work.html">Work</a>
-        <a href="${pagePrefix}ai.html">Built with AI</a>
         <a href="${pagePrefix}about.html">About</a>
         <a href="${pagePrefix}resume.html">Resume</a>
         <a href="#main-content">Back to top ↑</a>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-v4-cache-v10";
+const CACHE_NAME = "portfolio-v4-cache-v21";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -7,7 +7,6 @@ const PRECACHE_ASSETS = [
   "src/work.html",
   "src/about.html",
   "src/resume.html",
-  "src/ai.html",
   "src/projects/ajio.html",
   "src/projects/apple-homepage.html",
   "src/projects/aqua-smart.html",
@@ -30,7 +29,6 @@ const PRECACHE_ASSETS = [
   "src/js/motion.js",
   "src/js/modal.js",
   "src/js/work.js",
-  "src/js/ai.js",
   "src/js/about.js",
   "src/js/resume.js",
   "assets/branding/favicon.svg",

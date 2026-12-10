@@ -46,16 +46,7 @@ if (projectList) {
       </div>
     </article>
   `).join("")}
-  <aside class="ai-promo">
-    <div>
-      <h2>Built with AI</h2>
-      <p>Apps, tools and prototypes I built with AI in 2026 have their own page, apart from these case studies.</p>
-      <a class="text-link" href="${url("src/ai.html")}">See what I built <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="ai-promo__cards" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-  </aside>`;
+`;
 
   if (window.location.hash) {
     const target = document.querySelector(window.location.hash);

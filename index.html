@@ -43,7 +43,6 @@
       </a>
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
         <a href="src/work.html" data-nav="work">Work</a>
-        <a href="src/ai.html" data-nav="ai">Built with AI</a>
         <a href="src/about.html" data-nav="about">About</a>
         <a href="src/resume.html" data-nav="resume">Resume</a>
         <a class="button button--light button--compact" href="#contact">Get in touch</a>
@@ -81,12 +80,26 @@
             <img class="hero-stage__photo" src="assets/wallpaper/himanshu-hero.png" alt="Himanshu Shekhar seated on bench" width="1672" height="941">
             
             <!-- SVG Annotation curves and notes matching reference image -->
+            <div class="hero-stage__circles" aria-hidden="true">
+              <svg class="hero-circle hero-circle--eyes" viewBox="0 0 120 80" aria-hidden="true"><path class="hero-circle__path" d="M 63 7 C 90 4, 113 18, 112 40 C 111 61, 92 76, 60 74 C 30 72, 7 60, 8 39 C 9 19, 34 9, 61 8" pathLength="100"/></svg>
+              <svg class="hero-circle hero-circle--head" viewBox="0 0 90 120" aria-hidden="true"><path class="hero-circle__path" d="M 47 7 C 70 5, 85 22, 84 55 C 83 88, 72 112, 46 113 C 22 114, 6 96, 6 62 C 6 30, 20 9, 45 8" pathLength="100"/></svg>
+              <svg class="hero-circle hero-circle--arm" viewBox="0 0 150 50" aria-hidden="true"><path class="hero-circle__path" d="M 75 5 C 115 4, 142 12, 143 25 C 144 38, 118 46, 76 45 C 36 44, 8 38, 7 25 C 6 12, 35 6, 75 5" pathLength="100"/></svg>
+              <svg class="hero-circle hero-circle--heart" viewBox="0 0 110 90" aria-hidden="true"><path class="hero-circle__path" d="M 56 6 C 82 4, 104 18, 103 45 C 102 70, 80 85, 54 83 C 28 81, 6 68, 7 44 C 8 20, 32 7, 58 7" pathLength="100"/></svg>
+              <svg class="hero-circle hero-circle--buttons" viewBox="0 0 80 120" aria-hidden="true"><path class="hero-circle__path" d="M 42 6 C 62 4, 76 16, 75 42 C 74 68, 76 96, 60 112 C 44 116, 22 108, 12 88 C 4 66, 6 36, 16 18 C 24 8, 32 7, 44 7" pathLength="100"/></svg>
+            </div>
+            <div class="hero-stage__hotspots">
+              <button type="button" class="hero-hotspot hero-hotspot--eyes" data-part="eyes" aria-label="Eyes — I watch before I draw"></button>
+              <button type="button" class="hero-hotspot hero-hotspot--head" data-part="head" aria-label="Head — I solve it once, for good"></button>
+              <button type="button" class="hero-hotspot hero-hotspot--arm" data-part="arm" aria-label="Arm — I reach past the mockup"></button>
+              <button type="button" class="hero-hotspot hero-hotspot--heart" data-part="heart" aria-label="Heart — I chase light, near and far"></button>
+              <button type="button" class="hero-hotspot hero-hotspot--buttons" data-part="buttons" aria-label="Buttons — I fix the papercuts"></button>
+            </div>
             <div class="hero-stage__annotations" aria-hidden="true">
               <!-- Note 1: Eyes (top left) -->
               <div class="hero-annotation hero-annotation--eyes">
                 <span class="hero-annotation__label">Eyes</span>
                 <span class="hero-annotation__quote">I watch before I draw</span>
-                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none">
+                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none" data-tip-x=".97" data-tip-y=".24">
                   <path d="M 10 50 Q 80 40 135 15" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
                   <polygon points="135,10 140,16 132,18" fill="var(--annotation-line)"/>
                 </svg>
@@ -96,7 +109,7 @@
               <div class="hero-annotation hero-annotation--head">
                 <span class="hero-annotation__label">Head</span>
                 <span class="hero-annotation__quote">I solve it once, for good</span>
-                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none">
+                <svg class="hero-annotation__arrow" viewBox="0 0 140 60" fill="none" data-tip-x=".03" data-tip-y=".24">
                   <path d="M 130 50 Q 60 40 5 15" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
                   <polygon points="5,10 0,16 8,18" fill="var(--annotation-line)"/>
                 </svg>
@@ -106,7 +119,7 @@
               <div class="hero-annotation hero-annotation--arm">
                 <span class="hero-annotation__label">Arm</span>
                 <span class="hero-annotation__quote">I reach past the mockup</span>
-                <svg class="hero-annotation__arrow" viewBox="0 0 120 70" fill="none">
+                <svg class="hero-annotation__arrow" viewBox="0 0 120 70" fill="none" data-tip-x=".96" data-tip-y=".8">
                   <path d="M 10 15 Q 60 30 115 55" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
                   <polygon points="115,50 120,57 110,60" fill="var(--annotation-line)"/>
                 </svg>
@@ -116,7 +129,7 @@
               <div class="hero-annotation hero-annotation--heart">
                 <span class="hero-annotation__label">Heart</span>
                 <span class="hero-annotation__quote">I chase light, near and far</span>
-                <svg class="hero-annotation__arrow" viewBox="0 0 130 50" fill="none">
+                <svg class="hero-annotation__arrow" viewBox="0 0 130 50" fill="none" data-tip-x=".08" data-tip-y=".23">
                   <path d="M 120 40 Q 65 24 10 12" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
                   <polygon points="12,6 5,12 14,17" fill="var(--annotation-line)"/>
                 </svg>
@@ -126,7 +139,7 @@
               <div class="hero-annotation hero-annotation--buttons">
                 <span class="hero-annotation__label">Buttons</span>
                 <span class="hero-annotation__quote">I fix the papercuts</span>
-                <svg class="hero-annotation__arrow" viewBox="0 0 130 60" fill="none">
+                <svg class="hero-annotation__arrow" viewBox="0 0 130 60" fill="none" data-tip-x=".08" data-tip-y=".33">
                   <path d="M 120 50 Q 65 40 10 20" stroke="var(--annotation-line)" stroke-width="1.8" fill="none"/>
                   <polygon points="10,15 5,21 15,24" fill="var(--annotation-line)"/>
                 </svg>
@@ -309,27 +322,27 @@
           <div class="contact-field__orbit" aria-hidden="true">
             <svg viewBox="0 0 1000 1000" class="contact-field__svg">
               <defs>
-                <path id="ring-1" d="M 500, 500 m -220, 0 a 220,220 0 1,1 440,0 a 220,220 0 1,1 -440,0"/>
-                <path id="ring-2" d="M 500, 500 m -325, 0 a 325,325 0 1,1 650,0 a 325,325 0 1,1 -650,0"/>
-                <path id="ring-3" d="M 500, 500 m -430, 0 a 430,430 0 1,1 860,0 a 430,430 0 1,1 -860,0"/>
+                <path id="ring-1" d="M 500, 500 m -202, 0 a 202,202 0 1,1 404,0 a 202,202 0 1,1 -404,0"/>
+                <path id="ring-2" d="M 500, 500 m -299, 0 a 299,299 0 1,1 598,0 a 299,299 0 1,1 -598,0"/>
+                <path id="ring-3" d="M 500, 500 m -396, 0 a 396,396 0 1,1 792,0 a 396,396 0 1,1 -792,0"/>
               </defs>
-              <circle cx="500" cy="500" r="170" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 6"/>
-              <circle cx="500" cy="500" r="275" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 5"/>
-              <circle cx="500" cy="500" r="380" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 7"/>
-              <circle cx="500" cy="500" r="485" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 8"/>
+              <circle cx="500" cy="500" r="156" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 6"/>
+              <circle cx="500" cy="500" r="253" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 5"/>
+              <circle cx="500" cy="500" r="350" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="3 7"/>
+              <circle cx="500" cy="500" r="446" fill="none" stroke="var(--rule)" stroke-width="1" stroke-dasharray="4 8"/>
               <text class="ring-text ring-text--inner">
                 <textPath href="#ring-1" startOffset="0%">
-                  UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR /
+                  UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR /
                 </textPath>
               </text>
               <text class="ring-text ring-text--mid">
                 <textPath href="#ring-2" startOffset="12%">
-                  HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER /
+                  HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER / HIMANSHU SHEKHAR / UI/UX DESIGNER /
                 </textPath>
               </text>
               <text class="ring-text ring-text--outer">
                 <textPath href="#ring-3" startOffset="24%">
-                  PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER /
+                  PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR / PRODUCT DESIGNER / HIMANSHU SHEKHAR /
                 </textPath>
               </text>
             </svg>
@@ -351,7 +364,6 @@
       <p>© <span data-current-year>2026</span> Himanshu Shekhar · Jalandhar, Punjab, India</p>
       <nav aria-label="Footer navigation">
         <a href="src/work.html">Work</a>
-        <a href="src/ai.html">Built with AI</a>
         <a href="src/about.html">About</a>
         <a href="src/resume.html">Resume</a>
         <a href="#main-content">Back to top ↑</a>

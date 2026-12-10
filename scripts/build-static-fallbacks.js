@@ -75,17 +75,7 @@ const workContent = `${projects.map((project) => `
         </div>
         <a class="project-row__arrow" href="../${project.caseStudyUrl}" aria-label="Read ${escapeHtml(project.title)} case study">↗</a>
       </div>
-    </article>`).join("")}
-    <aside class="ai-promo">
-      <div>
-        <h2>Built with AI</h2>
-        <p>Apps, tools and prototypes I built with AI in 2026 have their own page, apart from these case studies.</p>
-        <a class="text-link" href="../src/ai.html">See what I built <span aria-hidden="true">↗</span></a>
-      </div>
-      <div class="ai-promo__cards" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-    </aside>`;
+    </article>`).join("")}`;
 
 const aboutTimeline = experience
   .map(
@@ -143,4 +133,3 @@ const aiContent = aiProjects
 replaceBlock("src/work.html", [workContent]);
 replaceBlock("src/about.html", [aboutTimeline, educationList]);
 replaceBlock("src/resume.html", [resumeExperience, skillsContent, educationList]);
-replaceBlock("src/ai.html", [aiContent]);
