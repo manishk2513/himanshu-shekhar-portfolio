@@ -2,27 +2,29 @@
 
 The supplied screenshots are visual references in `screenshots/`; they are not ideal production assets because they contain page UI, text, and composited layout. Add original, separately licensed images to the folders below.
 
-The current `assets/wallpaper/hero-fallback-from-reference.png` is an in-progress visual fallback extracted from a supplied reference screenshot. Replace it with `hero-desktop.webp` and `hero-mobile.webp` before launch.
+The current hero and portrait assets are production files under `assets/wallpaper/` (`himanshu-hero.png`, `himanshu-image.png`). Replace them with optimized WebP/AVIF variants when possible, keeping the same roles.
 
 ```text
 assets/
 ├── branding/
 │   ├── logo.svg
-│   └── favicon.svg
+│   ├── favicon.svg
+│   ├── icon-192.png
+│   └── icon-512.png
 ├── wallpaper/
-│   ├── hero-desktop.webp
-│   └── hero-mobile.webp
+│   ├── himanshu-hero.png
+│   └── himanshu-image.png
 ├── resume/
-│   └── hardik-agarwal-resume.pdf
+│   └── himanshu-shekhar-resume.pdf
 ├── projects/
-│   └── <project-slug>/
-│       ├── cover.webp
-│       ├── cover@2x.webp
-│       ├── screen-01.webp
-│       ├── screen-02.webp
-│       └── film-poster.webp
+│   ├── <project-slug>/
+│   │   └── cover.svg
+│   └── ai/
+│       └── <ai-project-slug>.svg
+├── boards/
+│   └── thumbs/
+│       └── <board-name>.jpg
 ├── photography/
-│   ├── portrait-about.webp
 │   └── <photo-name>.webp
 └── icons/
 ```

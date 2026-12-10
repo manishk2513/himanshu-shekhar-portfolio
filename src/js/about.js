@@ -1,4 +1,5 @@
-import { education, experience } from "./data/site-data.js";
+(function () {
+"use strict";
 
 const timeline = document.querySelector("[data-experience-timeline]");
 const educationList = document.querySelector("[data-education-list]");
@@ -15,3 +16,5 @@ if (timeline) {
 if (educationList) {
   educationList.innerHTML = education.map((item) => `<li><strong>${item.degree}</strong><span>${item.institution}, ${item.period}</span></li>`).join("");
 }
+
+})();

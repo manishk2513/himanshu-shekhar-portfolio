@@ -1,12 +1,4 @@
-@media (max-width: 900px) {
-  :root {
-    --container: min(100% - 2.5rem, 1460px);
-    --header-height: 4.75rem;
-    --space-7: 5rem;
-  }
-  .site-header {
-    padding-inline: 1.25rem;
-  }
+@media (max-width: 1080px) {
   .menu-toggle {
     display: flex;
   }
@@ -34,6 +26,25 @@
   }
   .primary-nav .button {
     margin-top: 1rem;
+  }
+  .search-trigger span,
+  .search-trigger kbd {
+    display: none;
+  }
+  .search-trigger {
+    padding: .55rem;
+    border-radius: 50%;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --container: min(100% - 2.5rem, 1460px);
+    --header-height: 4.75rem;
+    --space-7: 5rem;
+  }
+  .site-header {
+    padding-inline: 1.25rem;
   }
   .hero,
   .intro-grid,
@@ -195,14 +206,6 @@
     width: 100%;
     max-width: 24rem;
     justify-content: center;
-  }
-  .search-trigger span,
-  .search-trigger kbd {
-    display: none;
-  }
-  .search-trigger {
-    padding: .55rem;
-    border-radius: 50%;
   }
 }
 

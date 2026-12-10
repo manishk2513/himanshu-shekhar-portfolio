@@ -1,3 +1,5 @@
+(function () {
+"use strict";
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const updateMotionPreference = () => {
@@ -14,10 +16,16 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const observer = new IntersectionObserver((entries, activeObserver) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+      // Very tall sections (e.g. the full case-study board, tens of thousands of
+      // pixels high) can never reach a percentage-of-element threshold on any
+      // viewport — that left them stuck at opacity: 0 forever. Reveal them as
+      // soon as their top edge enters the visible area instead.
+      const isTall = entry.boundingClientRect.height > window.innerHeight;
+      if (!isTall && entry.intersectionRatio < 0.08) return;
       entry.target.dataset.revealed = "";
       activeObserver.unobserve(entry.target);
     });
-  }, { rootMargin: "0px 0px -8%", threshold: 0.08 });
+  }, { rootMargin: "0px 0px -8%", threshold: [0, 0.08] });
 
   revealTargets.forEach((element) => observer.observe(element));
 }
@@ -39,3 +47,5 @@ if (parallaxTarget && !reducedMotion.matches) {
     window.requestAnimationFrame(updateParallax);
   }, { passive: true });
 }
+
+})();

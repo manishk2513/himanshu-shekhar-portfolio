@@ -1,3 +1,5 @@
+(function () {
+"use strict";
 const dialog = document.createElement("dialog");
 
 dialog.className = "media-modal";
@@ -30,16 +32,28 @@ document.addEventListener("click", (event) => {
   if (imageSource) {
     const wrapper = document.createElement("div");
     wrapper.className = "media-modal__inner";
-    
+
+    const zoom = document.createElement("div");
+    zoom.className = "media-modal__zoom";
+
     const image = new Image();
     image.src = imageSource;
     image.alt = trigger.dataset.modalAlt || title;
-    
+    image.className = "media-modal__image";
+
     const caption = document.createElement("p");
     caption.className = "media-modal__caption";
-    caption.textContent = title;
-    
-    wrapper.append(image, caption);
+    caption.textContent = `${title} · click the image to zoom`;
+
+    zoom.addEventListener("click", () => {
+      const zoomed = zoom.classList.toggle("is-zoomed");
+      caption.textContent = zoomed
+        ? `${title} · click the image to fit to screen`
+        : `${title} · click the image to zoom`;
+    });
+
+    zoom.append(image);
+    wrapper.append(zoom, caption);
     content.replaceChildren(wrapper);
   }
 
@@ -61,3 +75,5 @@ dialog.addEventListener("click", (event) => {
   if (event.target === dialog) closeModal();
 });
 dialog.addEventListener("close", () => content.replaceChildren());
+
+})();

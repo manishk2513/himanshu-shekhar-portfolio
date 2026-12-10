@@ -1,5 +1,7 @@
 # Phase 0 — Content Inventory
 
+> **Implementation note:** the original screenshots in `assets/reference/` were produced for a different designer (Hardik Agarwal). The live site now uses the approved content for **Himanshu Shekhar** from `src/js/data/site-data.js`. This document records the current production content; the reference screenshots remain for visual QA only.
+
 ## Current source material
 
 | Reference | Resolution | Covers | Production use |
@@ -19,14 +21,14 @@ The reference captures are copied from `screenshots/` without modification. They
 
 | Field | Current value | Status |
 | --- | --- | --- |
-| Name | Hardik Agarwal | Confirmed from screenshots |
-| Professional title | Product designer at Microsoft | Confirmed from screenshots |
-| Location | Hyderabad, India | Confirmed from screenshots |
-| Email | madebyhardik@gmail.com | Confirmed from screenshots |
-| Phone | +91 92055 38968 | Confirmed from screenshots |
-| LinkedIn | Label is present | Exact URL required |
-| Instagram | Label is present | Exact URL required |
-| Resume | Resume PDF action is present | Original PDF required |
+| Name | Himanshu Shekhar | Confirmed in `site-data.js` |
+| Professional title | UI/UX Designer | Confirmed in `site-data.js` |
+| Location | Jalandhar, Punjab, India | Confirmed in `site-data.js` |
+| Email | himanshusingh95266@gmail.com | Confirmed in `site-data.js` |
+| Phone | +91 62065 60010 | Confirmed in `site-data.js` |
+| LinkedIn | https://www.linkedin.com/in/itshimanshushekhar | Confirmed in `site-data.js` |
+| Instagram | https://www.instagram.com/itshimanshushekhar | Confirmed in `site-data.js` |
+| Resume | `assets/resume/himanshu-shekhar-resume.pdf` | Included |
 
 ## Page content detected
 
@@ -48,31 +50,32 @@ The reference captures are copied from `screenshots/` without modification. They
 ### About
 
 - Intro portrait, personal origin story, approach, values, and interests.
-- Career timeline: Microsoft (2025–present), Microsoft x Tech Mahindra (2023–2025), and PlayShifu (2021–2023).
-- Education: Master of Design at O P Jindal University; Interaction Design diploma at Pearl Academy; Bachelor of Arts at IGNOU.
+- Career timeline is rendered from `experience` in `src/js/data/site-data.js`.
+- Education is rendered from `education` in `src/js/data/site-data.js`.
 
 ### Resume
 
 - Professional profile, same contact routes, expanded achievement bullets, skills, and education.
-- Skills grouped as Design, Research, AI and code, and Tools.
+- Skills grouped as Design, Research & Strategy, Tools & Software, and Technical.
+- Printable view available at `src/resume-print.html` (unlinked).
 
 ## Required production assets
 
 | Asset | Target location | Status | Notes |
 | --- | --- | --- | --- |
-| Logo SVG | `assets/branding/logo.svg` | Pending | The `ha.` mark may be recreated as text/SVG after approval. |
-| Favicon SVG | `assets/branding/favicon.svg` | Pending | Can derive from approved logo. |
-| Hero portrait | `assets/wallpaper/hero-desktop.webp` | Pending | Need original photo without copy or annotations. |
-| Mobile hero | `assets/wallpaper/hero-mobile.webp` | Pending | Can be a dedicated crop of the approved hero. |
-| About portrait | `assets/photography/portrait-about.webp` | Pending | Need original photo without screenshot UI. |
-| Interest photograph | `assets/photography/interest-cafe.webp` | Pending | Photo visible in Home reference. |
-| Microsoft Store images | `assets/projects/microsoft-store/` | Pending | Cover, screens, and film poster if applicable. |
-| Developer Center images | `assets/projects/windows-developer-center/` | Pending | NDA-safe blurred or approved media. |
-| Copilot Sports images | `assets/projects/copilot-sports/` | Pending | Cover and screen images. |
-| SMS Organizer images | `assets/projects/sms-organizer/` | Pending | Cover and selected mobile screens. |
-| Bing Travel Map images | `assets/projects/bing-travel-map/` | Pending | Cover and selected map screens. |
-| Bing Trip Planning images | `assets/projects/bing-trip-planning/` | Pending | NDA-safe approved media. |
-| Resume PDF | `assets/resume/hardik-agarwal-resume.pdf` | Pending | Must be the public version. |
+| Logo SVG | `assets/branding/logo.svg` | Included | Text mark `hs.` + “Himanshu Shekhar”. |
+| Favicon / app icons | `assets/branding/favicon.svg`, `icon-192.png`, `icon-512.png` | Included | Derived from the approved `S` mark. |
+| Hero portrait | `assets/wallpaper/himanshu-hero.png` | Included | Used by the Home hero. |
+| About portrait | `assets/wallpaper/himanshu-image.png` | Included | Used by the About hero. |
+| Microsoft Store cover | `assets/projects/microsoft-store/cover.svg` | Included | Vector mockup. |
+| Developer Center cover | `assets/projects/windows-developer-center/cover.svg` | Included | NDA-safe vector mockup. |
+| Copilot Sports cover | `assets/projects/copilot-sports/cover.svg` | Included | Vector mockup. |
+| SMS Organizer cover | `assets/projects/sms-organizer/cover.svg` | Included | Vector mockup. |
+| Bing Travel Map cover | `assets/projects/bing-travel-map/cover.svg` | Included | Vector mockup. |
+| Bing Trip Planning cover | `assets/projects/bing-trip-planning/cover.svg` | Included | Vector mockup. |
+| AI project mockups | `assets/projects/ai/*.svg` | Included | Five interface explorations. |
+| Resume PDF | `assets/resume/himanshu-shekhar-resume.pdf` | Included | Public version. |
+| Design-board thumbnails | `assets/boards/thumbs/*.jpg` | Pending | Six thumbnails exist, but the source boards and metadata have not been supplied. |
 
 ## Content decisions recorded for the build
 

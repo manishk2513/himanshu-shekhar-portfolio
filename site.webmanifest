@@ -1,8 +1,9 @@
 {
-  "name": "Hardik Agarwal — Product Designer",
-  "short_name": "Hardik A.",
-  "description": "Portfolio of Hardik Agarwal, Product Designer at Microsoft.",
+  "name": "Himanshu Shekhar — UI/UX Designer",
+  "short_name": "Himanshu S.",
+  "description": "Portfolio of Himanshu Shekhar, UI/UX Designer in Jalandhar, Punjab.",
   "start_url": "index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111111",
   "theme_color": "#121312",

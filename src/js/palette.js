@@ -1,4 +1,5 @@
-import { projects, aiProjects, site } from "./data/site-data.js";
+(function () {
+"use strict";
 
 const dialog = document.createElement("dialog");
 dialog.className = "palette-dialog";
@@ -33,17 +34,17 @@ const resultsList = dialog.querySelector(".palette-results");
 
 const items = [
   // Pages
-  { title: "Home", desc: "Return to the main overview", group: "Pages", url: "index.html", badge: "Page" },
-  { title: "Work", desc: "Browse all product case studies", group: "Pages", url: "work.html", badge: "Page" },
-  { title: "About", desc: "Design philosophy, background and journey", group: "Pages", url: "about.html", badge: "Page" },
-  { title: "Resume", desc: "Experience, skills, and printable CV", group: "Pages", url: "resume.html", badge: "Page" },
+  { title: "Home", desc: "Return to the main overview", group: "Pages", url: url("index.html"), badge: "Page" },
+  { title: "Work", desc: "Browse all product case studies", group: "Pages", url: url("src/work.html"), badge: "Page" },
+  { title: "About", desc: "Design philosophy, background and journey", group: "Pages", url: url("src/about.html"), badge: "Page" },
+  { title: "Resume", desc: "Experience, skills, and printable CV", group: "Pages", url: url("src/resume.html"), badge: "Page" },
 
   // Case Studies
   ...projects.map((p) => ({
     title: p.title,
     desc: p.summary,
     group: "Case Studies",
-    url: p.caseStudyUrl || `case-study.html?project=${p.slug}`,
+    url: url(p.caseStudyUrl || `src/projects/${p.slug}.html`),
     badge: p.nda ? "NDA" : p.metricValue
   })),
 
@@ -52,7 +53,7 @@ const items = [
     title: a.title,
     desc: a.summary,
     group: "AI Prototypes",
-    url: `ai.html#${a.slug}`,
+    url: url(`src/ai.html#${a.slug}`),
     badge: "AI"
   })),
 
@@ -85,7 +86,7 @@ const items = [
     title: "Download Resume (PDF)",
     desc: "Vector-sharp printable curriculum vitae",
     group: "Actions",
-    url: site.links.resume,
+    url: url(site.links.resume),
     badge: "Download"
   },
   {
@@ -183,14 +184,14 @@ const executeItem = (item) => {
   }
 };
 
-export const openPalette = () => {
+const openPalette = () => {
   dialog.showModal();
   input.value = "";
   renderResults("");
   input.focus();
 };
 
-export const closePalette = () => {
+const closePalette = () => {
   if (dialog.open) {
     dialog.close();
   }
@@ -264,3 +265,5 @@ document.addEventListener("click", (event) => {
     openPalette();
   }
 });
+
+})();

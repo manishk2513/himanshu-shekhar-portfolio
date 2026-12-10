@@ -45,7 +45,7 @@
   line-height: .85;
   color: rgba(245, 245, 242, 0.95);
   white-space: nowrap;
-  margin-top: 1.5vh;
+  margin: 1.5vh 0 0;
 }
 [data-theme="light"] .hero-stage__name {
   color: rgba(20, 25, 22, 0.92);
@@ -194,6 +194,19 @@
   gap: .85rem;
   flex-wrap: wrap;
 }
+[data-theme="light"] .hero-stage__lead {
+  color: #121614;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .6);
+}
+[data-theme="light"] .hero-stage__bio .eyebrow {
+  color: #b81f52;
+  text-shadow: none;
+}
+[data-theme="light"] .hero-stage .button--outline {
+  color: #121614;
+  border-color: rgba(18, 22, 20, .35);
+  background: rgba(255, 255, 255, .55);
+}
 .hero-stage .button--outline {
   color: #ffffff;
   border-color: rgba(255, 255, 255, 0.35);
@@ -243,7 +256,7 @@
   box-shadow: 0 20px 48px rgba(0,0,0,.25);
 }
 .hero__art--desktop {
-  background-image: url("../../assets/wallpaper/hero-desktop.png");
+  background-image: url("../../assets/wallpaper/himanshu-hero.png");
   background-position: center calc(50% + var(--hero-offset, 0px));
   background-size: cover;
   background-repeat: no-repeat;
@@ -1461,22 +1474,138 @@
   color: var(--ink);
   font-weight: 600;
 }
-.case-study-media-stage {
-  margin-block: var(--space-4) var(--space-6);
-  border-radius: var(--radius-card);
-  border: 1px solid var(--rule);
-  padding: clamp(2.5rem, 5vw, 5rem);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 24px 60px rgba(0,0,0,.3);
-  overflow: hidden;
+.case-study-showcase {
+  padding-block: 0 var(--space-6);
 }
-.case-study-media-stage img {
+.case-study-shot {
+  position: relative;
+  display: block;
   width: 100%;
-  max-height: 38rem;
-  object-fit: contain;
-  border-radius: 1.5rem;
-  box-shadow: 0 16px 40px rgba(0,0,0,.35);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: zoom-in;
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+}
+.case-study-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.case-study-shot__hint {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: .5rem .9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  font-size: .82rem;
+  letter-spacing: .01em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  pointer-events: none;
+}
+.case-study-shot:hover .case-study-shot__hint,
+.case-study-shot:focus-visible .case-study-shot__hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+.case-study-brief {
+  max-width: 60rem;
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+.case-study-brief__text {
+  max-width: 52rem;
+  margin-top: 1.25rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.case-study-board {
+  padding-block: var(--space-5) 0;
+  border-top: 1px solid var(--rule);
+  background: var(--surface);
+}
+.case-study-board__intro {
+  padding-bottom: var(--space-5);
+}
+.case-study-board__intro h2 {
+  margin-top: 1.25rem;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+  font-weight: 700;
+  letter-spacing: -.06em;
+  line-height: .95;
+}
+.case-study-board__intro p:last-child {
+  max-width: 52rem;
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+/* Internal scroll frame: the board lives inside a fixed-height viewport-sized
+   window so the page itself stays short; visitors scroll the frame, not the page. */
+.case-study-board__images {
+  width: 100%;
+  height: clamp(420px, 78vh, 940px);
+  overflow-y: auto;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.case-study-board__images::-webkit-scrollbar {
+  width: 10px;
+}
+.case-study-board__images::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 5px;
+}
+.case-study-board__images::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-hover);
+}
+.case-study-board__images::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Desktop only: side spacing + centered. Tablets and phones stay full-bleed. */
+@media (min-width: 1081px) {
+  .case-study-board__images {
+    width: min(100% - 22.5rem, 1920px);
+    margin-inline: auto;
+  }
+}
+.case-study-board__image {
+  display: block;
+  width: 100%;
+  max-width: 1920px;
+  height: auto;
+  margin-inline: auto;
+}
+.case-study-impact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .5rem 1rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+.case-study-impact strong {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.05em;
+  line-height: 1;
+  color: var(--pink);
+}
+.case-study-impact span {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 .case-study-narrative {
   display: grid;
@@ -1530,6 +1659,32 @@
   line-height: 1.55;
   color: var(--ink);
   margin-bottom: 1.5rem;
+}
+.case-study-interface-list {
+  list-style: none;
+  counter-reset: interface;
+  display: grid;
+  gap: 1.15rem;
+  padding: 0;
+  margin: 2rem 0 0;
+}
+.case-study-interface-list li {
+  position: relative;
+  padding-left: 2.75rem;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+.case-study-interface-list li::before {
+  counter-increment: interface;
+  content: counter(interface, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: .15rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: var(--pink);
 }
 .case-study-decisions-grid {
   display: grid;
@@ -1626,6 +1781,13 @@
   letter-spacing: -.06em;
   line-height: .95;
   margin-top: .5rem;
+}
+.next-project-teaser p {
+  max-width: 42rem;
+  margin-top: .75rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
 }
 .next-project-teaser__arrow {
   font-size: 3.5rem;

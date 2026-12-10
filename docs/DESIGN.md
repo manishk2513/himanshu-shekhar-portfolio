@@ -43,7 +43,7 @@ Exact colors can be sampled and tuned during visual QA, but every component must
 
 ### Navigation
 
-The logo is a compact `ha.` monogram paired with a name. Links are quiet until active, where a fine underline appears. The primary contact action is an off-white rounded pill. The theme control is an icon button.
+The logo is a compact `hs.` monogram paired with a name. Links are quiet until active, where a fine underline appears. The primary contact action is an off-white rounded pill. The theme control is an icon button and the search control opens the command palette.
 
 ### Buttons and links
 

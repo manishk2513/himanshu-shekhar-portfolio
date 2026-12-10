@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Page not found — Himanshu Shekhar">
     <meta name="theme-color" content="#121312">
+    <script>
+      try {
+        var storedTheme = localStorage.getItem("portfolio-theme");
+        if (storedTheme === "light" || storedTheme === "dark") {
+          document.documentElement.dataset.theme = storedTheme;
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website">
     <meta property="og:title" content="404 — Page Not Found · Himanshu Shekhar">
     <meta property="og:description" content="The screen or route you’re looking for doesn’t exist or has moved.">
@@ -34,12 +42,18 @@
         <span class="brand__name">Himanshu Shekhar</span>
       </a>
       <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
-        <a href="work.html" data-nav="work">Work</a>
-        <a href="about.html" data-nav="about">About</a>
-        <a href="resume.html" data-nav="resume">Resume</a>
+        <a href="src/work.html" data-nav="work">Work</a>
+        <a href="src/ai.html" data-nav="ai">Built with AI</a>
+        <a href="src/about.html" data-nav="about">About</a>
+        <a href="src/resume.html" data-nav="resume">Resume</a>
         <a class="button button--light button--compact" href="#contact">Get in touch</a>
       </nav>
       <div class="header-actions">
+        <button class="search-trigger" type="button" data-palette-trigger aria-label="Search site (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16" y1="16" x2="21" y2="21"></line></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
         <button class="theme-toggle" type="button" aria-label="Switch to light theme"><span aria-hidden="true">☼</span></button>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation menu">
           <span></span><span></span>
@@ -54,7 +68,7 @@
         <p>The screen or route you’re looking for doesn’t exist, was moved, or hasn’t been shipped yet. Return to the main stage or check out recent case studies.</p>
         <div class="error-actions">
           <a class="button button--light" href="index.html">Back to Home</a>
-          <a class="button button--outline" href="work.html">View Case Studies</a>
+          <a class="button button--outline" href="src/work.html">View Case Studies</a>
         </div>
       </section>
 
@@ -104,17 +118,20 @@
     <footer class="site-footer">
       <p>© <span data-current-year>2026</span> Himanshu Shekhar · Jalandhar, Punjab, India</p>
       <nav aria-label="Footer navigation">
-        <a href="work.html">Work</a>
-        <a href="about.html">About</a>
-        <a href="resume.html">Resume</a>
+        <a href="src/work.html">Work</a>
+        <a href="src/ai.html">Built with AI</a>
+        <a href="src/about.html">About</a>
+        <a href="src/resume.html">Resume</a>
         <a href="#main-content">Back to top ↑</a>
       </nav>
     </footer>
 
-    <script type="module" src="src/js/shared.js"></script>
-    <script type="module" src="src/js/navigation.js"></script>
-    <script type="module" src="src/js/toast.js"></script>
-    <script type="module" src="src/js/palette.js"></script>
-    <script type="module" src="src/js/motion.js"></script>
+    <script defer src="src/js/paths.js"></script>
+    <script defer src="src/js/data/site-data.js"></script>
+    <script defer src="src/js/shared.js"></script>
+    <script defer src="src/js/navigation.js"></script>
+    <script defer src="src/js/toast.js"></script>
+    <script defer src="src/js/palette.js"></script>
+    <script defer src="src/js/motion.js"></script>
   </body>
 </html>

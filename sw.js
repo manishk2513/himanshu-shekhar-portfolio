@@ -1,14 +1,19 @@
-const CACHE_NAME = "portfolio-v4-cache-v3";
+const CACHE_NAME = "portfolio-v4-cache-v10";
 
 const PRECACHE_ASSETS = [
   "./",
   "index.html",
-  "work.html",
-  "case-study.html",
-  "ai.html",
-  "about.html",
-  "resume.html",
   "404.html",
+  "src/work.html",
+  "src/about.html",
+  "src/resume.html",
+  "src/ai.html",
+  "src/projects/ajio.html",
+  "src/projects/apple-homepage.html",
+  "src/projects/aqua-smart.html",
+  "src/projects/mynzo.html",
+  "src/projects/plant-care.html",
+  "src/projects/safar-solo-travel.html",
   "site.webmanifest",
   "src/css/tokens.css",
   "src/css/base.css",
@@ -16,6 +21,8 @@ const PRECACHE_ASSETS = [
   "src/css/components.css",
   "src/css/sections.css",
   "src/css/responsive.css",
+  "src/js/paths.js",
+  "src/js/data/site-data.js",
   "src/js/shared.js",
   "src/js/navigation.js",
   "src/js/toast.js",
@@ -24,12 +31,24 @@ const PRECACHE_ASSETS = [
   "src/js/modal.js",
   "src/js/work.js",
   "src/js/ai.js",
-  "src/js/case-study.js",
-  "src/js/data/site-data.js",
+  "src/js/about.js",
+  "src/js/resume.js",
   "assets/branding/favicon.svg",
   "assets/branding/logo.svg",
   "assets/branding/icon-192.png",
-  "assets/branding/icon-512.png"
+  "assets/branding/icon-512.png",
+  "assets/resume/himanshu-shekhar-resume.pdf",
+  "assets/ui ux/ajio-cover.webp",
+  "assets/ui ux/apple-homepage-cover.webp",
+  "assets/ui ux/aqua-smart-cover.webp",
+  "assets/ui ux/mynzo-cover.webp",
+  "assets/ui ux/plant-care-cover.webp",
+  "assets/ui ux/safar-solo-travel-cover.webp",
+  "assets/projects/ai/windows-app-trust.svg",
+  "assets/projects/ai/craft-check.svg",
+  "assets/projects/ai/developer-center-vibe-coded.svg",
+  "assets/projects/ai/figma-to-storybook.svg",
+  "assets/projects/ai/windows-xaml-skill.svg"
 ];
 
 self.addEventListener("install", (event) => {

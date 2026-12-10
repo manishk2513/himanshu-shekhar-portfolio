@@ -1,3 +1,5 @@
+(function () {
+"use strict";
 let container = document.querySelector(".toast-container");
 
 if (!container) {
@@ -7,7 +9,7 @@ if (!container) {
   document.body.appendChild(container);
 }
 
-export const showToast = (message, duration = 3000) => {
+const showToast = (message, duration = 3000) => {
   const toast = document.createElement("div");
   toast.className = "toast";
   toast.innerHTML = `<span class="toast__icon">✓</span> <span>${message}</span>`;
@@ -36,3 +38,5 @@ document.addEventListener("click", (event) => {
     }
   }
 });
+
+})();

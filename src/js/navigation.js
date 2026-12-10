@@ -1,3 +1,5 @@
+(function () {
+"use strict";
 const page = document.body.dataset.page;
 const nav = document.querySelector(".primary-nav");
 const menuButton = document.querySelector(".menu-toggle");
@@ -76,3 +78,5 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("scroll", () => {
   document.body.classList.toggle("has-scrolled", window.scrollY > 12);
 }, { passive: true });
+
+})();

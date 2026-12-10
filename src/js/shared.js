@@ -1,3 +1,6 @@
+(function () {
+"use strict";
+
 const yearNodes = document.querySelectorAll("[data-current-year]");
 
 document.documentElement.dataset.js = "true";
@@ -8,6 +11,8 @@ yearNodes.forEach((node) => {
 
 if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.protocol === "http:")) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register(url("sw.js")).catch(() => {});
   });
 }
+
+})();

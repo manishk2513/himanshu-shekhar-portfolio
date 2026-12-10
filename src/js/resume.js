@@ -1,4 +1,5 @@
-import { education, experience, skills } from "./data/site-data.js";
+(function () {
+"use strict";
 
 const experienceList = document.querySelector("[data-resume-experience]");
 const skillsList = document.querySelector("[data-skills-list]");
@@ -17,3 +18,5 @@ if (skillsList) {
 if (educationList) {
   educationList.innerHTML = education.map((item) => `<li><strong>${item.degree}</strong><span>${item.institution}, ${item.period}</span></li>`).join("");
 }
+
+})();

@@ -2,7 +2,7 @@
 
 ## 1. Product summary
 
-Build a personal product-design portfolio that faithfully translates the supplied desktop screenshots into a fast, accessible static website. The site presents Hardik Agarwal's work, design approach, career history, tools, and contact routes through four pages: Home, Work, About, and Resume.
+Build a personal product-design portfolio that faithfully translates the supplied desktop screenshots into a fast, accessible static website. The site presents Himanshu Shekhar's work, design approach, career history, tools, and contact routes through five primary pages (Home, Work, Built with AI, About, and Resume) plus six per-project case studies.
 
 The visual character is editorial and confident: an ink-black canvas, oversized off-white typography, thin rules, compact metadata, vivid project color blocks, and a recurring pink call to action.
 
@@ -24,20 +24,22 @@ Secondary: engineers, product managers, and people reviewing AI-assisted prototy
 | Page | Purpose | Required sections |
 | --- | --- | --- |
 | Home (`index.html`) | Establish identity and surface the strongest work | Hero, personal story, operating principles, selected work, AI work, testimonials, experience, tools, interests, contact CTA |
-| Work (`work.html`) | Let visitors compare projects and open case studies | Intro, project index, NDA indicators, media, role, outcome metrics, Built with AI promo, contact CTA |
-| About (`about.html`) | Explain background and design philosophy | Hero portrait, four personal principles, career timeline, education, contact CTA |
-| Resume (`resume.html`) | Provide an efficient, printable account of experience | Summary, download action, experience achievements, skills, education, contact CTA |
+| Work (`src/work.html`) | Let visitors compare projects and open case studies | Intro, project index, NDA indicators, media, role, outcome metrics, Built with AI promo, contact CTA |
+| Built with AI (`src/ai.html`) | Show AI-assisted apps, tools, and prototypes | Intro manifesto, AI project grid with lightbox previews, contact CTA |
+| Case studies (`src/projects/<slug>.html`) | Tell the full story of one flagship project | Hero, context, challenge, key decisions, interface, impact, NDA notice, next case study |
+| About (`src/about.html`) | Explain background and design philosophy | Hero portrait, four personal principles, career timeline, education, contact CTA |
+| Resume (`src/resume.html`) | Provide an efficient, printable account of experience | Summary, download action, experience achievements, skills, education, contact CTA |
 
 Initial featured projects: Microsoft Store, Windows Developer Center, Copilot Sports, SMS Organizer, Bing Travel Map, and Bing Trip Planning.
 
 ## 5. Functional requirements
 
 - Shared desktop and mobile navigation with active-page state, a working theme toggle, and an obvious contact action.
-- In the first release, “Built with AI” navigates to the dedicated Home-page section because no standalone reference screenshot was supplied for it.
+- “Built with AI” is a standalone page (`src/ai.html`) with its own project grid and lightbox previews.
 - Internal anchors and page links must work without JavaScript; JavaScript adds enhancement only.
 - Project cards link to their case-study pages or intentionally marked placeholders until case studies are supplied.
 - “Watch the film” opens an accessible video modal only where a video URL is available.
-- Resume download points to `assets/resume/hardik-agarwal-resume.pdf` when supplied.
+- Resume download points to `assets/resume/himanshu-shekhar-resume.pdf`.
 - Contact links support email, telephone, LinkedIn, Instagram, and resume download.
 - A back-to-top control appears in the footer and works by mouse, keyboard, and touch.
 - Content is stored in one data module so shared project details do not diverge between Home and Work.
@@ -56,7 +58,7 @@ This release is a static portfolio. It excludes authentication, CMS editing, ana
 
 ## 8. Acceptance criteria
 
-- All four reference pages have a corresponding responsive page with the same section order and recognizable visual hierarchy.
+- All five primary pages and all six case studies have corresponding responsive pages with the same section order and recognizable visual hierarchy.
 - Navigation, contact routes, resume download, project links, and video actions operate correctly.
 - Asset categories are isolated under `assets/`, with project media never mixed with photography or brand files.
 - Replacing a project image or adding a project changes only its own asset directory and the central data record.

@@ -1,4 +1,5 @@
-import { aiProjects } from "./data/site-data.js";
+(function () {
+"use strict";
 
 const aiList = document.querySelector("[data-ai-project-list]");
 
@@ -6,8 +7,8 @@ if (aiList) {
   aiList.innerHTML = aiProjects.map((project) => `
     <article class="ai-card" id="${project.slug}">
       <div class="ai-card__media">
-        <button class="ai-card__media-trigger" type="button" data-modal-trigger data-modal-image="assets/projects/ai/${project.slug}.svg" data-modal-title="${project.title} — AI Exploration" data-modal-alt="${project.title} preview">
-          <img src="assets/projects/ai/${project.slug}.svg" alt="${project.title} preview" loading="lazy">
+        <button class="ai-card__media-trigger" type="button" data-modal-trigger data-modal-image="${url(`assets/projects/ai/${project.slug}.svg`)}" data-modal-title="${project.title} — AI Exploration" data-modal-alt="${project.title} preview">
+          <img src="${url(`assets/projects/ai/${project.slug}.svg`)}" alt="${project.title} preview" loading="lazy">
           <span class="visually-hidden">View ${project.title} preview</span>
         </button>
       </div>
@@ -33,3 +34,5 @@ if (aiList) {
     }
   }
 }
+
+})();
