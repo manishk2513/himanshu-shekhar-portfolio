@@ -33,6 +33,75 @@
     <link rel="stylesheet" href="../src/css/components.css">
     <link rel="stylesheet" href="../src/css/sections.css">
     <link rel="stylesheet" href="../src/css/responsive.css">
+    <style>
+      /* Resume page spacing: tighten the section rhythm so the content stays the focus. */
+      .page-resume .resume-intro { margin-top: clamp(2rem, 4vw, 6rem);
+        padding-block: clamp(1rem, 2vw, 2rem) clamp(2rem, 3vw, 3rem);
+      }
+      .page-resume .resume-intro > div > p:not(.eyebrow) {
+        margin-top: 1.75rem;
+      }
+      .page-resume .contact-line {
+        margin-top: 2rem;
+      }
+      .page-resume .resume-content.section-space {
+        padding-block: clamp(3.5rem, 6vw, 6rem) clamp(2rem, 3vw, 2.75rem);
+      }
+      .page-resume .resume-bottom.section-space {
+        padding-block: clamp(2rem, 3vw, 2.75rem) clamp(3.5rem, 6vw, 6rem);
+      }
+      .page-resume .resume-role {
+        padding-block: clamp(3rem, 4vw, 4rem);
+      }
+      .page-resume .resume-role ul {
+        gap: 1.25rem;
+      }
+      .page-resume .resume-role:last-of-type {
+        padding-bottom: clamp(1.5rem, 2vw, 2rem);
+      }
+      .page-resume .resume-bottom section {
+        margin-top: 2rem;
+      }
+      .page-resume .resume-bottom ul {
+        margin-top: 2rem;
+        gap: 2rem;
+      }
+      .page-resume .skill-chips span {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        transition: color 240ms var(--ease), border-color 240ms var(--ease), transform 240ms var(--ease);
+      }
+      .page-resume .skill-chips span::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--pink);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 320ms var(--ease);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .page-resume .skill-chips span:hover {
+          color: #171717;
+          border-color: var(--pink);
+          transform: translateY(-2px);
+        }
+        .page-resume .skill-chips span:hover::before {
+          transform: scaleX(1);
+        }
+      }
+      .page-resume .contact-field {
+        padding-block: clamp(5rem, 9vw, 10rem);
+      }
+      .page-resume .contact-field__heading {
+        margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+      }
+      .page-resume .contact-field__email {
+        margin-bottom: 1.5rem;
+      }
+    </style>
   </head>
   <body data-base="../" class="page page-resume" data-page="resume">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -73,7 +142,7 @@
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="button button--pink" href="../assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <a class="button button--pink" href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Download PDF <span aria-hidden="true">↓</span></a>
       </section>
 
       <section class="resume-content section-shell section-space">
@@ -137,7 +206,7 @@
             <a href="tel:+916206560010">+91 62065 60010</a>
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="../assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+            <a href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>

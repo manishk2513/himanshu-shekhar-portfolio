@@ -12,7 +12,7 @@ const site = {
   links: {
     linkedin: "https://www.linkedin.com/in/itshimanshushekhar",
     instagram: "https://www.instagram.com/itshimanshushekhar",
-    resume: "assets/resume/himanshu-shekhar-resume.pdf",
+    resume: "assets/resume/Himanshu Shekhar – CV .pdf",
   },
 };
 

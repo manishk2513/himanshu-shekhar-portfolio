@@ -152,7 +152,7 @@
               <p class="hero-stage__lead">I design user-centered interfaces, wireframes, prototypes, and visual assets with research-driven craft.</p>
               <div class="hero-stage__actions">
                 <a class="button button--light" href="#featured-work">View work <span aria-hidden="true">&darr;</span></a>
-                <a class="button button--outline" href="assets/resume/himanshu-shekhar-resume.pdf" download="Himanshu-Shekhar-CV.pdf">Resume <span aria-hidden="true">&nearr;</span></a>
+                <a class="button button--outline" href="assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu-Shekhar-CV.pdf">Resume <span aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
           </div>
@@ -169,7 +169,7 @@
       </section>
 
       <section class="manifesto section-shell section-space" aria-labelledby="manifesto-heading">
-        <h2 id="manifesto-heading">Design is communication.<br>I turn ideas into working prototypes early, so everyone in the room sees the problem through the same lens.</h2>
+        <h2 id="manifesto-heading" data-scroll-lit><span class="lit-line">Design is communication.</span><span class="lit-line">I turn ideas into working prototypes early, so everyone in the room sees the problem through the same lens.</span></h2>
       </section>
 
       <section class="process-grid section-shell section-space" aria-label="Design process">
@@ -190,59 +190,268 @@
         </article>
       </section>
 
-      <section class="section-shell section-space" aria-labelledby="featured-work-heading">
+      <section class="section-shell section-space home-disciplines" aria-labelledby="featured-work-heading">
         <div class="section-heading section-heading--center">
           <h2 id="featured-work-heading">Selected<br>work<span>.</span></h2>
-          <p>UI/UX projects across e-commerce, responsive web, and mobile product design.</p>
+          <p>Three disciplines. Roll a stack to move through the projects inside it.</p>
         </div>
-        <div class="featured-work">
-          <article class="feature-card feature-card--store">
-            <div class="feature-card__copy">
-              <h3>AJIO</h3>
-              <p>A calmer path to the right product.</p>
-              <p class="feature-card__description">I reworked the homepage hierarchy and made order cancellation feel clear instead of final and opaque.</p>
-              <div class="feature-card__metrics">
-                <span><b>Homepage</b>Clearer content bands</span>
-                <span><b>Cancellation</b>Expectations set up front</span>
+
+        <div class="discipline-grid">
+          <article class="discipline-stack" data-discipline-stack>
+            <header class="discipline-stack__head">
+              <div class="discipline-stack__intro">
+                <h3 class="discipline-stack__name">UI/UX Design</h3>
+                <p class="discipline-stack__blurb">Interfaces, flows and design systems.</p>
               </div>
-              <a class="button button--light" href="src/projects/ajio.html">Read case study <span aria-hidden="true">↗</span></a>
+              <div class="discipline-stack__nav">
+                <button class="discipline-stack__arrow" type="button" aria-label="Previous UI/UX Design project" data-stack-prev>‹</button>
+                <span class="discipline-stack__count" aria-hidden="true"><b data-stack-now>01</b><i>/</i><span data-stack-total>06</span></span>
+                <button class="discipline-stack__arrow" type="button" aria-label="Next UI/UX Design project" data-stack-next>›</button>
+              </div>
+            </header>
+
+            <div class="discipline-stack__viewport">
+              <div class="discipline-stack__stage" role="list" aria-label="UI/UX Design projects" tabindex="0" data-stack-stage>
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/ajio.html" aria-label="AJIO — E-commerce UX. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/ajio-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">E-commerce UX</span>
+                        <strong class="work-card__title">AJIO</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/apple-homepage.html" aria-label="Apple Homepage — Web UI study. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/apple-homepage-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Web UI study</span>
+                        <strong class="work-card__title">Apple Homepage</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/aqua-smart.html" aria-label="Aqua Smart — Product concept. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/aqua-smart-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Product concept</span>
+                        <strong class="work-card__title">Aqua Smart</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/mynzo.html" aria-label="MYNZO — Shopping app. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/mynzo-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Shopping app</span>
+                        <strong class="work-card__title">MYNZO</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/plant-care.html" aria-label="Plant Care — Mobile app. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/plant-care-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Mobile app</span>
+                        <strong class="work-card__title">Plant Care</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <a class="work-card__link" href="src/projects/safar-solo-travel.html" aria-label="Safar — Solo travel and safety. Open case study.">
+                    <span class="work-card__media">
+                      <img src="assets/ui ux/safar-solo-travel-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Solo travel &amp; safety</span>
+                        <strong class="work-card__title">Safar</strong>
+                      </span>
+                      <span class="work-card__open" aria-hidden="true">↗</span>
+                    </span>
+                  </a>
+                </article>
+              </div>
             </div>
-            <div class="feature-card__media">
-              <img src="assets/ui ux/ajio-cover.webp" alt="AJIO homepage and order cancellation case-study board" loading="lazy">
-            </div>
+
+            <div class="discipline-stack__progress" aria-hidden="true"><i data-stack-progress></i></div>
+            <p class="discipline-stack__hint">Scroll or drag to browse</p>
+            <p class="visually-hidden" aria-live="polite" data-stack-live>Project 1 of 6: AJIO</p>
           </article>
 
-          <article class="feature-card feature-card--developer">
-            <div class="feature-card__copy">
-              <h3>Apple<br>Homepage</h3>
-              <p>One product, one moment, one action.</p>
-              <p class="feature-card__description">A responsive web study recreating Apple’s editorial pacing with generous space and type-led hierarchy.</p>
-              <div class="feature-card__metrics">
-                <span><b>Responsive</b>Desktop, tablet and mobile</span>
-                <span><b>Type-led</b>Hierarchy before decoration</span>
+          <article class="discipline-stack" data-discipline-stack>
+            <header class="discipline-stack__head">
+              <div class="discipline-stack__intro">
+                <h3 class="discipline-stack__name">Graphic Design</h3>
+                <p class="discipline-stack__blurb">Identity, layout and visual language.</p>
               </div>
-              <a class="button button--dark" href="src/projects/apple-homepage.html">Read case study <span aria-hidden="true">↗</span></a>
+              <div class="discipline-stack__nav">
+                <button class="discipline-stack__arrow" type="button" aria-label="Previous Graphic Design project" data-stack-prev>‹</button>
+                <span class="discipline-stack__count" aria-hidden="true"><b data-stack-now>01</b><i>/</i><span data-stack-total>03</span></span>
+                <button class="discipline-stack__arrow" type="button" aria-label="Next Graphic Design project" data-stack-next>›</button>
+              </div>
+            </header>
+
+            <div class="discipline-stack__viewport">
+              <div class="discipline-stack__stage" role="list" aria-label="Graphic Design projects" tabindex="0" data-stack-stage>
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #bb234a; --art-b: #5f1029; --art-ink: #fff7f5;">
+                      <span class="work-card__glyph" aria-hidden="true">GR</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Identity</span>
+                        <strong class="work-card__title">Brand Identity</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #f3a64c; --art-b: #a34f10; --art-ink: #1a120a;">
+                      <span class="work-card__glyph" aria-hidden="true">GR</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Editorial</span>
+                        <strong class="work-card__title">Poster Series</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #315cd3; --art-b: #172a66; --art-ink: #f3f6ff;">
+                      <span class="work-card__glyph" aria-hidden="true">GR</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Packaging</span>
+                        <strong class="work-card__title">Product Packaging</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+              </div>
             </div>
-            <div class="feature-card__media">
-              <img src="assets/ui ux/apple-homepage-cover.webp" alt="Apple homepage responsive UI study board" loading="lazy">
-            </div>
+
+            <div class="discipline-stack__progress" aria-hidden="true"><i data-stack-progress></i></div>
+            <p class="discipline-stack__hint">Scroll or drag to browse</p>
+            <p class="visually-hidden" aria-live="polite" data-stack-live>Project 1 of 3: Brand Identity</p>
           </article>
 
-          <article class="feature-card feature-card--copilot">
-            <div class="feature-card__copy">
-              <h3>MYNZO</h3>
-              <p>Shopping with a clear voice.</p>
-              <p class="feature-card__description">A mobile shopping concept built around a bold lime identity and a fast product-discovery flow.</p>
-              <div class="feature-card__metrics">
-                <span><b>Mobile UI</b>Onboarding and discovery</span>
-                <span><b>Identity</b>Bold, recognisable, uncluttered</span>
+          <article class="discipline-stack" data-discipline-stack>
+            <header class="discipline-stack__head">
+              <div class="discipline-stack__intro">
+                <h3 class="discipline-stack__name">Game Design</h3>
+                <p class="discipline-stack__blurb">Systems, loops and playable interfaces.</p>
               </div>
-              <a class="button button--light" href="src/projects/mynzo.html">Read case study <span aria-hidden="true">↗</span></a>
+              <div class="discipline-stack__nav">
+                <button class="discipline-stack__arrow" type="button" aria-label="Previous Game Design project" data-stack-prev>‹</button>
+                <span class="discipline-stack__count" aria-hidden="true"><b data-stack-now>01</b><i>/</i><span data-stack-total>03</span></span>
+                <button class="discipline-stack__arrow" type="button" aria-label="Next Game Design project" data-stack-next>›</button>
+              </div>
+            </header>
+
+            <div class="discipline-stack__viewport">
+              <div class="discipline-stack__stage" role="list" aria-label="Game Design projects" tabindex="0" data-stack-stage>
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #d5e85d; --art-b: #7c8b1b; --art-ink: #111711;">
+                      <span class="work-card__glyph" aria-hidden="true">GD</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Systems</span>
+                        <strong class="work-card__title">Core Loop</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #216857; --art-b: #0c2f27; --art-ink: #eefaf4;">
+                      <span class="work-card__glyph" aria-hidden="true">GD</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Levels</span>
+                        <strong class="work-card__title">Level Flow</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+
+                <article class="work-card" role="listitem">
+                  <div class="work-card__link work-card__link--static">
+                    <span class="work-card__media work-card__media--art" style="--art-a: #f6537d; --art-b: #851636; --art-ink: #fff4f7;">
+                      <span class="work-card__glyph" aria-hidden="true">GD</span>
+                      <span class="work-card__note">In progress</span>
+                    </span>
+                    <span class="work-card__foot">
+                      <span class="work-card__copy">
+                        <span class="work-card__chip">Interface</span>
+                        <strong class="work-card__title">HUD &amp; Menus</strong>
+                      </span>
+                      <span class="work-card__open work-card__open--soon" aria-hidden="true">Soon</span>
+                    </span>
+                  </div>
+                </article>
+              </div>
             </div>
-            <div class="feature-card__media">
-              <img src="assets/ui ux/mynzo-cover.webp" alt="MYNZO shopping app concept board" loading="lazy">
-            </div>
+
+            <div class="discipline-stack__progress" aria-hidden="true"><i data-stack-progress></i></div>
+            <p class="discipline-stack__hint">Scroll or drag to browse</p>
+            <p class="visually-hidden" aria-live="polite" data-stack-live>Project 1 of 3: Core Loop</p>
           </article>
+        </div>
+
+        <div class="discipline-grid__foot">
+          <a class="button button--light" href="src/work.html">See all projects <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -354,7 +563,7 @@
             <a href="tel:+916206560010">+91 62065 60010</a>
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+            <a href="assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -378,5 +587,6 @@
     <script defer src="src/js/palette.js"></script>
     <script defer src="src/js/motion.js"></script>
     <script defer src="src/js/modal.js"></script>
+    <script defer src="src/js/home-deck.js"></script>
   </body>
 </html>

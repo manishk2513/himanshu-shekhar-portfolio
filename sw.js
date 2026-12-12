@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-v4-cache-v21";
+const CACHE_NAME = "portfolio-v4-cache-v29";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -28,6 +28,7 @@ const PRECACHE_ASSETS = [
   "src/js/palette.js",
   "src/js/motion.js",
   "src/js/modal.js",
+  "src/js/home-deck.js",
   "src/js/work.js",
   "src/js/about.js",
   "src/js/resume.js",
@@ -35,7 +36,7 @@ const PRECACHE_ASSETS = [
   "assets/branding/logo.svg",
   "assets/branding/icon-192.png",
   "assets/branding/icon-512.png",
-  "assets/resume/himanshu-shekhar-resume.pdf",
+  "assets/resume/Himanshu Shekhar – CV .pdf",
   "assets/ui ux/ajio-cover.webp",
   "assets/ui ux/apple-homepage-cover.webp",
   "assets/ui ux/aqua-smart-cover.webp",

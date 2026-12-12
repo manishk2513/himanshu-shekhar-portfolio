@@ -88,12 +88,15 @@ p {
 blockquote {
   margin: 0;
 }
-html[data-js="true"][data-motion="full"] [data-reveal] {
+/* :where() keeps the scroll-reveal at the lowest possible specificity so
+   component states (:hover on a quote card, for instance) can override the
+   resting transform once the element has been revealed. */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal] {
   opacity: 0;
   transform: translateY(1.5rem);
   transition: opacity 560ms var(--ease), transform 560ms var(--ease);
 }
-html[data-js="true"][data-motion="full"] [data-revealed] {
+:where(html[data-js="true"][data-motion="full"]) [data-revealed] {
   opacity: 1;
   transform: translateY(0);
 }

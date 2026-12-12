@@ -39,7 +39,7 @@ Initial featured projects: Microsoft Store, Windows Developer Center, Copilot Sp
 - Internal anchors and page links must work without JavaScript; JavaScript adds enhancement only.
 - Project cards link to their case-study pages or intentionally marked placeholders until case studies are supplied.
 - “Watch the film” opens an accessible video modal only where a video URL is available.
-- Resume download points to `assets/resume/himanshu-shekhar-resume.pdf`.
+- Resume download points to `assets/resume/Himanshu Shekhar – CV .pdf`.
 - Contact links support email, telephone, LinkedIn, Instagram, and resume download.
 - A back-to-top control appears in the footer and works by mouse, keyboard, and touch.
 - Content is stored in one data module so shared project details do not diverge between Home and Work.

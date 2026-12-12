@@ -10,7 +10,7 @@ updateMotionPreference();
 reducedMotion.addEventListener("change", updateMotionPreference);
 
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const revealTargets = document.querySelectorAll("main > section, .project-row, .feature-card, .quote, .ai-card");
+  const revealTargets = document.querySelectorAll("main > section, .project-row, .quote, .ai-card");
   revealTargets.forEach((element) => element.dataset.reveal = "");
 
   const observer = new IntersectionObserver((entries, activeObserver) => {
@@ -214,6 +214,81 @@ if (heroStage) {
   if (heroPhoto && !heroPhoto.complete) heroPhoto.addEventListener("load", requestPosition, { once: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(requestPosition);
   window.addEventListener("resize", requestPosition, { passive: true });
+}
+
+/* Manifesto letter reveal: the sentence starts grey, like an untouched
+   placeholder, and letters switch to full ink one by one as the block rises
+   through the lower half of the viewport. It is driven purely by scroll
+   position, so scrolling back up returns the letters to grey. */
+const litText = document.querySelector("[data-scroll-lit]");
+
+if (litText) {
+  const lines = Array.from(litText.querySelectorAll(".lit-line"));
+  const characters = [];
+
+  lines.forEach((line) => {
+    const words = line.textContent.trim().split(/\s+/).filter(Boolean);
+    line.textContent = "";
+    words.forEach((word, index) => {
+      const wordElement = document.createElement("span");
+      wordElement.className = "lit-word";
+      Array.from(word).forEach((character) => {
+        const characterElement = document.createElement("span");
+        characterElement.className = "lit-char";
+        characterElement.textContent = character;
+        wordElement.appendChild(characterElement);
+        characters.push(characterElement);
+      });
+      line.appendChild(wordElement);
+      if (index < words.length - 1) line.appendChild(document.createTextNode(" "));
+    });
+  });
+
+  if (characters.length) {
+    const clamp01 = (value) => Math.min(1, Math.max(0, value));
+    let litCount = 0;
+    let frameRequested = false;
+
+    const applyLitCount = (count) => {
+      if (count === litCount) return;
+      const from = Math.min(litCount, count);
+      const to = Math.max(litCount, count);
+      for (let index = from; index < to; index += 1) {
+        characters[index].classList.toggle("is-lit", index < count);
+      }
+      litCount = count;
+    };
+
+    const measure = () => {
+      const viewportHeight = window.innerHeight || 1;
+      const rect = litText.getBoundingClientRect();
+      // 0 = the block is still below the fold, 1 = it has settled in the
+      // upper third. The long span keeps the lighting slow and legible.
+      const progress = clamp01((viewportHeight - rect.top) / (viewportHeight * 0.72));
+      applyLitCount(Math.round(progress * characters.length));
+    };
+
+    const onScroll = () => {
+      if (frameRequested) return;
+      frameRequested = true;
+      window.requestAnimationFrame(() => {
+        frameRequested = false;
+        measure();
+      });
+    };
+
+    if (reducedMotion.matches) {
+      applyLitCount(characters.length);
+    } else {
+      measure();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) applyLitCount(characters.length);
+        else measure();
+      });
+    }
+  }
 }
 
 })();

@@ -15,7 +15,7 @@ The reference captures are copied from `screenshots/` without modification. They
 
 `assets/wallpaper/hero-fallback-from-reference.png` is a temporary crop derived from the Home reference. It gives the in-progress Home hero a visual anchor and must be replaced by an approved original portrait before publication.
 
-`assets/photography/portrait-about-fallback-from-reference.png` is a temporary crop derived from the About reference. It is used only until the original portrait is supplied.
+Removed: `assets/photography/portrait-about-fallback-from-reference.png` is no longer referenced by any page. Supply the original portrait under `assets/photography/` when available.
 
 ## Identity and contact content detected
 
@@ -28,7 +28,7 @@ The reference captures are copied from `screenshots/` without modification. They
 | Phone | +91 62065 60010 | Confirmed in `site-data.js` |
 | LinkedIn | https://www.linkedin.com/in/itshimanshushekhar | Confirmed in `site-data.js` |
 | Instagram | https://www.instagram.com/itshimanshushekhar | Confirmed in `site-data.js` |
-| Resume | `assets/resume/himanshu-shekhar-resume.pdf` | Included |
+| Resume | `assets/resume/Himanshu Shekhar – CV .pdf` | Included |
 
 ## Page content detected
 
@@ -74,7 +74,7 @@ The reference captures are copied from `screenshots/` without modification. They
 | Bing Travel Map cover | `assets/projects/bing-travel-map/cover.svg` | Included | Vector mockup. |
 | Bing Trip Planning cover | `assets/projects/bing-trip-planning/cover.svg` | Included | Vector mockup. |
 | AI project mockups | `assets/projects/ai/*.svg` | Included | Five interface explorations. |
-| Resume PDF | `assets/resume/himanshu-shekhar-resume.pdf` | Included | Public version. |
+| Resume PDF | `assets/resume/Himanshu Shekhar – CV .pdf` | Included | Public version. |
 | Design-board thumbnails | `assets/boards/thumbs/*.jpg` | Pending | Six thumbnails exist, but the source boards and metadata have not been supplied. |
 
 ## Content decisions recorded for the build

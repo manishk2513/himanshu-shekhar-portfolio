@@ -33,6 +33,52 @@
     <link rel="stylesheet" href="../src/css/components.css">
     <link rel="stylesheet" href="../src/css/sections.css">
     <link rel="stylesheet" href="../src/css/responsive.css">
+    <style>
+      /* About page: education layout and a tighter section rhythm. */
+      .page-about .education-section {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: clamp(3rem, 6vw, 6rem);
+        align-items: start;
+      }
+      .page-about .education-section__main,
+      .page-about .education-section__aside {
+        min-width: 0;
+      }
+      .page-about .education-section ul {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        margin: 2.5rem 0 0;
+      }
+      .page-about .about-hero {
+        padding-block: clamp(1.75rem, 3.5vw, 3.5rem) clamp(4rem, 7vw, 7rem);
+      }
+      .page-about .story-rows {
+        padding-block: clamp(2rem, 3vw, 3rem);
+      }
+      .page-about .career-section,
+      .page-about .education-section {
+        padding-block: clamp(1.75rem, 2vw, 2rem);
+      }
+      .page-about .story-rows article {
+        padding-block: clamp(1.75rem, 2vw, 2rem);
+      }
+      .page-about .career-section > .section-label {
+        margin-bottom: clamp(1.5rem, 2vw, 2rem);
+      }
+      .page-about .timeline-item {
+        min-height: 0;
+        padding-bottom: clamp(1.75rem, 2vw, 2rem);
+      }
+      .page-about .contact-field {
+        padding-block: clamp(5rem, 9vw, 9rem);
+      }
+      @media (max-width: 900px) {
+        .page-about .education-section {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
   </head>
   <body data-base="../" class="page page-about" data-page="about">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -107,17 +153,17 @@
       </section>
 
       <section class="education-section section-shell section-space">
-        <div>
+        <div class="education-section__main">
           <h2>Education</h2>
+          <ul data-education-list><!-- static-fallback:start -->
+<li><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
+<!-- static-fallback:end --></ul>
         </div>
-        <div>
+        <div class="education-section__aside">
           <h2>The short version</h2>
           <p>Roles, results and skills on one page, with a PDF you can share.</p>
           <a class="text-link" href="resume.html">Read my resume <span aria-hidden="true">↗</span></a>
         </div>
-        <ul data-education-list><!-- static-fallback:start -->
-<li><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
-<!-- static-fallback:end --></ul>
       </section>
 
       <section class="contact-field" id="contact" aria-labelledby="contact-heading">
@@ -157,7 +203,7 @@
             <a href="tel:+916206560010">+91 62065 60010</a>
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="../assets/resume/himanshu-shekhar-resume.pdf" download="himanshu-shekhar-resume.pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+            <a href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>

@@ -58,7 +58,7 @@
 - Built authentic SVG interface mockups for all 6 projects (Microsoft Store, Windows Developer Center NDA, Copilot Sports, SMS Organizer, Bing Travel Map, Bing Trip Planning NDA).
 - Extracted and cropped clean authentic photography for Hero, About portrait, and Curiosity cafe scene.
 - Added animated concentric typographic SVG ring system to the "Bring me a hard problem" section with full contact links (Phone, LinkedIn, Instagram, Resume PDF).
-- Generated vector-text printable resume PDF (`assets/resume/himanshu-shekhar-resume.pdf`).
+- Generated vector-text printable resume PDF (`assets/resume/Himanshu Shekhar – CV .pdf`).
 - Fixed mobile navigation header and actions flexbox, eliminating any viewport overflow or button clipping.
 - Verified light and dark themes, focus styles, keyboard navigation, and modal escape behavior.
 - Automated link verification: 219 links tested, 0 broken paths.
