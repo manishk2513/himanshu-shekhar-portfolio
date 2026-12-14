@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const { projects, aiProjects, experience, education, skills } = require(
+const { projects, aiProjects, demoProjects, workCategories, experience, education, skills } = require(
   path.join(ROOT, "src", "js", "data", "site-data.js")
 );
 
@@ -36,51 +36,95 @@ const replaceBlock = (file, blocks) => {
   console.log(`updated ${file} (${blocks.length} block${blocks.length === 1 ? "" : "s"})`);
 };
 
-const projectMedia = (project) => {
-  if (project.thumbnail) {
-    return `<button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../${project.thumbnail}" data-modal-title="${escapeHtml(project.title)}" data-modal-alt="${escapeHtml(project.alt)}">
-      <img src="../${project.thumbnail}" alt="${escapeHtml(project.alt)}" loading="lazy">
-      <span class="visually-hidden">View ${escapeHtml(project.title)} interface</span>
-    </button>`;
-  }
-  return `<div class="project-row__media-placeholder"><span>Approved project<br>media pending</span></div>`;
+/* Mirrors projectCard() in src/js/work.js: the Work page uses the home page
+   project card. */
+const cardStyle = (project) => {
+  const card = project.cardColors;
+  if (!card) return project.posterBg ? ` style="--poster-bg: ${project.posterBg}"` : "";
+  const vars = [`--poster-bg: ${card.bg}`, "--card-tint: 100%"];
+  if (card.ink) vars.push(`--ink: ${card.ink}`);
+  if (card.muted) vars.push(`--muted: ${card.muted}`);
+  if (card.rule) vars.push(`--rule: ${card.rule}`);
+  if (card.warm) vars.push(`--warm: ${card.warm}`);
+  return ` style="${vars.join("; ")}"`;
 };
 
-const workContent = `${projects.map((project) => `
-    <article class="project-row project-row--${project.accent}" id="${project.slug}">
-      <div class="project-row__media">${projectMedia(project)}</div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>${escapeHtml(project.category)}</span>
-          ${project.nda ? '<span class="nda-badge"><svg class="nda-badge__icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Under NDA</span>' : ""}
-        </div>
-        <h2><a class="project-row__title-link" href="../${project.caseStudyUrl}">${escapeHtml(project.title)}</a></h2>
-        <p>${escapeHtml(project.summary)}</p>
-        ${project.filmDuration ? `
-          <button class="button button--film" type="button" data-modal-trigger data-modal-image="../${project.thumbnail}" data-modal-title="${escapeHtml(project.title)} — Design Walkthrough">
-            <span class="film-play-icon" aria-hidden="true">▶</span>
-            <span>Watch the film</span>
-            <span class="film-duration">${escapeHtml(project.filmDuration)}</span>
-          </button>
-        ` : ""}
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>${escapeHtml(project.role)}</strong>
-          </div>
-          <div>
-            <span>${escapeHtml(project.metricLabel)}</span>
-            <strong>${escapeHtml(project.metricValue)}</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../${project.caseStudyUrl}" aria-label="Read ${escapeHtml(project.title)} case study">↗</a>
-      </div>
-    </article>`).join("")}`;
+const projectCard = (project, index) => {
+  const isDemo = !project.caseStudyUrl;
+  const tag = isDemo ? "div" : "a";
+  const linkAttrs = isDemo
+    ? ` class="project-slide__link project-slide__link--demo"`
+    : ` class="project-slide__link" href="../${project.caseStudyUrl}"`;
+  const label = isDemo
+    ? ` aria-label="${escapeHtml(project.title)} — demo concept, no case study."`
+    : ` aria-label="${escapeHtml(project.title)} — ${escapeHtml(project.category)}. Open case study."`;
+  const tools = (project.caseStudy && project.caseStudy.tools) || project.tools || [];
+  const cta = isDemo
+    ? `<span class="project-slide__note">Demo concept <i aria-hidden="true">·</i> Illustration study</span>`
+    : `<span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>`;
+  return `
+    <article class="project-stack__item" id="${project.slug}">
+      <${tag}${linkAttrs}${cardStyle(project)}${label}>
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../${project.thumbnail}" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">${escapeHtml(project.category)}</span>
+            <span class="project-slide__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+          </span>
+          <strong class="project-slide__title">${escapeHtml(project.title)}</strong>
+          <span class="project-slide__summary">${escapeHtml(project.summary)}</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">${escapeHtml(project.role)}</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">${escapeHtml(project.metricLabel)}</span><strong class="project-slide__meta-value">${escapeHtml(project.metricValue)}</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">${escapeHtml(tools.join(" · "))}</strong></span>
+          </span>
+          ${cta}
+        </span>
+      </${tag}>
+    </article>`;
+};
+
+const allProjects = [...projects, ...demoProjects];
+
+const categoryProjects = (category) =>
+  (category.projectSlugs || [])
+    .map((slug) => allProjects.find((project) => project.slug === slug))
+    .filter(Boolean);
+
+const categorySection = (category, index) => {
+  const items = categoryProjects(category);
+  const count = items.length === 1 ? "1 project" : `${items.length} projects`;
+  return `
+    <section class="work-category" id="${category.slug}" aria-labelledby="${category.slug}-heading">
+      <header class="work-category__head">
+        <p class="eyebrow">0${index + 1} / Category</p>
+        <h2 id="${category.slug}-heading">${escapeHtml(category.title)}</h2>
+        <p class="work-category__blurb">${escapeHtml(category.blurb)}</p>
+        <span class="work-category__count">${items.length ? count : "In progress"}</span>
+      </header>
+      ${
+        items.length
+          ? `<div class="project-stack">${items.map(projectCard).join("")}</div>`
+          : `<div class="work-category__pending"><p>${escapeHtml(category.pending)}</p><a class="text-link" href="../index.html#contact">Ask for the work <span aria-hidden="true">↗</span></a></div>`
+      }
+    </section>`;
+};
+
+const workContent = `<div class="work-categories">${workCategories.map(categorySection).join("")}</div>`;
+
+/* Mirrors the variants used by src/js/about.js so the no-JS markup animates
+   the same way once motion.js takes over. */
+const timelineVariants = ["flip", "pop", "drop"];
+const educationVariants = ["skew", "blur"];
 
 const aboutTimeline = experience
   .map(
     (item, index) => `
-      <li class="timeline-item ${index === 0 ? "timeline-item--current" : ""}">
+      <li class="timeline-item ${index === 0 ? "timeline-item--current" : ""}" data-reveal="${timelineVariants[index % timelineVariants.length]}">
         <time>${escapeHtml(item.year)}</time><span class="timeline-item__node" aria-hidden="true"></span>
         <div><h3>${escapeHtml(item.company)}</h3><p class="timeline-item__role">${escapeHtml(item.role)} <span>${escapeHtml(item.period)}</span></p><p>${escapeHtml(item.summary)}</p></div>
       </li>`
@@ -88,19 +132,29 @@ const aboutTimeline = experience
   .join("");
 
 const educationList = education
-  .map((item) => `<li><strong>${escapeHtml(item.degree)}</strong><span>${escapeHtml(item.institution)}, ${escapeHtml(item.period)}</span></li>`)
+  .map(
+    (item, index) =>
+      `<li data-reveal="${educationVariants[index % educationVariants.length]}"><strong>${escapeHtml(item.degree)}</strong><span>${escapeHtml(item.institution)}, ${escapeHtml(item.period)}</span></li>`
+  )
   .join("");
+
+/* Mirrors the reveal variants in src/js/resume.js. */
+const roleVariants = ["flip", "skew", "drop"];
+const skillGroupVariants = ["tilt", "left", "right", "pop"];
 
 const resumeExperience = experience
   .map(
-    (item) => `
-      <article class="resume-role"><header><h3>${escapeHtml(item.company)}</h3><p>${escapeHtml(item.role)}</p><time>${escapeHtml(item.period)}</time></header><ul>${item.achievements.map((achievement) => `<li>${escapeHtml(achievement)}</li>`).join("")}</ul></article>`
+    (item, index) => `
+      <article class="resume-role" data-reveal="${roleVariants[index % roleVariants.length]}"><header><h3>${escapeHtml(item.company)}</h3><p>${escapeHtml(item.role)}</p><time>${escapeHtml(item.period)}</time></header><ul data-reveal-group="90">${item.achievements.map((achievement) => `<li data-reveal="rise">${escapeHtml(achievement)}</li>`).join("")}</ul></article>`
   )
   .join("");
 
 const skillsContent = skills
   .map(
-    (group) => `<section><h3>${escapeHtml(group.group)}</h3><div class="skill-chips">${group.values.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("")}</div></section>`
+    (group, index) =>
+      `<section data-reveal-group="70" data-reveal="${skillGroupVariants[index % skillGroupVariants.length]}"><h3>${escapeHtml(group.group)}</h3><div class="skill-chips" data-reveal="blur">${group.values
+        .map((skill) => `<span>${escapeHtml(skill)}</span>`)
+        .join("")}</div></section>`
   )
   .join("");
 

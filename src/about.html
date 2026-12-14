@@ -26,7 +26,7 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/css/tokens.css">
     <link rel="stylesheet" href="../src/css/base.css">
     <link rel="stylesheet" href="../src/css/layout.css">
@@ -108,61 +108,57 @@
 
     <main id="main-content">
       <section class="about-hero section-shell">
-        <div>
-          <p class="eyebrow">About</p>
-          <h1>Driven<br>by design<br>& empathy.</h1>
-          <p>I'm Himanshu Shekhar, a UI/UX Designer based in Jalandhar, Punjab, pursuing an M.Sc. in UI/UX Design at Lovely Professional University. I craft intuitive digital experiences, design systems, and mobile interfaces.</p>
+        <div data-reveal-group="120">
+          <p class="eyebrow" data-reveal="wipe">About</p>
+          <h1 data-typewriter>Driven<br>by design<br>& empathy.</h1>
+          <p data-reveal="blur">I'm Himanshu Shekhar, a UI/UX Designer based in Jalandhar, Punjab, pursuing an M.Sc. in UI/UX Design at Lovely Professional University. I craft intuitive digital experiences, design systems, and mobile interfaces.</p>
         </div>
-        <div class="portrait-placeholder" role="img" aria-label="Himanshu Shekhar portrait">
-          <img src="../assets/wallpaper/himanshu-image.png" alt="Himanshu Shekhar portrait" loading="lazy">
+        <div class="portrait-placeholder" role="img" aria-label="Himanshu Shekhar portrait" data-reveal="mask">
+          <img src="../assets/wallpaper/himanshu-small.jpeg" alt="Himanshu Shekhar portrait" width="1057" height="1206" loading="eager" decoding="async">
         </div>
       </section>
 
-      <section class="story-rows section-shell section-space" aria-label="About Himanshu">
-        <article>
+      <section class="story-rows section-shell section-space" aria-label="About Himanshu" data-reveal-group="130">
+        <article data-reveal="tilt">
           <h2>The Journey</h2>
           <p>With a background in Computer Applications (BCA IT) and advanced studies in UI/UX Design, I bridge the gap between design vision and technical feasibility. My passion lies in understanding how people interact with digital products and translating complex user problems into clean, accessible interfaces.</p>
         </article>
-        <article>
+        <article data-reveal="left">
           <h2>How I Work</h2>
           <p>Great design starts with active listening and thorough research. I map user journeys, run heuristic audits, sketch low-fidelity wireframes, and test high-fidelity interactive prototypes in Figma before building robust, component-driven design systems.</p>
         </article>
-        <article>
+        <article data-reveal="right">
           <h2>What I Value</h2>
           <p>Empathy, attention to micro-details, and seamless collaboration. I prioritize visual clarity, accessible contrast, intuitive mental models, and designs that solve real user pain points without unnecessary clutter.</p>
         </article>
-        <article>
+        <article data-reveal="pop">
           <h2>Outside Work</h2>
           <p>When I'm not designing in Figma, you'll find me exploring digital photography, refining visual graphics in Photoshop & Lightroom, keeping up with mobile interaction trends, and staying active.</p>
         </article>
       </section>
 
       <section class="career-section section-shell section-space" aria-labelledby="career-heading">
-        <h2 id="career-heading" class="section-label">Experience</h2>
-        <ol class="timeline" data-experience-timeline><!-- static-fallback:start -->
+        <h2 id="career-heading" class="section-label" data-reveal="curtain">Experience</h2>
+        <ol class="timeline" data-experience-timeline data-reveal-group="140"><!-- static-fallback:start -->
 
-      <li class="timeline-item timeline-item--current">
+      <li class="timeline-item timeline-item--current" data-reveal="flip">
         <time>2025</time><span class="timeline-item__node" aria-hidden="true"></span>
         <div><h3>Freelance</h3><p class="timeline-item__role">Freelance UI/UX &amp; Graphic Designer <span>Nov 2025 – Present</span></p><p>Designing intuitive, user-centered digital interfaces, mobile experiences, and graphic assets for diverse clients and product ventures.</p></div>
-      </li>
-      <li class="timeline-item ">
-        <time>2024</time><span class="timeline-item__node" aria-hidden="true"></span>
-        <div><h3>Design Case Studies</h3><p class="timeline-item__role">Lead UI/UX Designer &amp; Researcher <span>2024 – 2025</span></p><p>Led comprehensive end-to-end UX case studies including AJIO Shopping App, SAFAR Solo Travel Safety, and Plant Care Mobile App.</p></div>
       </li>
 <!-- static-fallback:end --></ol>
       </section>
 
       <section class="education-section section-shell section-space">
         <div class="education-section__main">
-          <h2>Education</h2>
-          <ul data-education-list><!-- static-fallback:start -->
-<li><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
+          <h2 data-reveal="wipe">Education</h2>
+          <ul data-education-list data-reveal-group="110"><!-- static-fallback:start -->
+<li data-reveal="skew"><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li data-reveal="blur"><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
 <!-- static-fallback:end --></ul>
         </div>
-        <div class="education-section__aside">
-          <h2>The short version</h2>
-          <p>Roles, results and skills on one page, with a PDF you can share.</p>
-          <a class="text-link" href="resume.html">Read my resume <span aria-hidden="true">↗</span></a>
+        <div class="education-section__aside" data-reveal-group="110">
+          <h2 data-reveal="right">The short version</h2>
+          <p data-reveal="rise">Roles, results and skills on one page, with a PDF you can share.</p>
+          <a class="text-link" href="resume.html" data-reveal="skew">Read my resume <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
@@ -196,14 +192,14 @@
               </text>
             </svg>
           </div>
-          <h2 id="contact-heading" class="contact-field__heading">Bring me a<br>hard problem.</h2>
-          <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com">Get in touch</a>
-          <a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a>
-          <div class="contact-field__links">
-            <a href="tel:+916206560010">+91 62065 60010</a>
-            <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-            <a href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
+          <h2 id="contact-heading" class="contact-field__heading" data-reveal="zoom">Bring me a<br>hard problem.</h2>
+          <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com" data-reveal="pop">Get in touch</a>
+          <a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com" data-reveal="blur">himanshusingh95266@gmail.com</a>
+          <div class="contact-field__links" data-reveal-group="90">
+            <a href="tel:+916206560010" data-reveal="rise">+91 62065 60010</a>
+            <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer" data-reveal="rise">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer" data-reveal="rise">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf" data-reveal="rise">Resume (PDF) <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
@@ -226,6 +222,7 @@
     <script defer src="../src/js/toast.js"></script>
     <script defer src="../src/js/palette.js"></script>
     <script defer src="../src/js/motion.js"></script>
+    <script defer src="../src/js/sketch-trail.js"></script>
     <script defer src="../src/js/modal.js"></script>
     <script defer src="../src/js/about.js"></script>
   </body>

@@ -38,12 +38,8 @@
 }
 
 @media (max-width: 980px) {
-  .discipline-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .discipline-stack__stage {
-    height: clamp(18rem, 40vw, 24rem);
+  .project-stack {
+    gap: clamp(3rem, 12vh, 7rem);
   }
 }
 
@@ -107,9 +103,6 @@
   }
   .curiosity__media {
     min-height: 22rem;
-  }
-  .discipline-stack {
-    padding: 1rem;
   }
   .process-grid {
     grid-template-columns: 1fr;
@@ -256,29 +249,29 @@
   .section-heading h2 {
     font-size: clamp(3.25rem, 16vw, 4.75rem);
   }
-  .discipline-stack {
-    gap: .85rem;
-    padding: .9rem;
+  .project-slide__link {
+    --card-radius: 1.4rem;
+    --card-inset: .45rem;
+    height: calc(100vh - var(--header-height) - 2.25rem);
+    height: calc(100svh - var(--header-height) - 2.25rem);
+    min-height: 26rem;
   }
-  .discipline-stack__name {
-    font-size: 1.3rem;
+  .project-slide__title {
+    font-size: clamp(1.6rem, 7.5vw, 2.2rem);
   }
-  .discipline-stack__blurb {
-    font-size: .76rem;
+  .project-slide__summary {
+    font-size: .88rem;
   }
-  .discipline-stack__arrow {
-    width: 1.9rem;
-    height: 1.9rem;
-    font-size: 1rem;
+  .project-slide__meta-row {
+    grid-template-columns: 4.5rem 1fr;
+    gap: .5rem;
+    padding: .45rem 0;
   }
-  .discipline-stack__stage {
-    height: 18rem;
+  .project-slide__meta-value {
+    font-size: .74rem;
   }
-  .work-card__title {
-    font-size: .95rem;
-  }
-  .work-card__glyph {
-    font-size: 3.5rem;
+  .project-stack {
+    gap: 2.75rem;
   }
   .contact-field h2 {
     font-size: clamp(2.75rem, 14vw, 4.5rem);
@@ -286,8 +279,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .work-card,
-  .discipline-stack__progress i {
+  .project-slide__link,
+  .project-slide__media img {
     transition: none !important;
+  }
+  .project-stack__item {
+    position: static;
   }
 }

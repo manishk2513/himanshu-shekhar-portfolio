@@ -3,50 +3,95 @@
 
 const projectList = document.querySelector("[data-project-list]");
 
-const projectMedia = (project) => {
-  if (project.thumbnail) {
-    return `<button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="${url(project.thumbnail)}" data-modal-title="${project.title}" data-modal-alt="${project.alt}">
-      <img src="${url(project.thumbnail)}" alt="${project.alt}" loading="lazy">
-      <span class="visually-hidden">View ${project.title} interface</span>
-    </button>`;
+/* The Work page reuses the home page card (.project-slide__link), so both
+   pages stay one design. Cards are grouped by category, and each category has
+   its own .project-stack, so the cards slide over one another inside a
+   category only — a category never sticks across the next one. */
+/* Full-card palette: cardColors gives the card a flat colour across the whole
+   surface (poster well + copy) and, for the light colours, the ink tokens that
+   keep the type readable on it. Falls back to the old tinted poster colour. */
+const cardStyle = (project) => {
+  const card = project.cardColors;
+  if (card) {
+    const vars = [`--poster-bg: ${card.bg}`, "--card-tint: 100%"];
+    if (card.ink) vars.push(`--ink: ${card.ink}`);
+    if (card.muted) vars.push(`--muted: ${card.muted}`);
+    if (card.rule) vars.push(`--rule: ${card.rule}`);
+    if (card.warm) vars.push(`--warm: ${card.warm}`);
+    return ` style="${vars.join("; ")}"`;
   }
+  return project.posterBg ? ` style="--poster-bg: ${project.posterBg}"` : "";
+};
 
-  return `<div class="project-row__media-placeholder"><span>Approved project<br>media pending</span></div>`;
+const projectCard = (project, index) => {
+  /* Demo cards have no case study, so they render as a static card instead of
+     a link and swap the call to action for a "Demo concept" note. */
+  const isDemo = !project.caseStudyUrl;
+  const tag = isDemo ? "div" : "a";
+  const linkAttrs = isDemo
+    ? ` class="project-slide__link project-slide__link--demo"`
+    : ` class="project-slide__link" href="${url(project.caseStudyUrl)}"`;
+  const label = isDemo
+    ? ` aria-label="${project.title} — demo concept, no case study."`
+    : ` aria-label="${project.title} — ${project.category}. Open case study."`;
+  const tools = (project.caseStudy && project.caseStudy.tools) || project.tools || [];
+  const cta = isDemo
+    ? `<span class="project-slide__note">Demo concept <i aria-hidden="true">·</i> Illustration study</span>`
+    : `<span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>`;
+  return `
+    <article class="project-stack__item" id="${project.slug}">
+      <${tag}${linkAttrs}${cardStyle(project)}${label}>
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="${url(project.thumbnail)}" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">${project.category}</span>
+            <span class="project-slide__index" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
+          </span>
+          <strong class="project-slide__title">${project.title}</strong>
+          <span class="project-slide__summary">${project.summary}</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">${project.role}</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">${project.metricLabel}</span><strong class="project-slide__meta-value">${project.metricValue}</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">${tools.join(" · ")}</strong></span>
+          </span>
+          ${cta}
+        </span>
+      </${tag}>
+    </article>`;
+};
+
+const allProjects = [...projects, ...(typeof demoProjects !== "undefined" ? demoProjects : [])];
+
+const categoryProjects = (category) =>
+  (category.projectSlugs || [])
+    .map((slug) => allProjects.find((project) => project.slug === slug))
+    .filter(Boolean);
+
+const categorySection = (category, index) => {
+  const items = categoryProjects(category);
+  const count = items.length === 1 ? "1 project" : `${items.length} projects`;
+  return `
+    <section class="work-category" id="${category.slug}" aria-labelledby="${category.slug}-heading">
+      <header class="work-category__head">
+        <p class="eyebrow">0${index + 1} / Category</p>
+        <h2 id="${category.slug}-heading">${category.title}</h2>
+        <p class="work-category__blurb">${category.blurb}</p>
+        <span class="work-category__count">${items.length ? count : "In progress"}</span>
+      </header>
+      ${
+        items.length
+          ? `<div class="project-stack">${items.map(projectCard).join("")}</div>`
+          : `<div class="work-category__pending"><p>${category.pending}</p><a class="text-link" href="../index.html#contact">Ask for the work <span aria-hidden="true">↗</span></a></div>`
+      }
+    </section>`;
 };
 
 if (projectList) {
-  projectList.innerHTML = `${projects.map((project) => `
-    <article class="project-row project-row--${project.accent}" id="${project.slug}">
-      <div class="project-row__media">${projectMedia(project)}</div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>${project.category}</span>
-          ${project.nda ? '<span class="nda-badge"><svg class="nda-badge__icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Under NDA</span>' : ""}
-        </div>
-        <h2><a class="project-row__title-link" href="${url(project.caseStudyUrl)}">${project.title}</a></h2>
-        <p>${project.summary}</p>
-        ${project.filmDuration ? `
-          <button class="button button--film" type="button" data-modal-trigger data-modal-image="${url(project.thumbnail)}" data-modal-title="${project.title} — Design Walkthrough">
-            <span class="film-play-icon" aria-hidden="true">▶</span>
-            <span>Watch the film</span>
-            <span class="film-duration">${project.filmDuration}</span>
-          </button>
-        ` : ""}
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>${project.role}</strong>
-          </div>
-          <div>
-            <span>${project.metricLabel}</span>
-            <strong>${project.metricValue}</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="${url(project.caseStudyUrl)}" aria-label="Read ${project.title} case study">↗</a>
-      </div>
-    </article>
-  `).join("")}
-`;
+  projectList.innerHTML = `<div class="work-categories">${workCategories.map(categorySection).join("")}</div>`;
 
   if (window.location.hash) {
     const target = document.querySelector(window.location.hash);

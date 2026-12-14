@@ -28,6 +28,8 @@ const projects = [
     accent: "store-crimson",
     nda: false,
     thumbnail: "assets/ui ux/ajio-cover.webp",
+    posterBg: "#2a2c4a",
+    cardColors: { bg: "#9ed4f0", ink: "#0e2a38", muted: "#20414f", rule: "rgba(14, 42, 56, 0.2)", warm: "#1c5a74" },
     boardParts: [
       { src: "assets/ui ux/ajio-01.webp", width: 1600, height: 16000 },
       { src: "assets/ui ux/ajio-02.webp", width: 1600, height: 8473 },
@@ -76,6 +78,8 @@ const projects = [
     accent: "copilot-blue",
     nda: false,
     thumbnail: "assets/ui ux/apple-homepage-cover.webp",
+    posterBg: "#4a2f21",
+    cardColors: { bg: "#f6a94f", ink: "#2b1608", muted: "#452a0e", rule: "rgba(43, 22, 8, 0.22)", warm: "#8a4a12" },
     boardParts: [
       { src: "assets/ui ux/apple.webp", width: 1600, height: 4071 },
     ],
@@ -123,6 +127,8 @@ const projects = [
     accent: "developer-lime",
     nda: false,
     thumbnail: "assets/ui ux/aqua-smart-cover.webp",
+    posterBg: "#191a1b",
+    cardColors: { bg: "#000000", ink: "#f4f3ef", muted: "#c8c6c0", rule: "rgba(244, 243, 239, 0.22)", warm: "#f2e6c6" },
     boardParts: [
       { src: "assets/ui ux/aqua-smart-01.webp", width: 1600, height: 16000 },
       { src: "assets/ui ux/aqua-smart-02.webp", width: 1600, height: 16000 },
@@ -173,6 +179,8 @@ const projects = [
     accent: "sms-indigo",
     nda: false,
     thumbnail: "assets/ui ux/mynzo-cover.webp",
+    posterBg: "#4d441f",
+    cardColors: { bg: "#c9f26e", ink: "#1c2a0a", muted: "#334414", rule: "rgba(28, 42, 10, 0.22)", warm: "#4b6b1a" },
     boardParts: [
       { src: "assets/ui ux/mynzo.webp", width: 758, height: 11124 },
     ],
@@ -220,6 +228,8 @@ const projects = [
     accent: "travel-green",
     nda: false,
     thumbnail: "assets/ui ux/plant-care-cover.webp",
+    posterBg: "#173011",
+    cardColors: { bg: "#173011", ink: "#f4f3ef", muted: "#c8c6c0", rule: "rgba(244, 243, 239, 0.22)", warm: "#f2e6c6" },
     boardParts: [
       { src: "assets/ui ux/plant-care-01.webp", width: 1600, height: 16000 },
       { src: "assets/ui ux/plant-care-02.webp", width: 1600, height: 16000 },
@@ -269,6 +279,8 @@ const projects = [
     accent: "travel-orange",
     nda: false,
     thumbnail: "assets/ui ux/safar-solo-travel-cover.webp",
+    posterBg: "#677174",
+    cardColors: { bg: "#9ed4f0", ink: "#0e2a38", muted: "#20414f", rule: "rgba(14, 42, 56, 0.2)", warm: "#1c5a74" },
     boardParts: [
       { src: "assets/ui ux/traveller-experince-01.webp", width: 1600, height: 16000 },
       { src: "assets/ui ux/traveller-experince-02.webp", width: 1600, height: 16000 },
@@ -309,6 +321,33 @@ const projects = [
   }
 ];
 
+/* Work page categories. Each category renders its own sticky card stack, so
+   the project cards slide over one another *inside* a category, while the
+   categories themselves stay in normal flow and never cover each other.
+   Add a project to a category by adding its slug to projectSlugs. */
+const workCategories = [
+  {
+    slug: "ui-ux-design",
+    title: "UI/UX Design",
+    blurb: "Product flows, design systems and interface craft, from research through handoff.",
+    projectSlugs: ["ajio", "mynzo", "plant-care"],
+  },
+  {
+    slug: "graphic-design",
+    title: "Graphic Design",
+    blurb: "Brand marks, posters, social systems and print work.",
+    projectSlugs: ["apple-homepage", "safar-solo-travel", "aqua-smart"],
+    pending: "Brand, poster and social work is being documented as case studies.",
+  },
+  {
+    slug: "game-design",
+    title: "Game Design",
+    blurb: "Game UI, HUD systems and play-mechanic studies.",
+    projectSlugs: ["orbit-runner", "vault-tactics", "skyline-drift"],
+    pending: "HUD, menu and mechanic studies are being documented as case studies.",
+  },
+];
+
 const aiProjects = [
   {
     slug: "windows-app-trust",
@@ -327,8 +366,8 @@ const aiProjects = [
     title: "Craft Check",
     category: "Design Systems & QA",
     summary: "An automated design craft auditing tool that inspects Figma tokens, spacing scales, WCAG 2.2 contrast compliance, and flags micro-misalignments directly in PRs.",
-    accent: "craft-pink",
-    accentColor: "#f6537d",
+    accent: "craft-accent",
+    accentColor: "#448fff",
     metricLabel: "Quality outcome",
     metricValue: "20% Fewer Craft Bugs in Windows Hello",
     stack: ["Figma MCP", "Python", "Vision AI", "GitHub Actions"],
@@ -340,7 +379,7 @@ const aiProjects = [
     category: "Rapid Prototyping",
     summary: "A functional, end-to-end publishing flow prototype built in one week to validate new developer portal architecture directly with users before backend engineering.",
     accent: "vibe-amber",
-    accentColor: "#f59e0b",
+    accentColor: "#6f4bfd",
     metricLabel: "Research validation",
     metricValue: "100+ Developer Usability Sessions",
     stack: ["Vanilla JS", "CSS Tokens", "Edge Webview", "Prompt Engineering"],
@@ -372,6 +411,54 @@ const aiProjects = [
   },
 ];
 
+/* Demo cards: self-contained game-design studies that exist only as cards on
+   the Work page (no case-study page, no link). They are marked demo so the
+   card shows a "Demo concept" note instead of a "View project" call to action. */
+const demoProjects = [
+  {
+    slug: "orbit-runner",
+    title: "Orbit Runner",
+    category: "Demo · Arcade HUD",
+    summary: "An endless-runner HUD study: one energy bar and one combo counter, so the middle of the screen stays clear while the run gets faster.",
+    role: "Game UI Designer",
+    metricLabel: "Scope",
+    metricValue: "HUD + combo system",
+    tools: ["Figma", "Illustration", "Motion Study"],
+    thumbnail: "assets/projects/game/orbit-runner-cover.jpg",
+    posterBg: "#101a2e",
+    cardColors: { bg: "#5b3fd6", ink: "#f4f3ef", muted: "#efe9dd", rule: "rgba(244, 243, 239, 0.22)", warm: "#f2e6c6" },
+    demo: true,
+  },
+  {
+    slug: "vault-tactics",
+    title: "Vault Tactics",
+    category: "Demo · Turn-based UI",
+    summary: "A turn-based tactics menu: hex unit cards, a loadout strip and an action bar, built so a move can be planned in three glances.",
+    role: "Game UI Designer",
+    metricLabel: "Scope",
+    metricValue: "Menu + unit cards",
+    tools: ["Figma", "Design System", "Illustration"],
+    thumbnail: "assets/projects/game/vault-tactics-cover.svg",
+    posterBg: "#111c26",
+    cardColors: { bg: "#16293a", ink: "#f4f3ef", muted: "#c8c6c0", rule: "rgba(244, 243, 239, 0.22)", warm: "#f2e6c6" },
+    demo: true,
+  },
+  {
+    slug: "skyline-drift",
+    title: "Skyline Drift",
+    category: "Demo · Racing HUD",
+    summary: "A racing HUD study: speed, lap and track position arranged around the edges so the road stays the loudest thing on screen.",
+    role: "Game UI Designer",
+    metricLabel: "Scope",
+    metricValue: "HUD + minimap",
+    tools: ["Figma", "Vector Illustration", "Iconography"],
+    thumbnail: "assets/projects/game/skyline-drift-cover.svg",
+    posterBg: "#1b1032",
+    cardColors: { bg: "#c1351e", ink: "#ffffff", muted: "#ffe9e2", rule: "rgba(244, 243, 239, 0.22)", warm: "#f2e6c6" },
+    demo: true,
+  },
+];
+
 const experience = [
   {
     company: "Freelance",
@@ -384,18 +471,6 @@ const experience = [
       "Conducted qualitative user research, journey mapping, and usability testing to validate interface concepts and eliminate friction.",
       "Established reusable design systems, color tokens, and typographic hierarchies ensuring brand consistency across web and mobile platforms.",
       "Collaborated closely with founders and developers to translate requirements into responsive, production-ready design handoffs.",
-    ],
-  },
-  {
-    company: "Design Case Studies",
-    role: "Lead UI/UX Designer & Researcher",
-    period: "2024 – 2025",
-    year: "2024",
-    summary: "Led comprehensive end-to-end UX case studies including AJIO Shopping App, SAFAR Solo Travel Safety, and Plant Care Mobile App.",
-    achievements: [
-      "AJIO Shopping App Analysis: Conducted heatmap analysis and heuristic evaluations, identifying navigation bottlenecks and optimizing the checkout flow for higher conversion.",
-      "SAFAR Solo Travel Safety: Designed a dual mobile app and wearable companion interface focused on real-time location tracking, emergency SOS alerts, and offline access.",
-      "Plant Care Companion: Designed a clean, engaging mobile interface with personalized watering schedules, camera-based plant identification, and health diagnostics.",
     ],
   },
 ];
@@ -415,5 +490,5 @@ const skills = [
 // Export for the static build scripts. In the browser this file is loaded as a
 // classic script and `module` is undefined, so the guard is a no-op.
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { site, projects, aiProjects, experience, education, skills };
+  module.exports = { site, projects, aiProjects, demoProjects, workCategories, experience, education, skills };
 }

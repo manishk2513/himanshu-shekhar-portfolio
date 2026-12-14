@@ -26,7 +26,7 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/css/tokens.css">
     <link rel="stylesheet" href="../src/css/base.css">
     <link rel="stylesheet" href="../src/css/layout.css">
@@ -77,15 +77,15 @@
         position: absolute;
         inset: 0;
         z-index: -1;
-        background: var(--pink);
+        background: var(--contrast);
         transform: scaleX(0);
         transform-origin: left center;
         transition: transform 320ms var(--ease);
       }
       @media (hover: hover) and (pointer: fine) {
         .page-resume .skill-chips span:hover {
-          color: #171717;
-          border-color: var(--pink);
+          color: #ffffff;
+          border-color: var(--accent);
           transform: translateY(-2px);
         }
         .page-resume .skill-chips span:hover::before {
@@ -131,40 +131,39 @@
 
     <main id="main-content">
       <section class="resume-intro section-shell">
-        <div>
-          <p class="eyebrow">UI/UX Design · Interaction Design · Design Systems</p>
-          <h1>Resume</h1>
-          <p>Creative and detail-oriented UI/UX Designer dedicated to crafting intuitive, visually captivating, and user-centered digital interfaces. Experienced in designing mobile and responsive web applications, wireframing, interactive prototyping, and building scalable design systems.</p>
-          <div class="contact-line">
+        <div data-reveal-group="150">
+          <p class="eyebrow" data-reveal="wipe">UI/UX Design · Interaction Design · Design Systems</p>
+          <h1 data-reveal="zoom">Resume</h1>
+          <p data-reveal="blur">Creative and detail-oriented UI/UX Designer dedicated to crafting intuitive, visually captivating, and user-centered digital interfaces. Experienced in designing mobile and responsive web applications, wireframing, interactive prototyping, and building scalable design systems.</p>
+          <div class="contact-line" data-reveal="rise">
             <span>Jalandhar, Punjab, India</span>
             <a href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a>
             <a href="tel:+916206560010">+91 62065 60010</a>
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <a class="button button--pink" href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Download PDF <span aria-hidden="true">↓</span></a>
+        <span class="resume-intro__cta" data-reveal="pop"><a class="button button--accent" href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Download PDF <span aria-hidden="true">↓</span></a></span>
       </section>
 
       <section class="resume-content section-shell section-space">
-        <h2 class="section-label">Experience & Case Studies</h2>
+        <h2 class="section-label" data-reveal="curtain">Experience &amp; Case Studies</h2>
         <div data-resume-experience><!-- static-fallback:start -->
 
-      <article class="resume-role"><header><h3>Freelance</h3><p>Freelance UI/UX &amp; Graphic Designer</p><time>Nov 2025 – Present</time></header><ul><li>Created end-to-end user experiences, wireframes, and high-fidelity interactive prototypes in Figma.</li><li>Conducted qualitative user research, journey mapping, and usability testing to validate interface concepts and eliminate friction.</li><li>Established reusable design systems, color tokens, and typographic hierarchies ensuring brand consistency across web and mobile platforms.</li><li>Collaborated closely with founders and developers to translate requirements into responsive, production-ready design handoffs.</li></ul></article>
-      <article class="resume-role"><header><h3>Design Case Studies</h3><p>Lead UI/UX Designer &amp; Researcher</p><time>2024 – 2025</time></header><ul><li>AJIO Shopping App Analysis: Conducted heatmap analysis and heuristic evaluations, identifying navigation bottlenecks and optimizing the checkout flow for higher conversion.</li><li>SAFAR Solo Travel Safety: Designed a dual mobile app and wearable companion interface focused on real-time location tracking, emergency SOS alerts, and offline access.</li><li>Plant Care Companion: Designed a clean, engaging mobile interface with personalized watering schedules, camera-based plant identification, and health diagnostics.</li></ul></article>
+      <article class="resume-role" data-reveal="flip"><header><h3>Freelance</h3><p>Freelance UI/UX &amp; Graphic Designer</p><time>Nov 2025 – Present</time></header><ul data-reveal-group="90"><li data-reveal="rise">Created end-to-end user experiences, wireframes, and high-fidelity interactive prototypes in Figma.</li><li data-reveal="rise">Conducted qualitative user research, journey mapping, and usability testing to validate interface concepts and eliminate friction.</li><li data-reveal="rise">Established reusable design systems, color tokens, and typographic hierarchies ensuring brand consistency across web and mobile platforms.</li><li data-reveal="rise">Collaborated closely with founders and developers to translate requirements into responsive, production-ready design handoffs.</li></ul></article>
 <!-- static-fallback:end --></div>
       </section>
 
       <section class="resume-bottom section-shell section-space">
         <div>
-          <h2>Skills</h2>
+          <h2 data-reveal="wipe">Skills</h2>
           <div data-skills-list><!-- static-fallback:start -->
-<section><h3>Design</h3><div class="skill-chips"><span>UI/UX Design</span><span>Interaction Design</span><span>Wireframing</span><span>Interactive Prototyping</span><span>Responsive Web &amp; Mobile Design</span><span>Information Architecture</span><span>Design Systems</span></div></section><section><h3>Research &amp; Strategy</h3><div class="skill-chips"><span>User Research</span><span>Usability Testing</span><span>User Flows</span><span>Journey Mapping</span><span>Heuristic Evaluation</span><span>A/B Testing</span></div></section><section><h3>Tools &amp; Software</h3><div class="skill-chips"><span>Figma</span><span>Adobe Photoshop</span><span>Adobe Lightroom</span><span>Canva</span><span>Illustrator</span></div></section><section><h3>Technical</h3><div class="skill-chips"><span>HTML5</span><span>CSS3</span><span>Design Tokens</span><span>Design Handoff</span><span>Rapid Prototyping</span></div></section>
+<section data-reveal-group="70" data-reveal="tilt"><h3>Design</h3><div class="skill-chips" data-reveal="blur"><span>UI/UX Design</span><span>Interaction Design</span><span>Wireframing</span><span>Interactive Prototyping</span><span>Responsive Web &amp; Mobile Design</span><span>Information Architecture</span><span>Design Systems</span></div></section><section data-reveal-group="70" data-reveal="left"><h3>Research &amp; Strategy</h3><div class="skill-chips" data-reveal="blur"><span>User Research</span><span>Usability Testing</span><span>User Flows</span><span>Journey Mapping</span><span>Heuristic Evaluation</span><span>A/B Testing</span></div></section><section data-reveal-group="70" data-reveal="right"><h3>Tools &amp; Software</h3><div class="skill-chips" data-reveal="blur"><span>Figma</span><span>Adobe Photoshop</span><span>Adobe Lightroom</span><span>Canva</span><span>Illustrator</span></div></section><section data-reveal-group="70" data-reveal="pop"><h3>Technical</h3><div class="skill-chips" data-reveal="blur"><span>HTML5</span><span>CSS3</span><span>Design Tokens</span><span>Design Handoff</span><span>Rapid Prototyping</span></div></section>
 <!-- static-fallback:end --></div>
         </div>
-        <div>
-          <h2>Education</h2>
+        <div data-reveal-group="130">
+          <h2 data-reveal="right">Education</h2>
           <ul data-resume-education><!-- static-fallback:start -->
-<li><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
+<li data-reveal="skew"><strong>M.Sc. in UI/UX Design</strong><span>Lovely Professional University (LPU), Aug 2025 – Present</span></li><li data-reveal="blur"><strong>Bachelor of Computer Applications (BCA, Information Technology)</strong><span>Maharshi Dayanand University (MDU), Aug 2021 – Jul 2024</span></li>
 <!-- static-fallback:end --></ul>
         </div>
       </section>
@@ -199,11 +198,11 @@
               </text>
             </svg>
           </div>
-          <h2 id="contact-heading" class="contact-field__heading">Bring me a<br>hard problem.</h2>
-          <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com">Get in touch</a>
-          <a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a>
-          <div class="contact-field__links">
-            <a href="tel:+916206560010">+91 62065 60010</a>
+          <h2 id="contact-heading" class="contact-field__heading" data-reveal="zoom">Bring me a<br>hard problem.</h2>
+          <a class="contact-orb" href="mailto:himanshusingh95266@gmail.com" data-reveal="pop">Get in touch</a>
+          <span class="contact-field__email-wrap" data-reveal="blur"><a class="contact-field__email" href="mailto:himanshusingh95266@gmail.com">himanshusingh95266@gmail.com</a></span>
+          <div class="contact-field__links" data-reveal="rise">
+            <a href="tel:+916206560010" >+91 62065 60010</a>
             <a href="https://www.linkedin.com/in/itshimanshushekhar" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://www.instagram.com/itshimanshushekhar" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
             <a href="../assets/resume/Himanshu Shekhar – CV .pdf" download="Himanshu Shekhar – CV .pdf">Resume (PDF) <span aria-hidden="true">↓</span></a>
@@ -229,6 +228,7 @@
     <script defer src="../src/js/toast.js"></script>
     <script defer src="../src/js/palette.js"></script>
     <script defer src="../src/js/motion.js"></script>
+    <script defer src="../src/js/sketch-trail.js"></script>
     <script defer src="../src/js/modal.js"></script>
     <script defer src="../src/js/resume.js"></script>
   </body>

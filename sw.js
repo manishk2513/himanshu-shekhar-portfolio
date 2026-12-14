@@ -1,4 +1,4 @@
-const CACHE_NAME = "portfolio-v4-cache-v29";
+const CACHE_NAME = "portfolio-v4-cache-v131";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -28,7 +28,9 @@ const PRECACHE_ASSETS = [
   "src/js/palette.js",
   "src/js/motion.js",
   "src/js/modal.js",
-  "src/js/home-deck.js",
+  "src/js/sketch-trail.js",
+  "src/js/board-scroll.js",
+  "src/js/home-gate.js",
   "src/js/work.js",
   "src/js/about.js",
   "src/js/resume.js",

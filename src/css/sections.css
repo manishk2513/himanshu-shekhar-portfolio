@@ -20,6 +20,11 @@
   --ink: #f4f3ef;
   --muted: #aaa9a5;
   --rule: rgba(244, 243, 239, 0.16);
+  /* Kept at the bright dark-theme values too: the light theme's deeper blue
+     would sink into this near-black backdrop. */
+  --accent: #448fff;
+  --violet: #6f4bfd;
+  --purple: #9200fa;
   color-scheme: dark;
 }
 .hero-stage__backdrop {
@@ -88,12 +93,12 @@
   flex-direction: column;
   width: max-content;
   max-width: 16rem;
-  --annotation-line: #e2cca0;
+  --annotation-line: #a9c1ff;
   z-index: 4;
 }
 .hero-annotation__label {
   font-size: clamp(.82rem, 1.1vw, .95rem);
-  color: #dfcaa2;
+  color: #b3c8ff;
   font-weight: 600;
   letter-spacing: .02em;
   font-style: italic;
@@ -151,14 +156,22 @@
   z-index: 5;
   max-width: 27rem;
 }
+/* Uses the site accent gradient as a text fill instead of a flat pink.
+   The old text-shadow is replaced by a drop-shadow: a text-shadow would paint
+   straight through the transparent glyph fill and turn the gradient muddy. */
 .hero-stage__bio .eyebrow {
   margin-bottom: .6rem;
   font-size: .88rem;
   font-weight: 600;
-  color: #ff7597;
+  /* Solid warm ink to match the ovals on the photo (was an accent gradient
+     text fill). The drop shadow keeps it legible over the studio backdrop. */
+  background: none;
+  color: var(--annotation-warm, #f2e6c6);
+  -webkit-text-fill-color: var(--annotation-warm, #f2e6c6);
   letter-spacing: .06em;
   text-transform: uppercase;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.55));
+  width: fit-content;
 }
 .hero-stage__lead {
   font-size: clamp(1.05rem, 1.5vw, 1.35rem);
@@ -174,16 +187,29 @@
   gap: .85rem;
   flex-wrap: wrap;
 }
+/* Hero buttons carry the same warm ink as the ovals and the byline: the solid
+   button is filled with it, the outline button uses it for text and border, and
+   both warm up further on hover instead of turning plain white. */
+.hero-stage .button--light {
+  background: var(--annotation-warm, #f2e6c6);
+  color: #14140f;
+  box-shadow: 0 8px 22px rgba(242, 230, 198, 0.16);
+}
+.hero-stage .button--light:hover {
+  background: color-mix(in srgb, var(--annotation-warm, #f2e6c6) 74%, #ffffff);
+  color: #14140f;
+  box-shadow: 0 12px 28px rgba(242, 230, 198, 0.3);
+}
 .hero-stage .button--outline {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--annotation-warm, #f2e6c6);
+  border-color: color-mix(in srgb, var(--annotation-warm, #f2e6c6) 52%, transparent);
   background: rgba(10, 20, 15, 0.4);
   backdrop-filter: blur(8px);
 }
 .hero-stage .button--outline:hover {
-  background: rgba(255, 255, 255, 0.18);
-  border-color: rgba(255, 255, 255, 0.7);
-  color: #ffffff;
+  background: var(--annotation-warm, #f2e6c6);
+  border-color: var(--annotation-warm, #f2e6c6);
+  color: #14140f;
 }
 
 /* Hero */
@@ -267,7 +293,8 @@
 }
 .accent-copy {
   margin-bottom: 2rem;
-  color: var(--pink);
+  /* Same warm gold as the ovals, byline and buttons. */
+  color: var(--warm, #f2e6c6);
 }
 .intro-grid p {
   max-width: 30rem;
@@ -319,6 +346,22 @@ html[data-theme="light"] .manifesto {
   }
 }
 
+/* Small inline portrait tucked into the sentence, on the text baseline,
+   just before "lens". Em-relative so it stays small at any heading size. */
+.manifesto-photo {
+  display: inline-block;
+  width: 3.25rem;
+  height: 2.25rem;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0.6rem;
+  /* Optically centred on the text rather than hung off the baseline, so the
+     shorter frame sits inside the line box at every heading size. */
+  vertical-align: middle;
+  /* No trailing gap: the word after it starts right at the image edge. */
+  margin: 0 0 -0.02em 0;
+}
+
 /* Process Grid */
 .process-grid {
   display: grid;
@@ -361,290 +404,528 @@ html[data-theme="light"] .manifesto {
   margin-top: 1.75rem;
 }
 
-/* Discipline Stacks on Home */
-.home-disciplines {
+/* Selected work on Home — cards stack up as you scroll.
+   Every item sticks at the same top offset with a rising z-index, so the
+   next card travels up from below and slides over the one already stuck.
+   The grid gap is the scroll distance each card travels before it covers. */
+.home-work {
   position: relative;
+  /* Let the cards reach closer to the edges so one card frames the screen. */
+  width: min(100% - 2.5rem, 1700px);
 }
-.discipline-grid {
+.project-stack {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 2.2vw, 2rem);
-  margin-top: clamp(3rem, 5vw, 4.5rem);
+  /* The gap is the scroll distance a card travels before it covers the last
+     one, so a longer gap means the stack (and the gate opening) plays out
+     over more scrolling and cannot be rushed through. */
+  gap: clamp(6rem, 34vh, 20rem);
 }
-.discipline-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  padding: clamp(1rem, 1.6vw, 1.4rem);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-card);
-  background:
-    radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.055), transparent 62%),
-    var(--surface);
-}
-.discipline-stack__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-.discipline-stack__intro {
-  min-width: 0;
-}
-.discipline-stack__name {
-  font-size: clamp(1.3rem, 1.6vw, 1.65rem);
-  font-weight: 700;
-  letter-spacing: -.045em;
-  line-height: 1.05;
-}
-.discipline-stack__blurb {
-  margin-top: .35rem;
-  color: var(--muted);
-  font-size: .8rem;
-  line-height: 1.35;
-}
-.discipline-stack__nav {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: .45rem;
-}
-.discipline-stack__arrow {
-  display: grid;
-  place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
-  padding: 0;
-  border: 1px solid var(--rule);
+
+/* The dot after "work" opens into a circular gate that reveals the cards. */
+/* The full stop stays put; the circle grows out of it, so the two always
+   share one exact centre. */
+/* A real dot, not a period glyph: an inline-block whose box is exactly the
+   dot's size, so its box centre IS the dot centre. The gate reads this box in
+   home-gate.js and opens the circle from there. The period character stays in
+   the markup for screen readers and is hidden with transparent colour. */
+.home-work__dot {
+  display: inline-block;
+  width: .15em;
+  height: .15em;
+  margin-left: .05em;
   border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-  font-size: 1.1rem;
-  line-height: 1;
-  cursor: pointer;
-  transition: color 220ms var(--ease), background-color 220ms var(--ease), border-color 220ms var(--ease), opacity 220ms var(--ease);
+  color: transparent;
+  overflow: hidden;
+  vertical-align: baseline;
 }
-.discipline-stack__arrow:hover:not(:disabled) {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--canvas);
+/* .section-heading span paints the accent gradient with background-clip:text,
+   which would clip it to the (invisible) period glyph. Fill the circle with
+   that same gradient instead. */
+.home-work .home-work__dot {
+  background: var(--warm, #f2e6c6);
+  background-image: none;
+  background-clip: border-box;
+  -webkit-background-clip: border-box;
 }
-.discipline-stack__arrow:disabled {
-  cursor: default;
-  opacity: .28;
-}
-.discipline-stack__count {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .25rem;
-  color: var(--muted);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .1em;
-}
-.discipline-stack__count b {
-  color: var(--ink);
-  font-size: .85rem;
-}
-.discipline-stack__count i {
-  font-style: normal;
-  opacity: .45;
-}
-.discipline-stack__viewport {
+.project-gate {
+  --gate-r: 0px;
+  --gate-x: 50%;
+  --gate-y: 0px;
+  /* Warm palette for the gate: golden rim, white core, dark falloff. */
+  --weave-a: #f2e6c6;
+  --weave-b: #fffdf7;
+  --weave-c: #14140f;
   position: relative;
-  padding-top: 2.4rem;
-  perspective: 1100px;
-  perspective-origin: 50% 30%;
+  z-index: 2;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  isolation: isolate;
 }
-.discipline-stack__stage {
-  position: relative;
-  height: clamp(16.5rem, 21vw, 20rem);
-  outline: none;
-}
-.discipline-stack__stage:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 4px;
-  border-radius: 1rem;
-}
-.work-card {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 0%;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
+/* #448FFF -> #9200FA weave, sticky behind the cards so the glow always sits
+   in the visible frame while the cards slide over it. */
+.project-gate__weave {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--header-height) - 3rem);
+  height: calc(100svh - var(--header-height) - 3rem);
+  margin-bottom: calc(-1 * (100vh - var(--header-height) - 3rem));
+  margin-bottom: calc(-1 * (100svh - var(--header-height) - 3rem));
+  border-radius: clamp(1.75rem, 3.4vw, 2.75rem);
+  background:
+    radial-gradient(90% 75% at 6% 4%, var(--weave-a), transparent 66%),
+    radial-gradient(95% 80% at 96% 98%, var(--weave-c), transparent 68%),
+    linear-gradient(140deg,
+      color-mix(in srgb, var(--weave-a) 62%, transparent),
+      color-mix(in srgb, var(--weave-b) 42%, transparent) 52%,
+      color-mix(in srgb, var(--weave-c) 40%, transparent));
+  filter: blur(clamp(28px, 3.6vw, 52px)) saturate(1.1);
+  opacity: .62;
   pointer-events: none;
+  z-index: 0;
 }
-.work-card.is-front {
-  pointer-events: auto;
+[data-theme="light"] .project-gate__weave {
+  opacity: .4;
 }
-.work-card__link {
+.project-gate__reveal {
+  position: relative;
+  z-index: 1;
+}
+.project-gate.is-gated .project-gate__reveal {
+  clip-path: circle(var(--gate-r) at var(--gate-x) var(--gate-y));
+}
+/* The circle that opens out of the full stop is filled with the same accent
+   colour. It sits behind the cards, so the cards rise up over the circle. */
+.project-gate__fill {
   position: absolute;
-  inset: 0;
+  left: var(--gate-x);
+  top: var(--gate-y);
+  width: calc(var(--gate-r) * 2);
+  height: calc(var(--gate-r) * 2);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  /* Warm sweep: golden edge, white body, dark tail (no blue). */
+  background:
+    radial-gradient(circle at 34% 28%,
+      #f2e6c6 0%,
+      #fffdf7 34%,
+      color-mix(in srgb, #fffdf7 55%, #14140f) 68%,
+      #14140f 100%);
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, #f2e6c6 82%, transparent),
+    0 0 26px 3px color-mix(in srgb, #f2e6c6 34%, transparent),
+    0 0 70px 14px color-mix(in srgb, #fffdf7 16%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+/* The fill only fades in once the circle has grown past the full stop. While
+   the gate is still small the fill would sit exactly on the dot and punch a
+   dark hole through it (its fill is the card colour and it carries an accent
+   rim), so it stays hidden until home-gate.js sets --gate-fill. */
+.project-gate.is-gated .project-gate__fill {
+  opacity: var(--gate-fill, 0);
+}
+/* Collapse the circle once the gate is open, so it can never add scrollable
+   space below the page. */
+.project-gate:not(.is-gated) .project-gate__fill {
+  width: 0;
+  height: 0;
+}
+/* The heading sits below the gate, so the cards (and the growing circle)
+   slide up over the dot instead of the dot floating on top of a card. */
+.home-work .section-heading {
+  position: relative;
+  z-index: 1;
+}
+.project-stack__item {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+  z-index: 1;
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+.project-stack__item:nth-child(2) {
+  z-index: 2;
+}
+.project-stack__item:nth-child(3) {
+  z-index: 3;
+}
+/* Extra scroll room so the last card stays pinned for a beat once it has
+   covered the others, instead of leaving the moment it arrives. */
+.project-stack::after {
+  content: "";
+  height: clamp(5rem, 18vh, 12rem);
+}
+.project-slide__link {
+  position: relative;
+  --card-radius: clamp(1.6rem, 2.2vw, 2.25rem);
+  --card-inset: clamp(.5rem, .75vw, .9rem);
+  --inner-radius: calc(var(--card-radius) - var(--card-inset));
   display: flex;
   flex-direction: column;
+  gap: var(--card-inset);
   overflow: hidden;
+  /* One card = one full frame of the viewport below the sticky header. */
+  height: calc(100vh - var(--header-height) - 3rem);
+  height: calc(100svh - var(--header-height) - 3rem);
+  min-height: 22rem;
+  padding: var(--card-inset);
   border: 1px solid var(--rule);
-  border-radius: 1rem;
+  border-radius: var(--card-radius);
+  /* One flat colour for the whole card, tinted with the poster's own colour. */
+  --card-tint: 22%;
+  --card-bg: color-mix(in srgb, var(--poster-bg, #1b1b1b) var(--card-tint), var(--canvas));
   background: var(--canvas);
+  background: var(--card-bg);
   color: var(--ink);
   text-decoration: none;
-  box-shadow: 0 16px 34px rgba(0,0,0,.3);
-  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+  transition: transform 320ms var(--ease), box-shadow 320ms var(--ease), border-color 320ms var(--ease);
 }
-.work-card.is-front .work-card__link:hover {
+.project-slide__link:hover {
   transform: translateY(-4px);
-  box-shadow: 0 24px 48px rgba(0,0,0,.4);
+  border-color: rgba(255, 255, 255, .26);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, .4);
 }
-.work-card.is-front .work-card__link--static:hover {
-  transform: none;
-  box-shadow: 0 16px 34px rgba(0,0,0,.3);
-}
-.work-card__link:focus-visible {
+.project-slide__link:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: -3px;
 }
-.work-card__link--static {
-  cursor: default;
+/* The #448FFF -> #9200FA weave laid over each card as a soft corner glow. */
+.project-slide__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(78% 58% at 0% 0%, rgba(68, 143, 255, .26), transparent 62%),
+    radial-gradient(85% 66% at 100% 100%, rgba(146, 0, 250, .28), transparent 64%);
+  mix-blend-mode: screen;
+  opacity: .9;
+  pointer-events: none;
+  z-index: 3;
 }
-.work-card__media {
+[data-theme="light"] .project-slide__link::after {
+  mix-blend-mode: multiply;
+  background:
+    radial-gradient(78% 58% at 0% 0%, rgba(68, 143, 255, .16), transparent 62%),
+    radial-gradient(85% 66% at 100% 100%, rgba(146, 0, 250, .16), transparent 64%);
+}
+
+.project-slide__media {
   position: relative;
-  display: block;
-  flex: 1 1 auto;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
   min-height: 0;
+  padding: clamp(.7rem, 1.3vw, 1.4rem);
   overflow: hidden;
-  background: var(--surface-hover);
+  border-radius: var(--inner-radius);
+  /* Mat is the card colour, so the card reads as one surface. */
+  background: transparent;
 }
-.work-card__media img {
+/* The poster keeps its own 16:10 frame, fully visible, never cropped. */
+.project-slide__poster {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--inner-radius) - clamp(.3rem, .45vw, .55rem));
+  background: var(--card-bg, var(--canvas));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .34);
+}
+.project-slide__poster img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 600ms var(--ease);
+  object-fit: contain;
+  object-position: center;
+  transition: transform 700ms var(--ease);
 }
-.work-card.is-front .work-card__link:hover .work-card__media img {
+.project-slide__link:hover .project-slide__poster img {
   transform: scale(1.03);
 }
-.work-card__media--art {
-  display: grid;
-  place-items: center;
-  background:
-    radial-gradient(120% 100% at 80% 0%, rgba(255,255,255,.22), transparent 60%),
-    linear-gradient(150deg, var(--art-a), var(--art-b));
-  color: var(--art-ink);
-}
-.work-card__media--art::before {
-  content: "";
-  position: absolute;
-  top: -32%;
-  right: -20%;
-  width: 72%;
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  opacity: .22;
-}
-.work-card__glyph {
-  position: relative;
-  z-index: 1;
-  color: inherit;
-  -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
-  font-size: clamp(3.5rem, 5.4vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -.08em;
-  line-height: 1;
-  opacity: .92;
-}
-.work-card__note {
-  position: absolute;
-  top: .8rem;
-  left: .8rem;
-  padding: .3rem .55rem;
-  border: 1px solid currentColor;
-  border-radius: var(--radius-pill);
-  font-size: .56rem;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  opacity: .72;
-}
-.work-card__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  padding: .75rem .85rem .85rem;
-  border-top: 1px solid var(--rule);
-  background: var(--canvas);
-}
-.work-card__copy {
+.project-slide__body {
   display: flex;
   flex-direction: column;
-  gap: .18rem;
-  min-width: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: .55rem;
+  flex: 1 1 auto;
+  padding: 1.1rem 1.25rem 1.35rem;
+  border-radius: var(--inner-radius);
+  background: transparent;
 }
-.work-card__chip {
-  overflow: hidden;
+/* Label + index sit on one line above the oversized title. */
+.project-slide__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+.project-slide__index {
+  color: var(--ink);
+  font-size: .72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .1em;
+  opacity: .45;
+}
+/* Role / scope / tools, one hairline row each, filling the lower column. */
+.project-slide__meta {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin-top: .2rem;
+}
+.project-slide__meta-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  align-items: baseline;
+  gap: .75rem;
+  padding: .55rem 0;
+  border-top: 1px solid var(--rule);
+}
+.project-slide__meta-row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+.project-slide__meta-label {
+  color: var(--muted);
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.project-slide__meta-value {
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.3;
+}
+/* The lighter theme needs a gentler tint to keep muted copy readable. */
+[data-theme="light"] .project-slide__link {
+  --card-tint: 12%;
+}
+.project-slide__chip {
   color: var(--muted);
   font-size: .6rem;
   font-weight: 600;
   letter-spacing: .13em;
   text-transform: uppercase;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
-.work-card__title {
-  overflow: hidden;
+/* Fat display title: the main weight in the right-hand column. */
+.project-slide__title {
   color: var(--ink);
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  line-height: 1.1;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .95;
+  text-wrap: balance;
 }
-.work-card__open {
-  flex: 0 0 auto;
-  color: var(--muted);
+.project-slide__summary {
+  max-width: 34ch;
+  /* Near-full strength: at .72 the copy dropped under 3:1 on the brighter card
+     colours. It still reads as secondary thanks to weight and size. */
+  color: var(--ink);
   font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: .95;
+  text-wrap: pretty;
 }
-.work-card__open--soon {
-  font-size: .56rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+/* Keeps the detail rows + CTA on the base line of the column, with or
+   without the meta block present. */
+@media (min-width: 900px) {
+  .project-slide__summary {
+    margin-bottom: auto;
+  }
 }
-.work-card.is-front .work-card__open {
-  color: var(--ink);
-}
-.discipline-stack__progress {
-  height: 2px;
-  margin-top: .15rem;
-  overflow: hidden;
+.project-slide__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding: .58rem 1.05rem;
+  border: 1px solid var(--ink);
   border-radius: var(--radius-pill);
-  background: var(--rule);
-}
-.discipline-stack__progress i {
-  display: block;
-  width: 0;
-  height: 100%;
-  background: var(--ink);
-  transition: width 450ms var(--ease);
-}
-.discipline-stack__hint {
-  color: var(--muted);
-  font-size: .66rem;
+  /* Transparent at rest and on hover: only the ink colour changes, the pill
+     never fills, grows or moves. */
+  background: transparent;
+  color: var(--ink);
+  font-size: .76rem;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .01em;
+  transition: color 220ms var(--ease), border-color 220ms var(--ease), background-color 220ms var(--ease);
+}
+.project-slide__cta i {
+  font-style: normal;
+  line-height: 1;
+}
+/* The pill reacts only when the pointer is on the pill itself, not when the
+   card as a whole is hovered. It fills with the card's own ink and flips its
+   label to the card colour, so the fill always contrasts with the card behind
+   it — light on the dark cards, dark on the pale ones. */
+.project-slide__cta:hover,
+.project-slide__cta:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--poster-bg, var(--canvas));
+}
+/* Demo card: not a link, so no lift and no pointer affordance — the note in
+   place of the CTA says what it is. */
+.project-slide__link--demo {
+  cursor: default;
+}
+.project-slide__link--demo:hover {
+  transform: none;
+  border-color: var(--rule);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+.project-slide__link--demo:hover .project-slide__poster img {
+  transform: none;
+}
+.project-slide__note {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding: .58rem 1.05rem;
+  border: 1px dashed color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
   text-transform: uppercase;
 }
-.discipline-grid__foot {
+.project-slide__note i {
+  font-style: normal;
+  opacity: .55;
+}
+
+/* Poster left, copy right from 900px up. */
+@media (min-width: 900px) {
+  .project-slide__link {
+    flex-direction: row;
+  }
+  .project-slide__media {
+    flex: 0 0 58%;
+  }
+  .project-slide__body {
+    flex: 1 1 auto;
+    /* Fills the column: label row at the top, meta + CTA pushed to the base. */
+    justify-content: flex-start;
+    gap: clamp(.85rem, 1.4vh, 1.4rem);
+    padding: clamp(1.75rem, 3vw, 3.25rem);
+  }
+  .project-slide__chip {
+    font-size: .68rem;
+  }
+  .project-slide__title {
+    font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  }
+  .project-slide__summary {
+    max-width: 30ch;
+    font-size: clamp(1rem, 1.15vw, 1.15rem);
+    line-height: 1.45;
+  }
+  .project-slide__meta-row {
+    grid-template-columns: 6.5rem 1fr;
+    padding: clamp(.6rem, 1.15vh, .95rem) 0;
+  }
+  .project-slide__meta-label {
+    font-size: .62rem;
+  }
+  .project-slide__meta-value {
+    font-size: clamp(.92rem, 1.05vw, 1.06rem);
+  }
+  .project-slide__cta {
+    margin-top: .2rem;
+    padding: .68rem 1.25rem;
+    font-size: .82rem;
+    font-weight: 700;
+  }
+}
+
+/* Work page: the same project cards as the home page, in a plain vertical
+   list (no sticky stack, no gate). */
+/* Work page: one block per category. Inside a block the cards form their own
+   sticky stack (they slide over each other); the blocks themselves stay in
+   normal flow, so a category is never covered by the next one. */
+.work-categories {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+.work-category {
+  position: relative;
+}
+.work-category__head {
+  display: grid;
+  gap: .55rem;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 2.4vw, 2rem);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+.work-category__head h2 {
+  font-size: clamp(2.1rem, 4vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: .95;
+}
+.work-category__blurb {
+  max-width: 46ch;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.work-category__count {
+  justify-self: start;
+  margin-top: .35rem;
+  padding: .32rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+/* Each category keeps its cards' z-index inside its own context. */
+.work-category .project-stack {
+  isolation: isolate;
+}
+.work-category .project-stack__item {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+/* Category with no case studies yet. */
+.work-category__pending {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px dashed var(--rule);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.work-category__pending p {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.5;
+}
+
+/* Sits after the card stack in normal flow: the deck has already scrolled
+   up before this button reaches the viewport. */
+.home-work__foot {
   display: flex;
   justify-content: center;
   margin-top: clamp(2rem, 4vw, 3rem);
 }
-
 /* AI Section on Home */
 .ai-section {
   display: grid;
@@ -690,7 +971,7 @@ html[data-theme="light"] .manifesto {
 }
 .ai-list li:hover {
   padding-left: .75rem;
-  color: var(--pink);
+  color: var(--accent);
 }
 
 /* Testimonial Section */
@@ -742,7 +1023,7 @@ html[data-theme="light"] .manifesto {
   .quote.is-hovered {
     transform: translateY(-10px) scale(1.025) rotate(2deg);
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
-    border-color: rgba(246, 83, 125, 0.45);
+    border-color: rgba(68, 143, 255, 0.45);
     z-index: 5;
   }
   [data-theme="light"] .quote:hover,
@@ -759,8 +1040,8 @@ html[data-theme="light"] .manifesto {
   align-self: flex-start;
   padding: .3rem .65rem;
   border-radius: .35rem;
-  background: var(--pink);
-  color: #171717;
+  background: var(--contrast);
+  color: #ffffff;
   font-size: .66rem;
   font-weight: 700;
   letter-spacing: .03em;
@@ -831,7 +1112,7 @@ html[data-theme="light"] .manifesto {
   line-height: 1.05;
 }
 .tools-marquee i {
-  color: var(--pink);
+  color: var(--accent);
   font-style: normal;
 }
 
@@ -1008,8 +1289,8 @@ html[data-theme="light"] .manifesto {
   margin-bottom: 2rem;
 }
 .contact-field__email:hover {
-  color: #b8244b;
-  text-decoration-color: #b8244b;
+  color: var(--violet);
+  text-decoration-color: var(--violet);
 }
 .contact-field__links {
   position: relative;
@@ -1092,12 +1373,15 @@ html[data-theme="light"] .manifesto {
   padding-block: clamp(4.5rem, 7vw, 7.5rem);
   border-top: 1px solid var(--rule);
 }
-.project-row--store-crimson { --project-bg: var(--store); }
+/* The two warm skins (a wine red and an orange) were the last pink/yellow
+   fills on the site. They keep distinct angles so the cards stay tellable
+   apart while both sit in the blue -> violet -> purple family. */
+.project-row--store-crimson { --project-bg: linear-gradient(150deg, #1a52c4 0%, var(--violet) 62%, var(--purple) 100%); }
 .project-row--developer-lime { --project-bg: var(--lime); --project-ink: #111711; }
 .project-row--copilot-blue { --project-bg: var(--blue); }
 .project-row--sms-indigo { --project-bg: #4565ef; }
 .project-row--travel-green { --project-bg: var(--green); }
-.project-row--travel-orange { --project-bg: var(--orange); --project-ink: #221a11; }
+.project-row--travel-orange { --project-bg: linear-gradient(118deg, var(--violet) 0%, var(--purple) 58%, #448fff 100%); }
 
 .project-row__media {
   display: grid;
@@ -1169,7 +1453,7 @@ html[data-theme="light"] .manifesto {
   transition: color 250ms var(--ease);
 }
 .project-row h2 a:hover {
-  color: var(--pink);
+  color: var(--accent);
 }
 .project-row__arrow {
   position: absolute;
@@ -1182,7 +1466,7 @@ html[data-theme="light"] .manifesto {
 }
 .project-row:hover .project-row__arrow,
 .project-row__arrow:hover {
-  color: var(--pink);
+  color: var(--accent);
   transform: translate(3px, -3px);
 }
 .project-row__content > p {
@@ -1287,6 +1571,35 @@ html[data-theme="light"] .manifesto {
   font-size: clamp(1.15rem, 1.85vw, 1.5rem);
   line-height: 1.4;
 }
+/* Typewriter headline. about.js splits the line into characters and reveals
+   them one at a time; the characters stay in the DOM, so the heading is still
+   read in full by assistive tech and still lays out its final width up front. */
+.about-hero h1 .type-char {
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+.about-hero h1 .type-char.is-typed {
+  opacity: 1;
+}
+.about-hero h1 .type-char--space {
+  white-space: pre;
+}
+.about-hero h1 .type-caret {
+  display: inline-block;
+  width: .055em;
+  height: .78em;
+  margin-left: .04em;
+  background: var(--ink);
+  transform: translateY(.06em);
+  animation: type-caret-blink 1.05s steps(1, end) infinite;
+}
+.about-hero h1 .type-caret--done {
+  animation-delay: .4s;
+}
+@keyframes type-caret-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
 .story-rows article {
   display: grid;
   grid-template-columns: .8fr 1.2fr;
@@ -1336,7 +1649,8 @@ html[data-theme="light"] .manifesto {
   height: 1.05rem;
   justify-self: center;
   margin-top: .85rem;
-  border: 1px solid var(--muted);
+  /* Warm gold marker, same ink as the ovals and byline. */
+  border: 1px solid var(--warm, #f2e6c6);
   border-radius: 50%;
   background: var(--canvas);
   position: relative;
@@ -1355,9 +1669,9 @@ html[data-theme="light"] .manifesto {
   display: none;
 }
 .timeline-item--current .timeline-item__node {
-  border-color: var(--pink);
-  background: var(--pink);
-  box-shadow: 0 0 0 .4rem rgba(246, 83, 125, .2);
+  border-color: var(--warm, #f2e6c6);
+  background: var(--warm, #f2e6c6);
+  box-shadow: 0 0 0 .4rem color-mix(in srgb, var(--warm, #f2e6c6) 20%, transparent);
 }
 .timeline-item h3 {
   font-size: clamp(2.2rem, 3.5vw, 3.8rem);
@@ -1432,7 +1746,71 @@ html[data-theme="light"] .manifesto {
   line-height: 1.4;
 }
 
-/* Resume Page */
+
+/* Reveal wrappers: some resume-page controls own a transition of their own
+   (hover colour / lift). Their reveal therefore sits on a wrapper, so the
+   reveal can run at the page's slower pace without slowing the hover. */
+.resume-intro__cta,
+.contact-field__email-wrap {
+  display: inline-flex;
+}
+
+/* The resume hero's Download PDF button wears the same warm gold as the rest of
+   the annotation palette instead of the blue accent gradient. */
+.resume-intro .button--accent {
+  background: linear-gradient(118deg,
+    var(--warm, #f2e6c6) 0%,
+    color-mix(in srgb, var(--warm, #f2e6c6) 48%, #fffdf7) 52%,
+    color-mix(in srgb, var(--warm, #f2e6c6) 74%, #14140f) 100%);
+  color: var(--warm-ink, #14140f);
+  box-shadow: 0 8px 24px var(--warm-glow, rgba(242, 230, 198, 0.28));
+}
+.resume-intro .button--accent:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--warm, #f2e6c6) 42%, transparent);
+}
+
+/* The resume page runs its reveals at a calmer pace than the rest of the site:
+   roughly a third longer, so each block finishes settling instead of snapping
+   in. Scoped to .page-resume, so the other pages keep the default timing. */
+:where(html[data-js="true"][data-motion="full"]) .page-resume [data-reveal] {
+  transition:
+    opacity 980ms var(--ease),
+    transform 1080ms var(--ease),
+    clip-path 1120ms var(--ease),
+    filter 900ms var(--ease);
+}
+
+/* Section separators, shared by the Resume and About pages. Each rule is drawn
+   at the bottom edge of the section it belongs to, so it inherits that
+   section's stacking order (the last block sits above the section that follows)
+   and is never painted over by it. Full-bleed, thinning out at both viewport
+   edges. The hero of each page is excluded, and so is the closing section, so
+   the page opens and ends without a rule. */
+.page-resume main > section:not(:last-of-type),
+.page-about main > section:not(:last-of-type) {
+  position: relative;
+}
+.page-resume main > section:not(:last-of-type):not(.resume-intro)::after,
+.page-about main > section:not(:last-of-type):not(.about-hero)::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--rule) 14%,
+    var(--rule) 86%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
 .resume-intro {
   display: flex;
   justify-content: space-between;
@@ -1465,7 +1843,7 @@ html[data-theme="light"] .manifesto {
   transition: color 200ms var(--ease);
 }
 .contact-line a:hover {
-  color: var(--pink);
+  color: var(--accent);
 }
 .resume-role {
   display: grid;
@@ -1507,15 +1885,37 @@ html[data-theme="light"] .manifesto {
   line-height: 1.45;
 }
 .resume-role li::before {
-  color: var(--pink);
+  color: var(--accent);
   content: "—";
   flex-shrink: 0;
 }
 .resume-bottom {
+  position: relative;
+  /* Above the section that follows, so anything that scrolls under this block
+     stays behind it. */
+  z-index: 2;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   gap: clamp(4rem, 8vw, 8.5rem);
 }
+/* Opaque, full-bleed backing for the block. The section used to sit on the
+   page background, so anything placed underneath it (the next section's orbit,
+   the footer, content scrolling up) could show through. This paints canvas
+   colour edge to edge, under the block's own content. */
+.resume-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  background: var(--canvas);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .resume-bottom h2 {
   font-size: clamp(2.6rem, 4vw, 4.2rem);
   font-weight: 700;
@@ -1632,7 +2032,7 @@ html[data-theme="light"] .manifesto {
   padding-top: .5rem;
 }
 .ai-card__category {
-  color: var(--pink);
+  color: var(--accent);
   font-size: .82rem;
   font-weight: 700;
   letter-spacing: .08em;
@@ -1806,11 +2206,13 @@ html[data-theme="light"] .manifesto {
   line-height: 1.55;
   color: var(--muted);
 }
-/* Internal scroll frame: the board lives inside a fixed-height viewport-sized
-   window so the page itself stays short; visitors scroll the frame, not the page. */
+/* Internal scroll frame: the board lives inside a fixed-height window so the
+   page itself stays short; visitors scroll the frame, not the page. The window
+   is deliberately tall — roughly one and a half screens — so a lot of the board
+   is visible at once before any scrolling starts. */
 .case-study-board__images {
   width: 100%;
-  height: clamp(420px, 78vh, 940px);
+  height: clamp(640px, 155vh, 2200px);
   overflow-y: auto;
   border: 1px solid var(--rule);
   border-radius: 18px;
@@ -1836,6 +2238,12 @@ html[data-theme="light"] .manifesto {
     margin-inline: auto;
   }
 }
+@media (max-width: 700px) {
+  .case-study-board__images {
+    height: clamp(520px, 118vh, 1100px);
+  }
+}
+
 .case-study-board__image {
   display: block;
   width: 100%;
@@ -1857,7 +2265,7 @@ html[data-theme="light"] .manifesto {
   font-weight: 700;
   letter-spacing: -.05em;
   line-height: 1;
-  color: var(--pink);
+  color: var(--accent);
 }
 .case-study-impact span {
   font-size: 1.02rem;
@@ -1898,7 +2306,7 @@ html[data-theme="light"] .manifesto {
   transition: color 200ms var(--ease);
 }
 .case-study-toc a:hover {
-  color: var(--pink);
+  color: var(--accent);
 }
 .case-study-content {
   display: flex;
@@ -1941,7 +2349,7 @@ html[data-theme="light"] .manifesto {
   font-size: .78rem;
   font-weight: 700;
   letter-spacing: .08em;
-  color: var(--pink);
+  color: var(--accent);
 }
 .case-study-decisions-grid {
   display: grid;
@@ -1970,15 +2378,15 @@ html[data-theme="light"] .manifesto {
 .case-study-impact-box {
   padding: clamp(2.5rem, 5vw, 4rem);
   border-radius: var(--radius-card);
-  background: rgba(246, 83, 125, .08);
-  border: 1px solid rgba(246, 83, 125, .25);
+  background: rgba(68, 143, 255, .08);
+  border: 1px solid rgba(68, 143, 255, .25);
 }
 .case-study-impact-box .impact-stat {
   font-size: clamp(2.75rem, 5vw, 5rem);
   font-weight: 700;
   letter-spacing: -.06em;
   line-height: 1;
-  color: var(--pink);
+  color: var(--accent);
   margin-bottom: 1rem;
 }
 .case-study-impact-box p {
@@ -1999,7 +2407,7 @@ html[data-theme="light"] .manifesto {
 }
 .case-study-nda-notice svg {
   flex-shrink: 0;
-  color: var(--pink);
+  color: var(--accent);
   margin-top: .2rem;
 }
 .case-study-nda-notice p {
@@ -2023,14 +2431,42 @@ html[data-theme="light"] .manifesto {
 }
 .next-project-teaser:hover {
   transform: translateY(-4px);
-  border-color: var(--pink);
+  border-color: var(--accent);
 }
 .next-project-teaser__label {
   font-size: .85rem;
-  color: var(--pink);
+  color: var(--accent);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .08em;
+}
+/* Category tag trailing the label line. */
+.next-project-teaser__chip {
+  margin-left: .75rem;
+  padding-left: .85rem;
+  border-left: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: .68rem;
+  letter-spacing: .13em;
+}
+/* Same detail rows as the project cards: role / scope / tools. */
+.next-project-teaser__meta {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: clamp(1.25rem, 2.2vw, 1.9rem);
+}
+.next-project-teaser__meta .project-slide__meta-row {
+  padding: clamp(.55rem, 1vh, .85rem) 0;
+}
+/* Narrow screens: the category tag drops below the label, so it loses the
+   separator rule and reads as a second line instead. */
+@media (max-width: 699px) {
+  .next-project-teaser__chip {
+    display: block;
+    margin: .4rem 0 0;
+    padding: 0;
+    border-left: 0;
+  }
 }
 .next-project-teaser h2 {
   font-size: clamp(2.5rem, 4.5vw, 4.5rem);
@@ -2053,7 +2489,7 @@ html[data-theme="light"] .manifesto {
 }
 .next-project-teaser:hover .next-project-teaser__arrow {
   transform: translate(6px, -6px);
-  color: var(--pink);
+  color: var(--accent);
 }
 
 /* ==========================================================================
@@ -2061,7 +2497,9 @@ html[data-theme="light"] .manifesto {
    sketched golden circle draw (current_task.txt items 1-4)
    ========================================================================== */
 .hero-stage {
-  --annotation-line: #e2cca0;
+  --annotation-line: #a9c1ff;
+  /* Warm golden-white shared by the sketched ovals and the hero byline. */
+  --annotation-warm: #f2e6c6;
 }
 .hero-stage__name {
   will-change: transform;
@@ -2089,10 +2527,10 @@ html[data-theme="light"] .manifesto {
   color: var(--annotation-line);
 }
 .hero-annotation.is-lit .hero-annotation__quote {
-  text-shadow: 0 0 18px rgba(226, 204, 160, 0.55);
+  text-shadow: 0 0 18px rgba(169, 193, 255, 0.55);
 }
 .hero-annotation.is-lit .hero-annotation__arrow {
-  filter: drop-shadow(0 0 6px rgba(226, 204, 160, 0.6));
+  filter: drop-shadow(0 0 6px rgba(242, 230, 198, 0.55));
 }
 
 /* Sketched golden circles encircling the body parts */
@@ -2112,7 +2550,9 @@ html[data-theme="light"] .manifesto {
 }
 .hero-circle__path {
   fill: none;
-  stroke: var(--annotation-line, #e2cca0);
+  /* Every sketched circle uses the warm golden-white of the arm oval, rather
+     than the blue of the annotation labels. */
+  stroke: var(--annotation-warm, #f2e6c6);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 100;
@@ -2191,7 +2631,7 @@ html[data-theme="light"] .manifesto {
 
 /* Arm oval — reference-matched: warm golden-white stroke + double-sketch echo */
 .hero-circle--arm .hero-circle__path {
-  stroke: #f2e6c6;
+  stroke: var(--annotation-warm, #f2e6c6);
   stroke-width: 0.75;
 }
 

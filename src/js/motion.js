@@ -9,26 +9,122 @@ const updateMotionPreference = () => {
 updateMotionPreference();
 reducedMotion.addEventListener("change", updateMotionPreference);
 
-if (!reducedMotion.matches && "IntersectionObserver" in window) {
-  const revealTargets = document.querySelectorAll("main > section, .project-row, .quote, .ai-card");
-  revealTargets.forEach((element) => element.dataset.reveal = "");
+/* Reveal engine. Kept in a function because some pages render their content
+   after this file runs (about.js rebuilds the timeline and education list);
+   those pages dispatch "motion:refresh" and the new nodes get observed too. */
+let revealObserver = null;
+let revealTargets = [];
 
-  const observer = new IntersectionObserver((entries, activeObserver) => {
+const collectRevealTargets = () => {
+  /* Staggered parts: a container marked data-reveal-group="<ms>" hands each of
+     its parts an increasing transition delay, so a row of cards arrives one
+     after another instead of all at once. The mirrored delay is kept so the
+     way out runs in reverse order: the last part in is the first part out. */
+  document.querySelectorAll("[data-reveal-group]").forEach((group) => {
+    const step = parseInt(group.getAttribute("data-reveal-group"), 10) || 90;
+    const parts = Array.from(group.querySelectorAll("[data-reveal]"))
+      .filter((part) => !part.closest("[data-reveal-group]") || part.closest("[data-reveal-group]") === group);
+    parts.forEach((part, index) => {
+      part.dataset.revealDelayIn = String(index * step);
+      part.dataset.revealDelayOut = String((parts.length - 1 - index) * step);
+    });
+  });
+
+  /* Elements that already declare their own variant in the markup are the
+     parts a section was split into. Everything else falls back to the generic
+     rise, and a section whose contents are already split is left alone so its
+     parts animate instead of the whole block. */
+  const legacyTargets = Array.from(document.querySelectorAll(
+    "main > section, .story-rows article, .timeline-item, .project-row, .project-stack__item, .work-cards__item, .quote, .ai-card"
+  ));
+  const alreadySplit = (element) =>
+    element.hasAttribute("data-reveal") ||
+    Boolean(element.querySelector("[data-reveal]")) ||
+    legacyTargets.some((other) => other !== element && element.contains(other));
+
+  legacyTargets.forEach((element) => {
+    if (alreadySplit(element)) return;
+    element.setAttribute("data-reveal", "rise");
+  });
+
+  revealTargets = Array.from(document.querySelectorAll("[data-reveal]"));
+
+  /* Reveal on the way in, and put the part back to its resting state on the way
+     out, so scrolling up plays every animation in reverse. The delay swaps to
+     the mirrored value so a staggered row leaves in reverse order too. */
+  const setDelay = (element, outgoing) => {
+    const value = outgoing ? element.dataset.revealDelayOut : element.dataset.revealDelayIn;
+    if (value !== undefined) element.style.setProperty("--reveal-delay", `${value}ms`);
+  };
+
+  if (revealObserver) revealObserver.disconnect();
+  const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
+      const target = entry.target;
+      if (!entry.isIntersecting) {
+        if (!target.hasAttribute("data-revealed")) return;
+        setDelay(target, true);
+        target.removeAttribute("data-revealed");
+        return;
+      }
       // Very tall sections (e.g. the full case-study board, tens of thousands of
       // pixels high) can never reach a percentage-of-element threshold on any
       // viewport — that left them stuck at opacity: 0 forever. Reveal them as
       // soon as their top edge enters the visible area instead.
       const isTall = entry.boundingClientRect.height > window.innerHeight;
       if (!isTall && entry.intersectionRatio < 0.08) return;
-      entry.target.dataset.revealed = "";
-      activeObserver.unobserve(entry.target);
+      if (target.hasAttribute("data-revealed")) return;
+      setDelay(target, false);
+      target.setAttribute("data-revealed", "");
     });
-  }, { rootMargin: "0px 0px -8%", threshold: [0, 0.08] });
+  }, { threshold: [0, 0.08] });
 
   revealTargets.forEach((element) => observer.observe(element));
-}
+  revealObserver = observer;
+  return { setDelay, queueSweep };
+};
+
+/* Safety net. A fast flick can move a part across the viewport between two
+   IntersectionObserver deliveries, and a missed delivery would leave that part
+   invisible for good. This cheap position check promises that anything the
+   reader has already scrolled past is revealed. */
+let sweepQueued = false;
+let sweepSetDelay = (element, outgoing) => {
+  const value = outgoing ? element.dataset.revealDelayOut : element.dataset.revealDelayIn;
+  if (value !== undefined) element.style.setProperty("--reveal-delay", `${value}ms`);
+};
+const sweep = () => {
+  sweepQueued = false;
+  if (reducedMotion.matches) return;
+  const limit = window.innerHeight * 0.94;
+  revealTargets.forEach((element) => {
+    if (element.hasAttribute("data-revealed")) return;
+    const rect = element.getBoundingClientRect();
+    /* Only parts that are on screen right now: something left far above the
+       fold must stay put back, or it would pop in off screen. */
+    if (rect.top >= limit || rect.bottom <= 0) return;
+    sweepSetDelay(element, false);
+    element.setAttribute("data-revealed", "");
+  });
+};
+const queueSweep = () => {
+  if (sweepQueued) return;
+  sweepQueued = true;
+  window.requestAnimationFrame(sweep);
+};
+window.addEventListener("scroll", queueSweep, { passive: true });
+window.addEventListener("resize", queueSweep, { passive: true });
+
+const startReveals = () => {
+  if (reducedMotion.matches || !("IntersectionObserver" in window)) return;
+  const result = collectRevealTargets();
+  if (result && result.setDelay) sweepSetDelay = result.setDelay;
+  queueSweep();
+};
+
+startReveals();
+/* Pages that render cards after load (about.js) ask for a second pass. */
+document.addEventListener("motion:refresh", startReveals);
 
 /* Hero title: subtle inverse mouse parallax (rAF-lerped, fine pointers only) */
 const heroStage = document.querySelector(".hero-stage");
@@ -227,21 +323,52 @@ if (litText) {
   const characters = [];
 
   lines.forEach((line) => {
-    const words = line.textContent.trim().split(/\s+/).filter(Boolean);
-    line.textContent = "";
-    words.forEach((word, index) => {
-      const wordElement = document.createElement("span");
-      wordElement.className = "lit-word";
-      Array.from(word).forEach((character) => {
-        const characterElement = document.createElement("span");
-        characterElement.className = "lit-char";
-        characterElement.textContent = character;
-        wordElement.appendChild(characterElement);
-        characters.push(characterElement);
+    /* Rebuild each line as word/character spans, but keep element nodes
+       (the small photo before "lens") intact — flattening line.textContent
+       would delete them. The photo is not part of the lighting count, so it
+       stays static while the words around it light up. */
+    const fragments = [];
+    Array.from(line.childNodes).forEach((node) => {
+      if (node.nodeType !== Node.TEXT_NODE) {
+        fragments.push(node);
+        return;
+      }
+      const words = node.textContent.trim().split(/\s+/).filter(Boolean);
+      words.forEach((word, index) => {
+        const wordElement = document.createElement("span");
+        wordElement.className = "lit-word";
+        Array.from(word).forEach((character) => {
+          const characterElement = document.createElement("span");
+          characterElement.className = "lit-char";
+          characterElement.textContent = character;
+          wordElement.appendChild(characterElement);
+          characters.push(characterElement);
+        });
+        fragments.push(wordElement);
+        if (index < words.length - 1) fragments.push(document.createTextNode(" "));
       });
-      line.appendChild(wordElement);
-      if (index < words.length - 1) line.appendChild(document.createTextNode(" "));
     });
+    /* Keep a real space on both sides of element nodes, otherwise the words
+       around the photo collapse into "samelens". An element marked
+       data-tight-after sits flush against the word that follows it. */
+    const spaced = [];
+    const isTightAfterElement = (node) =>
+      !!node && node.nodeType === Node.ELEMENT_NODE && node.hasAttribute("data-tight-after");
+    fragments.forEach((fragment, index) => {
+      const isElement = fragment.nodeType === Node.ELEMENT_NODE;
+      const isSpace = (node) => node && node.nodeType === Node.TEXT_NODE && node.textContent.trim() === "";
+      const isTightAfter = isElement && fragment.hasAttribute("data-tight-after");
+      /* No space before this fragment when the element just before it is
+         marked data-tight-after. */
+      const isTightBefore = isTightAfterElement(fragments[index - 1]);
+      const prev = spaced[spaced.length - 1];
+      const next = fragments[index + 1];
+      if (isElement && !isTightBefore && !isSpace(prev)) spaced.push(document.createTextNode(" "));
+      spaced.push(fragment);
+      if (isElement && !isTightAfter && !isSpace(next)) spaced.push(document.createTextNode(" "));
+    });
+    line.textContent = "";
+    spaced.forEach((fragment) => line.appendChild(fragment));
   });
 
   if (characters.length) {

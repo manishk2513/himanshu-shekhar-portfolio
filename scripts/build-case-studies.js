@@ -162,7 +162,7 @@ const renderPage = (project, nextProject) => {
     <link rel="manifest" href="${assetPrefix}site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${assetPrefix}src/css/tokens.css">
     <link rel="stylesheet" href="${assetPrefix}src/css/base.css">
     <link rel="stylesheet" href="${assetPrefix}src/css/layout.css">
@@ -265,9 +265,14 @@ ${board}
       <section class="section-shell">
         <a class="next-project-teaser" href="${nextProject.slug}.html">
           <div>
-            <span class="next-project-teaser__label">Next case study</span>
+            <span class="next-project-teaser__label">Next case study <span class="next-project-teaser__chip">${escapeHtml(nextProject.category)}</span></span>
             <h2>${escapeHtml(nextProject.title)}</h2>
             <p>${escapeHtml(nextProject.summary)}</p>
+            <span class="project-slide__meta next-project-teaser__meta">
+              <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">${escapeHtml(nextProject.role)}</strong></span>
+              <span class="project-slide__meta-row"><span class="project-slide__meta-label">${escapeHtml(nextProject.metricLabel)}</span><strong class="project-slide__meta-value">${escapeHtml(nextProject.metricValue)}</strong></span>
+              <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">${escapeHtml((nextProject.caseStudy && nextProject.caseStudy.tools || []).join(" · "))}</strong></span>
+            </span>
           </div>
           <span class="next-project-teaser__arrow" aria-hidden="true">↗</span>
         </a>
@@ -285,6 +290,8 @@ ${footer(pagePrefix)}
     <script defer src="${assetPrefix}src/js/palette.js"></script>
     <script defer src="${assetPrefix}src/js/modal.js"></script>
     <script defer src="${assetPrefix}src/js/motion.js"></script>
+    <script defer src="${assetPrefix}src/js/sketch-trail.js"></script>
+    <script defer src="${assetPrefix}src/js/board-scroll.js"></script>
   </body>
 </html>
 `;

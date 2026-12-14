@@ -3,19 +3,29 @@
 }
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 body {
   margin: 0;
-  background: var(--canvas);
+  background-color: var(--canvas);
+  /* A warm golden wash sits behind every page: two soft corner glows plus a
+     low overall tint, all built from --warm so the light theme gets the deeper
+     gold automatically. Kept faint enough that body copy keeps its contrast. */
+  background-image:
+    radial-gradient(60% 48% at 8% -8%, color-mix(in srgb, var(--warm) 17%, transparent), transparent 70%),
+    radial-gradient(54% 44% at 95% 3%, color-mix(in srgb, var(--warm) 11%, transparent), transparent 72%),
+    radial-gradient(90% 60% at 50% 108%, color-mix(in srgb, var(--warm) 8%, transparent), transparent 76%),
+    linear-gradient(180deg, color-mix(in srgb, var(--warm) 5%, transparent), transparent 42%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.45;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 body.menu-open {
@@ -44,7 +54,7 @@ p {
   color: var(--muted);
 }
 :focus-visible {
-  outline: 2px solid var(--pink);
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 .visually-hidden {
@@ -63,8 +73,8 @@ p {
   top: 1rem;
   left: 1rem;
   padding: .75rem 1.25rem;
-  background: var(--pink);
-  color: #111111;
+  background: var(--contrast);
+  color: #ffffff;
   transform: translateY(-200%);
   border-radius: 6px;
   font-weight: 700;
@@ -88,17 +98,100 @@ p {
 blockquote {
   margin: 0;
 }
-/* :where() keeps the scroll-reveal at the lowest possible specificity so
-   component states (:hover on a quote card, for instance) can override the
-   resting transform once the element has been revealed. */
+/* Scroll reveal, one motion language per part.
+   `data-reveal="<variant>"` sets the resting state a part animates FROM, and
+   `data-revealed` is added by motion.js when the part enters the viewport.
+   `data-reveal-group` on a container staggers its parts (value = ms).
+
+   :where() keeps all of this at zero specificity so component states
+   (:hover on a quote card, for instance) still win once revealed, and so the
+   [data-revealed] rules below — which come last — can override the variants. */
 :where(html[data-js="true"][data-motion="full"]) [data-reveal] {
   opacity: 0;
   transform: translateY(1.5rem);
-  transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+  transition:
+    opacity 620ms var(--ease),
+    transform 700ms var(--ease),
+    clip-path 780ms var(--ease),
+    filter 620ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
 }
+
+/* rise */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="rise"] {
+  transform: translateY(2.25rem);
+}
+/* enter from the side */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="left"] {
+  transform: translateX(-3.5rem);
+}
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="right"] {
+  transform: translateX(3.5rem);
+}
+/* cards that settle upright from a slight tilt */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="tilt"] {
+  transform: translateY(2.5rem) rotate(-1.6deg);
+  transform-origin: bottom left;
+}
+/* quote cards that pop into place */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="pop"] {
+  transform: translateY(1.5rem) scale(.94) rotate(-1.2deg);
+}
+/* headings that settle down from a touch too large */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="zoom"] {
+  transform: scale(1.06);
+  opacity: .01;
+}
+/* text wiped in from the left */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="wipe"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+/* images and panels uncovered upwards */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="mask"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+/* panels uncovered from the left */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="curtain"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+}
+/* rows that tip up into place, like a card being dealt */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="flip"] {
+  transform: perspective(1200px) translateY(1.75rem) rotateX(-22deg);
+  transform-origin: bottom center;
+  opacity: 0;
+}
+/* list rows that arrive from the top */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="drop"] {
+  transform: translateY(-2rem);
+  opacity: 0;
+}
+/* copy that sharpens into focus */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="blur"] {
+  opacity: 0;
+  transform: scale(.97);
+  filter: blur(14px);
+}
+/* labels that slide in at a slight angle */
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="skew"] {
+  transform: translateX(-2.5rem) skewX(-6deg);
+}
+
 :where(html[data-js="true"][data-motion="full"]) [data-revealed] {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+  filter: none;
+}
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="wipe"][data-revealed],
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="mask"][data-revealed],
+:where(html[data-js="true"][data-motion="full"]) [data-reveal="curtain"][data-revealed] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
 }
 .page {
   transition: background-color 240ms var(--ease), color 240ms var(--ease);

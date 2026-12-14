@@ -26,7 +26,7 @@
     <link rel="manifest" href="../site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../src/css/tokens.css">
     <link rel="stylesheet" href="../src/css/base.css">
     <link rel="stylesheet" href="../src/css/layout.css">
@@ -64,7 +64,7 @@
       <section class="page-intro page-intro--work section-shell">
         <div class="page-intro__body">
           <h1>Work</h1>
-          <p>Six UI/UX projects spanning e-commerce, responsive web, product concepts, mobile apps and research-led travel design. Each is a short version of the full case study: what I owned, the decisions that mattered, and what changed.</p>
+          <p>Design work in three categories: UI/UX, graphic and game design. Each project card stacks over the one before it inside its category. Open a card for the short case study: what I owned, the decisions that mattered, and what changed.</p>
         </div>
         <figure class="page-intro__art">
           <img src="../assets/wallpaper/Creative Portfolio Orbit of Design.png" alt="Illustration of Himanshu’s work spanning UI/UX, graphic, game and toy design, artistic works and creative thinking" width="1671" height="941" fetchpriority="high" decoding="async">
@@ -72,163 +72,241 @@
       </section>
 
       <section class="project-list section-shell" aria-label="Projects" data-project-list><!-- static-fallback:start -->
-
-    <article class="project-row project-row--store-crimson" id="ajio">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/ajio-cover.webp" data-modal-title="AJIO" data-modal-alt="AJIO homepage and order cancellation case-study board">
-      <img src="../assets/ui ux/ajio-cover.webp" alt="AJIO homepage and order cancellation case-study board" loading="lazy">
-      <span class="visually-hidden">View AJIO interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>E-commerce UX</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/ajio.html">AJIO</a></h2>
-        <p>Improving homepage clarity and the order cancellation experience for a fashion e-commerce app.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Homepage + cancellation</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/ajio.html" aria-label="Read AJIO case study">↗</a>
+<div class="work-categories">
+    <section class="work-category" id="ui-ux-design" aria-labelledby="ui-ux-design-heading">
+      <header class="work-category__head">
+        <p class="eyebrow">01 / Category</p>
+        <h2 id="ui-ux-design-heading">UI/UX Design</h2>
+        <p class="work-category__blurb">Product flows, design systems and interface craft, from research through handoff.</p>
+        <span class="work-category__count">3 projects</span>
+      </header>
+      <div class="project-stack">
+    <article class="project-stack__item" id="ajio">
+      <a class="project-slide__link" href="../src/projects/ajio.html" style="--poster-bg: #9ed4f0; --card-tint: 100%; --ink: #0e2a38; --muted: #20414f; --rule: rgba(14, 42, 56, 0.2); --warm: #1c5a74" aria-label="AJIO — E-commerce UX. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/ajio-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">E-commerce UX</span>
+            <span class="project-slide__index" aria-hidden="true">01</span>
+          </span>
+          <strong class="project-slide__title">AJIO</strong>
+          <span class="project-slide__summary">Improving homepage clarity and the order cancellation experience for a fashion e-commerce app.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Homepage + cancellation</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · UI/UX · Wireframing · Prototyping</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article>
+    <article class="project-stack__item" id="mynzo">
+      <a class="project-slide__link" href="../src/projects/mynzo.html" style="--poster-bg: #c9f26e; --card-tint: 100%; --ink: #1c2a0a; --muted: #334414; --rule: rgba(28, 42, 10, 0.22); --warm: #4b6b1a" aria-label="MYNZO — Shopping app. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/mynzo-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Shopping app</span>
+            <span class="project-slide__index" aria-hidden="true">02</span>
+          </span>
+          <strong class="project-slide__title">MYNZO</strong>
+          <span class="project-slide__summary">A shopping app concept built around a bright, confident identity and a fast product-discovery flow.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Mobile shopping UI</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · Mobile UI · Design System</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article>
+    <article class="project-stack__item" id="plant-care">
+      <a class="project-slide__link" href="../src/projects/plant-care.html" style="--poster-bg: #173011; --card-tint: 100%; --ink: #f4f3ef; --muted: #c8c6c0; --rule: rgba(244, 243, 239, 0.22); --warm: #f2e6c6" aria-label="Plant Care — Mobile app. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/plant-care-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Mobile app</span>
+            <span class="project-slide__index" aria-hidden="true">03</span>
+          </span>
+          <strong class="project-slide__title">Plant Care</strong>
+          <span class="project-slide__summary">A plant-care mobile app that guides new plant owners through setup and daily care.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Onboarding + daily care</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · Mobile UI · Prototyping</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article></div>
+    </section>
+    <section class="work-category" id="graphic-design" aria-labelledby="graphic-design-heading">
+      <header class="work-category__head">
+        <p class="eyebrow">02 / Category</p>
+        <h2 id="graphic-design-heading">Graphic Design</h2>
+        <p class="work-category__blurb">Brand marks, posters, social systems and print work.</p>
+        <span class="work-category__count">3 projects</span>
+      </header>
+      <div class="project-stack">
+    <article class="project-stack__item" id="apple-homepage">
+      <a class="project-slide__link" href="../src/projects/apple-homepage.html" style="--poster-bg: #f6a94f; --card-tint: 100%; --ink: #2b1608; --muted: #452a0e; --rule: rgba(43, 22, 8, 0.22); --warm: #8a4a12" aria-label="Apple Homepage — Web UI study. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/apple-homepage-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Web UI study</span>
+            <span class="project-slide__index" aria-hidden="true">01</span>
+          </span>
+          <strong class="project-slide__title">Apple Homepage</strong>
+          <span class="project-slide__summary">A responsive recreation of Apple&#39;s homepage hierarchy, typography and product storytelling.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Responsive homepage</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · HTML/CSS · Responsive Design</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article>
+    <article class="project-stack__item" id="safar-solo-travel">
+      <a class="project-slide__link" href="../src/projects/safar-solo-travel.html" style="--poster-bg: #9ed4f0; --card-tint: 100%; --ink: #0e2a38; --muted: #20414f; --rule: rgba(14, 42, 56, 0.2); --warm: #1c5a74" aria-label="Safar — Solo travel &amp; safety. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/safar-solo-travel-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Solo travel &amp; safety</span>
+            <span class="project-slide__index" aria-hidden="true">02</span>
+          </span>
+          <strong class="project-slide__title">Safar</strong>
+          <span class="project-slide__summary">A solo-travel concept grounded in primary research on lifestyle, safety and trip planning.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Research + travel UI</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · User Research · Journey Mapping · UI Design</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article>
+    <article class="project-stack__item" id="aqua-smart">
+      <a class="project-slide__link" href="../src/projects/aqua-smart.html" style="--poster-bg: #000000; --card-tint: 100%; --ink: #f4f3ef; --muted: #c8c6c0; --rule: rgba(244, 243, 239, 0.22); --warm: #f2e6c6" aria-label="Aqua Smart — Product concept. Open case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/ui ux/aqua-smart-cover.webp" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Product concept</span>
+            <span class="project-slide__index" aria-hidden="true">03</span>
+          </span>
+          <strong class="project-slide__title">Aqua Smart</strong>
+          <span class="project-slide__summary">A smart water bottle concept pairing a minimal industrial form with a temperature-aware companion interface.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">UI/UX Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Product + companion UI</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · 3D Rendering · UI Concept</strong></span>
+          </span>
+          <span class="project-slide__cta">View project <i aria-hidden="true">↗</i></span>
+        </span>
+      </a>
+    </article></div>
+    </section>
+    <section class="work-category" id="game-design" aria-labelledby="game-design-heading">
+      <header class="work-category__head">
+        <p class="eyebrow">03 / Category</p>
+        <h2 id="game-design-heading">Game Design</h2>
+        <p class="work-category__blurb">Game UI, HUD systems and play-mechanic studies.</p>
+        <span class="work-category__count">3 projects</span>
+      </header>
+      <div class="project-stack">
+    <article class="project-stack__item" id="orbit-runner">
+      <div class="project-slide__link project-slide__link--demo" style="--poster-bg: #5b3fd6; --card-tint: 100%; --ink: #f4f3ef; --muted: #efe9dd; --rule: rgba(244, 243, 239, 0.22); --warm: #f2e6c6" aria-label="Orbit Runner — demo concept, no case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/projects/game/orbit-runner-cover.jpg" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Demo · Arcade HUD</span>
+            <span class="project-slide__index" aria-hidden="true">01</span>
+          </span>
+          <strong class="project-slide__title">Orbit Runner</strong>
+          <span class="project-slide__summary">An endless-runner HUD study: one energy bar and one combo counter, so the middle of the screen stays clear while the run gets faster.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">Game UI Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">HUD + combo system</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · Illustration · Motion Study</strong></span>
+          </span>
+          <span class="project-slide__note">Demo concept <i aria-hidden="true">·</i> Illustration study</span>
+        </span>
       </div>
     </article>
-    <article class="project-row project-row--copilot-blue" id="apple-homepage">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/apple-homepage-cover.webp" data-modal-title="Apple Homepage" data-modal-alt="Apple homepage responsive UI study board">
-      <img src="../assets/ui ux/apple-homepage-cover.webp" alt="Apple homepage responsive UI study board" loading="lazy">
-      <span class="visually-hidden">View Apple Homepage interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>Web UI study</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/apple-homepage.html">Apple Homepage</a></h2>
-        <p>A responsive recreation of Apple&#39;s homepage hierarchy, typography and product storytelling.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Responsive homepage</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/apple-homepage.html" aria-label="Read Apple Homepage case study">↗</a>
+    <article class="project-stack__item" id="vault-tactics">
+      <div class="project-slide__link project-slide__link--demo" style="--poster-bg: #16293a; --card-tint: 100%; --ink: #f4f3ef; --muted: #c8c6c0; --rule: rgba(244, 243, 239, 0.22); --warm: #f2e6c6" aria-label="Vault Tactics — demo concept, no case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/projects/game/vault-tactics-cover.svg" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Demo · Turn-based UI</span>
+            <span class="project-slide__index" aria-hidden="true">02</span>
+          </span>
+          <strong class="project-slide__title">Vault Tactics</strong>
+          <span class="project-slide__summary">A turn-based tactics menu: hex unit cards, a loadout strip and an action bar, built so a move can be planned in three glances.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">Game UI Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">Menu + unit cards</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · Design System · Illustration</strong></span>
+          </span>
+          <span class="project-slide__note">Demo concept <i aria-hidden="true">·</i> Illustration study</span>
+        </span>
       </div>
     </article>
-    <article class="project-row project-row--developer-lime" id="aqua-smart">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/aqua-smart-cover.webp" data-modal-title="Aqua Smart" data-modal-alt="Aqua Smart water bottle product concept board">
-      <img src="../assets/ui ux/aqua-smart-cover.webp" alt="Aqua Smart water bottle product concept board" loading="lazy">
-      <span class="visually-hidden">View Aqua Smart interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>Product concept</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/aqua-smart.html">Aqua Smart</a></h2>
-        <p>A smart water bottle concept pairing a minimal industrial form with a temperature-aware companion interface.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Product + companion UI</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/aqua-smart.html" aria-label="Read Aqua Smart case study">↗</a>
+    <article class="project-stack__item" id="skyline-drift">
+      <div class="project-slide__link project-slide__link--demo" style="--poster-bg: #c1351e; --card-tint: 100%; --ink: #ffffff; --muted: #ffe9e2; --rule: rgba(244, 243, 239, 0.22); --warm: #f2e6c6" aria-label="Skyline Drift — demo concept, no case study.">
+        <span class="project-slide__media">
+          <span class="project-slide__poster">
+            <img src="../assets/projects/game/skyline-drift-cover.svg" alt="" loading="lazy" decoding="async" width="1200" height="750">
+          </span>
+        </span>
+        <span class="project-slide__body">
+          <span class="project-slide__head">
+            <span class="project-slide__chip">Demo · Racing HUD</span>
+            <span class="project-slide__index" aria-hidden="true">03</span>
+          </span>
+          <strong class="project-slide__title">Skyline Drift</strong>
+          <span class="project-slide__summary">A racing HUD study: speed, lap and track position arranged around the edges so the road stays the loudest thing on screen.</span>
+          <span class="project-slide__meta">
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Role</span><strong class="project-slide__meta-value">Game UI Designer</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Scope</span><strong class="project-slide__meta-value">HUD + minimap</strong></span>
+            <span class="project-slide__meta-row"><span class="project-slide__meta-label">Tools</span><strong class="project-slide__meta-value">Figma · Vector Illustration · Iconography</strong></span>
+          </span>
+          <span class="project-slide__note">Demo concept <i aria-hidden="true">·</i> Illustration study</span>
+        </span>
       </div>
-    </article>
-    <article class="project-row project-row--sms-indigo" id="mynzo">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/mynzo-cover.webp" data-modal-title="MYNZO" data-modal-alt="MYNZO shopping app concept board">
-      <img src="../assets/ui ux/mynzo-cover.webp" alt="MYNZO shopping app concept board" loading="lazy">
-      <span class="visually-hidden">View MYNZO interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>Shopping app</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/mynzo.html">MYNZO</a></h2>
-        <p>A shopping app concept built around a bright, confident identity and a fast product-discovery flow.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Mobile shopping UI</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/mynzo.html" aria-label="Read MYNZO case study">↗</a>
-      </div>
-    </article>
-    <article class="project-row project-row--travel-green" id="plant-care">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/plant-care-cover.webp" data-modal-title="Plant Care" data-modal-alt="Plant Care mobile app concept board">
-      <img src="../assets/ui ux/plant-care-cover.webp" alt="Plant Care mobile app concept board" loading="lazy">
-      <span class="visually-hidden">View Plant Care interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>Mobile app</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/plant-care.html">Plant Care</a></h2>
-        <p>A plant-care mobile app that guides new plant owners through setup and daily care.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Onboarding + daily care</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/plant-care.html" aria-label="Read Plant Care case study">↗</a>
-      </div>
-    </article>
-    <article class="project-row project-row--travel-orange" id="safar-solo-travel">
-      <div class="project-row__media"><button class="project-row__media-trigger" type="button" data-modal-trigger data-modal-image="../assets/ui ux/safar-solo-travel-cover.webp" data-modal-title="Safar" data-modal-alt="Safar solo travel research and concept board">
-      <img src="../assets/ui ux/safar-solo-travel-cover.webp" alt="Safar solo travel research and concept board" loading="lazy">
-      <span class="visually-hidden">View Safar interface</span>
-    </button></div>
-      <div class="project-row__content">
-        <div class="project-row__meta">
-          <span>Solo travel &amp; safety</span>
-          
-        </div>
-        <h2><a class="project-row__title-link" href="../src/projects/safar-solo-travel.html">Safar</a></h2>
-        <p>A solo-travel concept grounded in primary research on lifestyle, safety and trip planning.</p>
-        
-        <div class="project-row__details">
-          <div>
-            <span>My role</span>
-            <strong>UI/UX Designer</strong>
-          </div>
-          <div>
-            <span>Scope</span>
-            <strong>Research + travel UI</strong>
-          </div>
-        </div>
-        <a class="project-row__arrow" href="../src/projects/safar-solo-travel.html" aria-label="Read Safar case study">↗</a>
-      </div>
-    </article>
+    </article></div>
+    </section></div>
 <!-- static-fallback:end --></section>
 
       <section class="contact-field" id="contact" aria-labelledby="contact-heading">
@@ -293,5 +371,6 @@
     <script defer src="../src/js/work.js"></script>
     <script defer src="../src/js/modal.js"></script>
     <script defer src="../src/js/motion.js"></script>
+    <script defer src="../src/js/sketch-trail.js"></script>
   </body>
 </html>

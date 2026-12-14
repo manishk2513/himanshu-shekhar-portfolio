@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Vault Tactics demo illustration: a turn-based tactics menu with hex unit cards above a grid map">
+  <defs>
+    <linearGradient id="vt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="0.55" stop-color="#141c26"/>
+      <stop offset="1" stop-color="#0a0f14"/>
+    </linearGradient>
+    <linearGradient id="vt-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb960"/>
+      <stop offset="1" stop-color="#ff8551"/>
+    </linearGradient>
+    <linearGradient id="vt-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#54e6d0"/>
+      <stop offset="1" stop-color="#2f9fd6"/>
+    </linearGradient>
+    <linearGradient id="vt-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2833" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#151d26" stop-opacity="0.96"/>
+    </linearGradient>
+    <pattern id="vt-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#3b5a70" stroke-opacity="0.35" stroke-width="1.5"/>
+    </pattern>
+    <filter id="vt-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#vt-bg)"/>
+
+  <!-- battlefield grid -->
+  <g opacity="0.9">
+    <path d="M0 560 L800 380 L1600 560 L800 760 Z" fill="#16222d" stroke="#2c4457" stroke-width="2"/>
+    <path d="M0 560 L800 380 L1600 560 L800 760 Z" fill="url(#vt-grid)"/>
+    <path d="M400 470 L400 670 M800 380 L800 760 M1200 470 L1200 670" stroke="#2c4457" stroke-width="1.5" opacity="0.8"/>
+    <path d="M200 515 L1000 605 M600 425 L1400 515" stroke="#2c4457" stroke-width="1.5" opacity="0.5"/>
+  </g>
+
+  <!-- unit tokens on the grid -->
+  <g>
+    <ellipse cx="620" cy="612" rx="46" ry="22" fill="#0a1017" opacity="0.7"/>
+    <circle cx="620" cy="586" r="34" fill="#16242f" stroke="url(#vt-teal)" stroke-width="3"/>
+    <circle cx="620" cy="586" r="13" fill="url(#vt-teal)" opacity="0.9"/>
+    <ellipse cx="1010" cy="646" rx="46" ry="22" fill="#0a1017" opacity="0.7"/>
+    <circle cx="1010" cy="620" r="34" fill="#16242f" stroke="url(#vt-amber)" stroke-width="3"/>
+    <circle cx="1010" cy="620" r="13" fill="url(#vt-amber)" opacity="0.9"/>
+    <path d="M655 592 L940 618" stroke="#54e6d0" stroke-width="3" stroke-dasharray="10 8" opacity="0.75"/>
+    <path d="M940 618 l-16 -8 l4 16 z" fill="#54e6d0" opacity="0.85"/>
+  </g>
+
+  <!-- header bar -->
+  <g>
+    <rect x="80" y="70" width="1440" height="96" rx="20" fill="url(#vt-panel)" stroke="#2e4457" stroke-width="2"/>
+    <rect x="112" y="102" width="52" height="32" rx="8" fill="#22303c"/>
+    <rect x="120" y="110" width="36" height="16" rx="4" fill="url(#vt-teal)" opacity="0.85"/>
+    <rect x="188" y="104" width="196" height="28" rx="9" fill="#2a3b49" opacity="0.9"/>
+    <rect x="404" y="104" width="120" height="28" rx="9" fill="#2a3b49" opacity="0.55"/>
+    <circle cx="1412" cy="118" r="20" fill="#22303c" stroke="url(#vt-amber)" stroke-width="2.5"/>
+    <rect x="1150" y="104" width="180" height="28" rx="9" fill="#2a3b49" opacity="0.7"/>
+  </g>
+
+  <!-- unit card row -->
+  <g>
+    <g>
+      <rect x="150" y="230" width="300" height="290" rx="22" fill="url(#vt-panel)" stroke="#3d5a70" stroke-width="2"/>
+      <path d="M300 282 l58 34 v68 l-58 34 -58 -34 v-68 z" fill="#1b2a36" stroke="url(#vt-teal)" stroke-width="3"/>
+      <circle cx="300" cy="350" r="16" fill="url(#vt-teal)" opacity="0.9"/>
+      <rect x="186" y="430" width="228" height="14" rx="7" fill="#31465a"/>
+      <rect x="186" y="458" width="150" height="12" rx="6" fill="#31465a" opacity="0.7"/>
+      <rect x="186" y="482" width="196" height="12" rx="6" fill="#31465a" opacity="0.45"/>
+    </g>
+    <g>
+      <rect x="500" y="210" width="300" height="330" rx="24" fill="url(#vt-panel)" stroke="url(#vt-amber)" stroke-width="3"/>
+      <path d="M650 266 l58 34 v68 l-58 34 -58 -34 v-68 z" fill="#2a2114" stroke="url(#vt-amber)" stroke-width="3"/>
+      <circle cx="650" cy="334" r="18" fill="url(#vt-amber)"/>
+      <rect x="536" y="422" width="228" height="16" rx="8" fill="#3a4b5c"/>
+      <rect x="536" y="452" width="170" height="12" rx="6" fill="#3a4b5c" opacity="0.75"/>
+      <rect x="536" y="478" width="210" height="12" rx="6" fill="#3a4b5c" opacity="0.5"/>
+      <rect x="536" y="506" width="118" height="16" rx="8" fill="url(#vt-amber)" opacity="0.75"/>
+    </g>
+    <g>
+      <rect x="850" y="230" width="300" height="290" rx="22" fill="url(#vt-panel)" stroke="#3d5a70" stroke-width="2"/>
+      <path d="M1000 282 l58 34 v68 l-58 34 -58 -34 v-68 z" fill="#1b2a36" stroke="#3d5a70" stroke-width="3"/>
+      <circle cx="1000" cy="350" r="16" fill="#4a6377"/>
+      <rect x="886" y="430" width="228" height="14" rx="7" fill="#31465a" opacity="0.8"/>
+      <rect x="886" y="458" width="132" height="12" rx="6" fill="#31465a" opacity="0.55"/>
+    </g>
+    <g>
+      <rect x="1200" y="230" width="250" height="290" rx="22" fill="url(#vt-panel)" stroke="#2e4457" stroke-width="2" opacity="0.75"/>
+      <path d="M1325 282 l54 32 v64 l-54 32 -54 -32 v-64 z" fill="#16222c" stroke="#3d5a70" stroke-width="2.5"/>
+      <rect x="1236" y="430" width="178" height="14" rx="7" fill="#31465a" opacity="0.6"/>
+      <rect x="1236" y="458" width="120" height="12" rx="6" fill="#31465a" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- action bar -->
+  <g>
+    <rect x="500" y="860" width="600" height="76" rx="38" fill="url(#vt-panel)" stroke="#2e4457" stroke-width="2"/>
+    <circle cx="566" cy="898" r="22" fill="#22303c" stroke="url(#vt-teal)" stroke-width="2.5"/>
+    <circle cx="666" cy="898" r="22" fill="#22303c" stroke="#3d5a70" stroke-width="2.5"/>
+    <rect x="726" y="884" width="300" height="28" rx="14" fill="url(#vt-amber)" opacity="0.9"/>
+    <circle cx="1034" cy="898" r="22" fill="#22303c" stroke="#3d5a70" stroke-width="2.5"/>
+  </g>
+
+  <ellipse cx="800" cy="930" rx="520" ry="90" fill="#2f9fd6" opacity="0.10" filter="url(#vt-soft)"/>
+</svg>

@@ -65,7 +65,11 @@
 }
 .brand strong span,
 .section-heading span {
-  color: var(--pink);
+  background: linear-gradient(118deg, var(--accent) 0%, var(--violet) 52%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
 .primary-nav,
 .site-footer nav {
